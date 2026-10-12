@@ -140,4 +140,5 @@ def summary(db: Session, user: User) -> dict:
         'today': [{'reason': reason, 'xp': value} for reason, value in today_items],
         'sources': {'activity': activity, 'quests': quests, 'goals': GOAL_XP * reached, 'achievements': bonus, 'paths': path_xp, 'books': book_xp},
         'history': history,
+        'per_day': per_day,  # {day: XP from activity, paths and books}; for the growth timeline, not in /stats/level
     }

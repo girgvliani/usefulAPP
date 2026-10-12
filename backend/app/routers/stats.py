@@ -8,7 +8,7 @@ from app.database import get_db
 from app.deps import get_current_user
 from app.models import DailyScore, EpicMilestone, Habit, Income, LifeArea, User
 from app.schemas import CategoryResult, CharacterDay, CharacterSheetOut, DailyScoreOut, HabitStatus, LevelOut, StatResult, StatsOut, StreaksOut
-from app.services import sub_classes, achievements, character_stats, daily_logs, levels, profiles, rpg_logic, streaks, tips
+from app.services import sub_classes, achievements, character_stats, daily_logs, growth, levels, profiles, rpg_logic, streaks, tips
 
 router = APIRouter(prefix="/stats", tags=["stats"])
 
@@ -100,6 +100,15 @@ def character_history(
             categories=sheet['categories'],
         ))
     return history
+
+
+@router.get("/growth")
+def get_growth(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """You now against a month, three months and a year ago (level, XP, the six categories, achievements,
+    chapters read), and the year in one card: XP and levels gained, best day, biggest gain."""
+    own = (sub_classes.custom_subs(db, current_user, active_only=True), sub_classes.hidden_builtins(db, current_user))
+    sheet_for = lambda day: _sheet(db, current_user, daily_logs.stats_input(db, current_user, day), day, own)
+    return growth.timeline(db, current_user, sheet_for)
 
 
 @router.get("/tip")
