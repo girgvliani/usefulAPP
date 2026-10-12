@@ -15,6 +15,7 @@ def _out(db: Session, user: User) -> ProfileOut:
     return ProfileOut.model_validate(profile).model_copy(update={
         "photo_url": photos.own_url(db, user), "title": achievements.worn_title(db, user),
         "badge": achievements.featured(db, user),
+        "look": (profile.customization or {}).get("look"),
     })
 
 
@@ -28,7 +29,10 @@ def get_profile(current_user: User = Depends(get_current_user), db: Session = De
 def update_profile(payload: ProfileUpdate, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     profile = profiles.get_profile(db, current_user)
     hiding = payload.public_name == "code" and profile.public_name != "code"
-    for field, value in payload.model_dump(exclude_none=True).items():
+    changes = payload.model_dump(exclude_none=True)
+    if "look" in changes:  # kept with the other personal settings, a new dict so the JSON column is saved
+        profile.customization = {**(profile.customization or {}), "look": changes.pop("look")}
+    for field, value in changes.items():
         setattr(profile, field, value)
     db.commit()
     if hiding:  # links to the photo that friends already have stop working

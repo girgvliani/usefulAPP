@@ -411,6 +411,15 @@ class CharacterDay(BaseModel):
 
 # ---- Profile ----
 
+class Look(BaseModel):
+    """How your pixel character looks: skin tone, hair style and colour, shirt colour (indexes into the
+    app's palettes). Its gear comes from your classes and paths, not from here."""
+    skin: int = Field(default=1, ge=0, le=5)
+    hair: Literal["short", "long", "buzz", "bun", "curly", "bald"] = "short"
+    hair_color: int = Field(default=1, ge=0, le=5)
+    shirt: int = Field(default=0, ge=0, le=5)
+
+
 class ProfileOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     display_name: str | None
@@ -419,6 +428,7 @@ class ProfileOut(BaseModel):
     photo_url: str | None = None  # /photos/{token}.jpg, relative to the API
     title: str | None = None  # the achievement title you wear, if any
     badge: dict | None = None  # the badge on your photo's corner: {key, icon, name, tier}
+    look: Look | None = None  # your pixel character; None until you choose (the app shows the default)
     currency: str
     timezone: str
     pushup_target: int
@@ -441,6 +451,7 @@ class ProfileUpdate(BaseModel):
     height_cm: float | None = Field(default=None, ge=100, le=250)
     birth_year: int | None = Field(default=None, ge=1920, le=2020)
     sex: Literal["male", "female"] | None = None
+    look: Look | None = None
 
     @field_validator("timezone")
     @classmethod
