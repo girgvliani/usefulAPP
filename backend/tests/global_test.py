@@ -32,7 +32,7 @@ board = ok(c.get('/friends/global', headers=B))
 assert board['players'] == 3 and [r['name'] for r in board['top']] == ['Ana', 'Ben', 'Cat'], board
 assert [r['rank'] for r in board['top']] == [1, 2, 3] and board['top'][0]['xp'] >= board['top'][1]['xp']
 assert board['you']['name'] == 'Ben' and board['you']['rank'] == 2
-assert set(board['top'][0]) == {'id', 'name', 'photo_url', 'level', 'title', 'xp', 'me', 'rank', 'badge'}  # nothing else, no email
+assert set(board['top'][0]) == {'id', 'name', 'photo_url', 'level', 'title', 'xp', 'me', 'rank', 'badge', 'week_xp', 'month_xp'}  # nothing else, no email
 assert 'ga@example.com' not in str(board)
 print('board:', [(r['rank'], r['name'], r['level'], r['xp']) for r in board['top']])
 

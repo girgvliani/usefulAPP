@@ -49,27 +49,32 @@ def sharing(db: Session, user: User) -> dict:
 GLOBAL_TOP = 50
 
 
-def global_board(db: Session, me: User) -> dict:
-    """Everyone on the global leaderboard by XP: name, level, title, XP. The top 50, plus your own place
-    when you're further down (or hidden: then only you see your row, unranked)."""
+BOARD_BY = {"all": "xp", "week": "week_xp", "month": "month_xp"}
+
+
+def _board_row(db: Session, user: User, me: User) -> dict:
+    summary = levels.summary(db, user)
+    return {"id": user.id, "name": name_of(db, user), "photo_url": photos.public_url(db, user),
+            "badge": achievements.featured(db, user),
+            "level": summary["level"], "title": achievements.worn_title(db, user) or summary["title"],
+            "xp": summary["xp"], "week_xp": levels.gained(db, user, summary, 7)["xp"],
+            "month_xp": levels.gained(db, user, summary, 30)["xp"], "me": user.id == me.id}
+
+
+def global_board(db: Session, me: User, by: str = "all") -> dict:
+    """Everyone on the global leaderboard by XP (all time, gained this week or this month): name, level,
+    title, XP. The top 50, plus your own place when you're further down (or hidden: then only you see
+    your row, unranked)."""
     users = list(db.scalars(select(User).join(UserProfile, UserProfile.user_id == User.id).where(UserProfile.on_leaderboard)))
-    rows = []
-    for user in users:
-        summary = levels.summary(db, user)
-        rows.append({"id": user.id, "name": name_of(db, user), "photo_url": photos.public_url(db, user),
-                     "badge": achievements.featured(db, user),
-                     "level": summary["level"], "title": achievements.worn_title(db, user) or summary["title"],
-                     "xp": summary["xp"], "me": user.id == me.id})
-    rows.sort(key=lambda r: (-r["xp"], r["name"]))
+    key = BOARD_BY[by]
+    rows = [_board_row(db, user, me) for user in users]
+    rows.sort(key=lambda r: (-r[key], -r["xp"], r["name"]))
     for i, row in enumerate(rows):
         row["rank"] = i + 1
     mine = next((r for r in rows if r["me"]), None)
     if mine is None:  # hidden: show you where you'd be, without a rank
-        summary = levels.summary(db, me)
-        mine = {"id": me.id, "name": name_of(db, me), "photo_url": photos.public_url(db, me),
-                "badge": achievements.featured(db, me), "level": summary["level"],
-                "title": achievements.worn_title(db, me) or summary["title"], "xp": summary["xp"], "me": True, "rank": None}
-    return {"players": len(rows), "top": rows[:GLOBAL_TOP], "you": mine}
+        mine = {**_board_row(db, me, me), "rank": None}
+    return {"players": len(rows), "by": by, "top": rows[:GLOBAL_TOP], "you": mine}
 
 
 def friendship(db: Session, a: User, b: User) -> Friendship | None:
@@ -132,11 +137,16 @@ def shared(db: Session, user: User, everything: bool = False, parts: tuple = SHA
 
     if on["level"]:
         summary = levels.summary(db, user)
+        week, month = levels.gained(db, user, summary, 7), levels.gained(db, user, summary, 30)
         view["level"] = {
             "level": summary["level"], "title": achievements.worn_title(db, user) or summary["title"], "xp": summary["xp"],
-            # Activity XP of the last 7 days (quest XP has no dates)
-            "week_xp": sum(day["xp"] for day in summary["history"][-7:]),
+            # XP gained (activity, paths, books and achievement bonuses; quest XP has no dates)
+            "week_xp": week["xp"], "month_xp": month["xp"],
+            # This week against their own usual, so a beginner can top a veteran
+            "pace": levels.pace(db, user, summary),
         }
+        if allowed["achievements"]:  # badges earned lately, only when achievements are shared too
+            view["level"].update(badges_week=week["badges"], badges_month=month["badges"])
     if on["stats"]:
         now, week_ago = _sheet(db, user, today), _sheet(db, user, today - timedelta(days=7))
         view["stats"] = {

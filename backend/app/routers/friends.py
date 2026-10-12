@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -133,7 +135,8 @@ def leaderboard(current_user: User = Depends(get_current_user), db: Session = De
 
 
 @router.get("/global")
-def global_leaderboard(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    """Everyone by level and XP (name, level, title, XP only): the top 50 and your own place.
-    You're on it unless you've hidden yourself (PATCH /friends/sharing {"leaderboard": false})."""
-    return friends.global_board(db, current_user)
+def global_leaderboard(by: Literal["all", "week", "month"] = "all", current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Everyone by XP (name, level, title, XP only): all time, or gained this week / this month, so
+    newcomers can top it too. The top 50 and your own place. You're on it unless you've hidden yourself
+    (PATCH /friends/sharing {"leaderboard": false})."""
+    return friends.global_board(db, current_user, by)

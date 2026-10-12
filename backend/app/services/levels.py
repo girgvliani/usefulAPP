@@ -73,6 +73,27 @@ def day_xp(entry: dict, meals: dict | None, targets: dict, fasts: list[dict] = (
     return [(reason, xp) for reason, xp in earned if xp > 0]
 
 
+def gained(db: Session, user: User, summary: dict, days: int, skip: int = 0) -> dict:
+    """XP gained and badges earned in the `days` days ending `skip` days before today: daily activity,
+    paths and books, plus the bonus of every achievement earned in that window (quests and goals carry
+    no date, so they never count here)"""
+    from app.services import achievements
+    today = profiles.today(db, user)
+    end = today - timedelta(days=skip)
+    start = end - timedelta(days=days - 1)
+    xp = sum(v for d, v in summary['per_day'].items() if start.isoformat() <= d <= end.isoformat())
+    earned = [k for k, when in achievements.earned_rows(db, user).items() if start <= when.date() <= end]
+    return {'xp': xp + sum(achievements.BY_KEY[k].xp for k in earned), 'badges': len(earned)}
+
+
+def pace(db: Session, user: User, summary: dict) -> int | None:
+    """This week against your own usual: XP gained in the last 7 days as a % above (or below) your
+    weekly average over the 4 weeks before. None until there's a usual to compare with."""
+    week = gained(db, user, summary, 7)['xp']
+    usual = gained(db, user, summary, 28, skip=7)['xp'] / 4
+    return round(100 * (week - usual) / usual) if usual >= 20 else None
+
+
 def summary(db: Session, user: User) -> dict:
     today = profiles.today(db, user)
     profile = profiles.get_profile(db, user)
