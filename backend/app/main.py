@@ -9,8 +9,8 @@ from slowapi.middleware import SlowAPIMiddleware
 from app.config import settings
 from app.rate_limit import limiter
 from app.routers import (
-    achievements, auth, books, customize, daily_logs, devices, fasting, finances, friends, goals, money, photos, habits, income, life_areas, meals, milestones, profile, projects, questionnaire,
-    paths, screen_time, sleep, social, stats, sub_classes, todos, xp,
+    achievements, auth, books, customize, daily_logs, devices, fasting, finances, friends, goals, money, photos, income, life_areas, meals, milestones, profile, projects, questionnaire,
+    paths, sleep, stats, sub_classes, todos, xp,
 )
 
 logger = logging.getLogger("life_rpg")
@@ -47,10 +47,7 @@ app.add_middleware(SlowAPIMiddleware)
 
 app.include_router(auth.router)
 app.include_router(life_areas.router)
-app.include_router(habits.router)
 app.include_router(sleep.router)
-app.include_router(screen_time.router)
-app.include_router(social.router)
 app.include_router(projects.router)
 app.include_router(todos.router)
 app.include_router(milestones.router)

@@ -13,24 +13,15 @@ from sqlalchemy.orm import Session
 from app.services import profiles
 
 from app.models import (
-    Achievement,
-    DailyScore,
     EpicMilestone,
-    Habit,
-    HabitType,
     Income,
     LifeArea,
     Project,
-    PushupLog,
-    ScreenTimeLog,
-    SocialInteraction,
     Todo,
     User,
 )
 
 DAILY_DECAY = 5
-SCREEN_TIME_LIMIT = 2
-SOCIAL_LIMIT = 3
 
 # General areas for a new account; everyone renames or adds their own
 DEFAULT_LIFE_AREAS = [
@@ -45,22 +36,16 @@ DEFAULT_LIFE_AREAS = [
     "Social Balance",
 ]
 
-# Habit and social XP land in these areas by name, so they can't be renamed or deleted
+# The built-in areas (sleep XP still lands in Health - Sleep by name) can't be renamed or deleted
 PROTECTED_AREAS = {"Health - Exercise", "Health - Sleep", "Health - Hygiene", "Social Balance"}
 
 
-ACHIEVEMENT_THRESHOLDS = {5: "Bronze", 10: "Silver", 20: "Gold", 30: "Platinum"}
-
-
 def seed_new_user(db: Session, user: User) -> None:
-    """Neutral starting rows for a new account: general life areas, habits, no milestones, no income goal.
+    """Neutral starting rows for a new account: general life areas, no milestones, no income goal.
     Everyone adds their own milestones and goals."""
     for name in DEFAULT_LIFE_AREAS:
         db.add(LifeArea(user_id=user.id, name=name, level=1, xp=0))
-    db.add(Habit(user_id=user.id, type=HabitType.shower, streak=0))
-    db.add(Habit(user_id=user.id, type=HabitType.workout, streak=0))
     db.add(Income(user_id=user.id, monthly_goal=0, current_month_earnings=0, target_month=""))
-    db.add(SocialInteraction(user_id=user.id, week_start=date.today(), weekly_count=0))
     db.commit()
     profiles.get_profile(db, user)
 
@@ -86,32 +71,15 @@ def get_life_area(db: Session, user: User, area_id: int) -> LifeArea | None:
     return db.scalar(select(LifeArea).where(LifeArea.user_id == user.id, LifeArea.id == area_id))
 
 
-def check_achievements(db: Session, user: User, area: LifeArea, level: int) -> str | None:
-    tier = ACHIEVEMENT_THRESHOLDS.get(level)
-    if not tier:
-        return None
-    name = f"{area.name} - {tier} Tier"
-    exists = db.scalar(select(Achievement).where(Achievement.user_id == user.id, Achievement.name == name))
-    if exists:
-        return None
-    db.add(Achievement(user_id=user.id, name=name))
-    return name
-
-
 def add_xp(db: Session, user: User, area: LifeArea, points: int) -> dict:
-    """Add XP to a life area, recalculating level and checking achievements (matches original add_xp)."""
+    """Add XP to a life area, recalculating its level"""
     old_level = area.level
     area.xp += points
     area.last_active = date.today()
     area.level = calculate_level(area.xp)
-
-    achievement = None
-    if area.level > old_level:
-        achievement = check_achievements(db, user, area, area.level)
-
     db.commit()
     db.refresh(area)
-    return {"area": area, "leveled_up": area.level > old_level, "achievement": achievement}
+    return {"area": area, "leveled_up": area.level > old_level, "achievement": None}
 
 
 def apply_daily_decay(db: Session, user: User) -> None:
@@ -130,63 +98,6 @@ def apply_daily_decay(db: Session, user: User) -> None:
     db.commit()
 
 
-def _update_habit_streak(habit: Habit, today: date) -> None:
-    if habit.last_done:
-        diff = (today - habit.last_done).days
-        if diff == 1:
-            habit.streak += 1
-        elif diff > 1:
-            habit.streak = 1
-    else:
-        habit.streak = 1
-
-
-def track_pushups(db: Session, user: User, count: int) -> dict:
-    today = date.today()
-    habit = db.scalar(select(Habit).where(Habit.user_id == user.id, Habit.type == HabitType.workout))
-
-    _update_habit_streak(habit, today)
-    habit.last_done = today
-    db.add(PushupLog(user_id=user.id, date=today, count=count))
-
-    requirement = profiles.get_profile(db, user).pushup_target
-    result = {"met_requirement": count >= requirement, "bonus_xp": 0, "consistency_bonus": 0, "xp_result": None}
-    if count >= requirement:
-        xp = DAILY_DECAY
-        if count > requirement:
-            bonus = min((count - requirement) // 10, 10)
-            xp += bonus
-            result["bonus_xp"] = bonus
-        if habit.streak >= 7:
-            consistency_bonus = habit.streak // 7 * 5
-            xp += consistency_bonus
-            result["consistency_bonus"] = consistency_bonus
-
-        area = db.scalar(select(LifeArea).where(LifeArea.user_id == user.id, LifeArea.name == "Health - Exercise"))
-        result["xp_result"] = add_xp(db, user, area, xp)
-
-    db.commit()
-    result["streak"] = habit.streak
-    return result
-
-
-def check_shower(db: Session, user: User) -> dict:
-    today = date.today()
-    habit = db.scalar(select(Habit).where(Habit.user_id == user.id, Habit.type == HabitType.shower))
-
-    if habit.last_done == today:
-        return {"already_logged": True, "streak": habit.streak}
-
-    _update_habit_streak(habit, today)
-    habit.last_done = today
-
-    area = db.scalar(select(LifeArea).where(LifeArea.user_id == user.id, LifeArea.name == "Health - Hygiene"))
-    xp_result = add_xp(db, user, area, 10)
-
-    db.commit()
-    return {"already_logged": False, "streak": habit.streak, "xp_result": xp_result}
-
-
 def log_sleep(db: Session, user: User, hours: float) -> dict:
     if 7 <= hours <= 8:
         xp = 20
@@ -196,55 +107,6 @@ def log_sleep(db: Session, user: User, hours: float) -> dict:
         xp = 5
     area = db.scalar(select(LifeArea).where(LifeArea.user_id == user.id, LifeArea.name == "Health - Sleep"))
     return add_xp(db, user, area, xp)
-
-
-def _apply_flat_penalty(db: Session, user: User, penalty: int) -> None:
-    """Distributes a penalty evenly across all areas without recalculating level -
-    matches the original track_screen_time/log_social_interaction behavior exactly."""
-    areas = _life_areas(db, user)
-    if not areas:
-        return
-    per_area = penalty // len(areas)
-    for area in areas:
-        area.xp = max(0, area.xp - per_area)
-    db.commit()
-
-
-def track_screen_time(db: Session, user: User, hours: float) -> dict:
-    today = date.today()
-    existing = db.scalar(select(ScreenTimeLog).where(ScreenTimeLog.user_id == user.id, ScreenTimeLog.date == today))
-    if existing:
-        existing.hours = hours
-    else:
-        db.add(ScreenTimeLog(user_id=user.id, date=today, hours=hours))
-    db.commit()
-
-    if hours > SCREEN_TIME_LIMIT:
-        penalty = int((hours - SCREEN_TIME_LIMIT) * 10)
-        _apply_flat_penalty(db, user, penalty)
-        return {"over_limit": True, "penalty": penalty}
-    return {"over_limit": False, "penalty": 0}
-
-
-def log_social_interaction(db: Session, user: User) -> dict:
-    today = date.today()
-    social = db.scalar(select(SocialInteraction).where(SocialInteraction.user_id == user.id))
-
-    if (today - social.week_start).days >= 7:
-        social.weekly_count = 0
-        social.week_start = today
-
-    social.weekly_count += 1
-    db.commit()
-
-    if social.weekly_count > SOCIAL_LIMIT:
-        penalty = (social.weekly_count - SOCIAL_LIMIT) * 20
-        _apply_flat_penalty(db, user, penalty)
-        return {"over_limit": True, "count": social.weekly_count, "penalty": penalty}
-
-    area = db.scalar(select(LifeArea).where(LifeArea.user_id == user.id, LifeArea.name == "Social Balance"))
-    xp_result = add_xp(db, user, area, 5)
-    return {"over_limit": False, "count": social.weekly_count, "xp_result": xp_result}
 
 
 def add_project(db: Session, user: User, name: str, value: int, deadline: date) -> Project:
@@ -340,60 +202,3 @@ def manual_xp_adjustment(db: Session, user: User, area_id: int, xp: int) -> Life
         return None
     add_xp(db, user, area, xp)
     return area
-
-
-def calculate_daily_score(db: Session, user: User) -> tuple[int, str]:
-    today = date.today()
-    score = 0
-
-    shower = db.scalar(select(Habit).where(Habit.user_id == user.id, Habit.type == HabitType.shower))
-    workout = db.scalar(select(Habit).where(Habit.user_id == user.id, Habit.type == HabitType.workout))
-    if shower and shower.last_done == today:
-        score += 20
-    if workout and workout.last_done == today:
-        score += 20
-
-    completed_today_count = len(
-        list(db.scalars(select(Todo).where(Todo.user_id == user.id, Todo.completion_date == today)))
-    )
-    score += min(completed_today_count * 10, 30)
-
-    screen_log = db.scalar(select(ScreenTimeLog).where(ScreenTimeLog.user_id == user.id, ScreenTimeLog.date == today))
-    if screen_log and screen_log.hours <= SCREEN_TIME_LIMIT:
-        score += 15
-
-    social = db.scalar(select(SocialInteraction).where(SocialInteraction.user_id == user.id))
-    if social and social.weekly_count <= SOCIAL_LIMIT:
-        score += 15
-
-    if score >= 95:
-        grade = "SSS"
-    elif score >= 90:
-        grade = "SS"
-    elif score >= 85:
-        grade = "S"
-    elif score >= 80:
-        grade = "A+"
-    elif score >= 75:
-        grade = "A"
-    elif score >= 70:
-        grade = "A-"
-    elif score >= 60:
-        grade = "B"
-    elif score >= 50:
-        grade = "C"
-    elif score >= 40:
-        grade = "D"
-    else:
-        grade = "F"
-
-    return score, grade
-
-
-def finalize_daily_summary(db: Session, user: User) -> DailyScore:
-    score, grade = calculate_daily_score(db, user)
-    entry = DailyScore(user_id=user.id, date=date.today(), score=score, grade=grade)
-    db.add(entry)
-    db.commit()
-    db.refresh(entry)
-    return entry

@@ -52,50 +52,9 @@ class XpResult(BaseModel):
     achievement: str | None
 
 
-# ---- Habits ----
-
-class PushupIn(BaseModel):
-    count: int = Field(ge=0, le=5000)
-
-
-class PushupLogOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    date: date
-    count: int
-
-
-class WorkoutResult(BaseModel):
-    met_requirement: bool
-    streak: int
-    bonus_xp: int
-    consistency_bonus: int
-    xp_result: XpResult | None
-
-
-class ShowerResult(BaseModel):
-    already_logged: bool
-    streak: int
-    xp_result: XpResult | None = None
-
-
-class ScreenTimeResult(BaseModel):
-    over_limit: bool
-    penalty: int
-
-
-class SocialResult(BaseModel):
-    over_limit: bool
-    count: int
-    penalty: int | None = None
-    xp_result: XpResult | None = None
-
+# ---- Sleep ----
 
 class SleepIn(BaseModel):
-    hours: float = Field(ge=0, le=24)
-
-
-class ScreenTimeIn(BaseModel):
     hours: float = Field(ge=0, le=24)
 
 
@@ -196,27 +155,6 @@ class ManualXpIn(BaseModel):
 
 
 # ---- Stats / dashboard ----
-
-class HabitStatus(BaseModel):
-    type: str
-    streak: int
-    done_today: bool
-
-
-class DailyScoreOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    date: date
-    score: int
-    grade: str
-
-
-class StatsOut(BaseModel):
-    life_areas: list[LifeAreaOut]
-    habits: list[HabitStatus]
-    income: IncomeOut
-    milestones: list[MilestoneOut]
-    todays_score: DailyScoreOut | None
-
 
 # ---- Devices ----
 

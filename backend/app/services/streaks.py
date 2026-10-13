@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import PushupLog, User
+from app.models import User
 from app.services import daily_logs, profiles
 from app.services.character_stats import CALORIE_BAND, MEALS_A_DAY, calorie_ok
 
@@ -51,8 +51,6 @@ def streaks(db: Session, user: User) -> dict:
     logs = {row.date: daily_logs.merged(row) for row in rows}
     checked_in = {row.date for row in rows if row.manual}
     pushups: dict[date, int] = {}
-    for log in db.scalars(select(PushupLog).where(PushupLog.user_id == user.id, PushupLog.date >= since)):
-        pushups[log.date] = max(pushups.get(log.date, 0), log.count)
     for day, entry in logs.items():
         if (count := _field(entry, 'body', 'pushups')) is not None:
             pushups[day] = max(pushups.get(day, 0), count)

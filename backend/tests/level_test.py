@@ -42,8 +42,9 @@ assert lv['sources']['achievements'] == 175 and lv['xp'] == 325, lv
 assert (lv['level'], lv['level_start_xp'], lv['next_level_xp']) == (2, 300, 600), lv
 print('one good day:', lv['xp'], 'XP -> LV', lv['level'])
 
-# Quest XP counts too (shower habit gives +10 area XP), and a reached goal +250
-ok(c.post('/habits/shower', headers=h))
+# Quest XP counts too (+10 area XP), and a reached goal +250
+area = ok(c.get('/life-areas', headers=h))[0]
+ok(c.post('/xp/manual', headers=h, json={'area_id': area['id'], 'xp': 10}))
 ok(c.post('/goals', headers=h, json={'type': 'custom', 'title': 'x', 'unit': 'x', 'start_value': 0, 'target_value': 1, 'current_value': 1}), 201)
 lv = ok(c.get('/stats/level', headers=h))
 # reaching the goal also earns Goal Getter (+100)

@@ -20,11 +20,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 
 
-class HabitType(str, enum.Enum):
-    shower = "shower"
-    workout = "workout"
-
-
 class GoalType(str, enum.Enum):
     weight = "weight"            # kg, from logged weight
     max_pushups = "max_pushups"  # reps in one set, from push-up tests
@@ -44,7 +39,6 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     life_areas: Mapped[list["LifeArea"]] = relationship(back_populates="user", cascade="all, delete-orphan")
-    habits: Mapped[list["Habit"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     projects: Mapped[list["Project"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     todos: Mapped[list["Todo"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     milestones: Mapped[list["EpicMilestone"]] = relationship(back_populates="user", cascade="all, delete-orphan")
@@ -62,28 +56,6 @@ class LifeArea(Base):
     last_active: Mapped[date] = mapped_column(Date, server_default=func.current_date())
 
     user: Mapped["User"] = relationship(back_populates="life_areas")
-
-
-class Habit(Base):
-    __tablename__ = "habits"
-    __table_args__ = (UniqueConstraint("user_id", "type", name="uq_habit_user_type"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
-    type: Mapped[HabitType] = mapped_column(Enum(HabitType), nullable=False)
-    streak: Mapped[int] = mapped_column(Integer, default=0)
-    last_done: Mapped[date | None] = mapped_column(Date, nullable=True)
-
-    user: Mapped["User"] = relationship(back_populates="habits")
-
-
-class PushupLog(Base):
-    __tablename__ = "pushup_logs"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
-    date: Mapped[date] = mapped_column(Date, server_default=func.current_date())
-    count: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class Project(Base):
@@ -132,26 +104,6 @@ class EpicMilestone(Base):
     user: Mapped["User"] = relationship(back_populates="milestones")
 
 
-class ScreenTimeLog(Base):
-    __tablename__ = "screen_time_logs"
-    __table_args__ = (UniqueConstraint("user_id", "date", name="uq_screen_time_user_date"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
-    date: Mapped[date] = mapped_column(Date, server_default=func.current_date())
-    hours: Mapped[float] = mapped_column(Float, nullable=False)
-
-
-class SocialInteraction(Base):
-    __tablename__ = "social_interactions"
-    __table_args__ = (UniqueConstraint("user_id", name="uq_social_user"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
-    week_start: Mapped[date] = mapped_column(Date, server_default=func.current_date())
-    weekly_count: Mapped[int] = mapped_column(Integer, default=0)
-
-
 class Income(Base):
     __tablename__ = "income"
     __table_args__ = (UniqueConstraint("user_id", name="uq_income_user"),)
@@ -161,25 +113,6 @@ class Income(Base):
     monthly_goal: Mapped[int] = mapped_column(Integer, default=10000)
     current_month_earnings: Mapped[int] = mapped_column(Integer, default=0)
     target_month: Mapped[str] = mapped_column(String(7), default="")
-
-
-class DailyScore(Base):
-    __tablename__ = "daily_scores"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
-    date: Mapped[date] = mapped_column(Date, server_default=func.current_date())
-    score: Mapped[int] = mapped_column(Integer, nullable=False)
-    grade: Mapped[str] = mapped_column(String(5), nullable=False)
-
-
-class Achievement(Base):
-    __tablename__ = "achievements"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
-    name: Mapped[str] = mapped_column(String(200), nullable=False)
-    unlocked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class DailyLog(Base):

@@ -6,7 +6,7 @@ from statistics import mean
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import DailyLog, Goal, GoalType, Income, Meal, PushupLog, Todo, User
+from app.models import DailyLog, Goal, GoalType, Income, Meal, Todo, User
 from app.services import baby_steps, fasting, nutrition, profiles
 from app.services.character_stats import values, window
 
@@ -110,7 +110,6 @@ def stats_input(db: Session, user: User, day: date, start: date | None = None) -
     Pass `start` to cover every day from `start` to `day` in one load (stat history)."""
     since = (start or day) - timedelta(days=60)  # longest window any stat looks at
     logs = list_logs(db, user, since, day)
-    pushups = db.scalars(select(PushupLog).where(PushupLog.user_id == user.id, PushupLog.date >= since))
     todos = db.scalars(select(Todo).where(Todo.user_id == user.id, Todo.deadline >= since))
     income = db.scalar(select(Income).where(Income.user_id == user.id))
     merged_logs = {log.date.isoformat(): merged(log) for log in logs}
@@ -122,7 +121,6 @@ def stats_input(db: Session, user: User, day: date, start: date | None = None) -
             'calories': targets['calories'], 'protein': targets['protein'], 'direction': weight_direction(db, user),
             'missing': targets['missing'],
         },
-        'habits': {'workout': {'pushup_history': [{'date': p.date.isoformat(), 'count': p.count} for p in pushups]}},
         'todos': [
             {
                 'deadline': t.deadline.isoformat(),

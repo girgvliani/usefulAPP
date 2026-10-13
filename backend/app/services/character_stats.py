@@ -136,7 +136,7 @@ def tracked_span(data, day, n):
     Check-ins and logged meals mark the start; old push-up history only counts when there are neither."""
     dates = [d for d in [*data.get('daily_logs', {}), *data.get('meals', {})] if d <= day]
     if not dates:
-        dates = [p['date'] for p in data['habits']['workout']['pushup_history'] if p['date'] <= day]
+        dates = [p['date'] for p in pushup_history(data) if p['date'] <= day]
     if not dates:
         return None
     return min(n, (parse(day) - parse(min(dates))).days + 1)
@@ -271,10 +271,15 @@ def mental_power(logs, day, sleep_need=SLEEP_NEED):
     return combine(components, penalties, ceiling, f'capped by {hours}h of sleep')
 
 
+def pushup_history(data):
+    """The terminal app's old workout history; the server keeps push-ups in the day logs only"""
+    return data.get('habits', {}).get('workout', {}).get('pushup_history', [])
+
+
 def pushup_counts(data):
-    """date → push-ups, merging the workout habit history with check-ins (highest wins)"""
+    """date → push-ups, merging any old workout history with check-ins (highest wins)"""
     counts = {}
-    for p in data['habits']['workout']['pushup_history']:
+    for p in pushup_history(data):
         counts[p['date']] = max(counts.get(p['date'], 0), p['count'])
     for day, entry in data.get('daily_logs', {}).items():
         if (count := field(entry, 'body', 'pushups')) is not None:
