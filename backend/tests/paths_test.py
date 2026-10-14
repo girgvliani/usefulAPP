@@ -15,7 +15,10 @@ today = date.today()
 day = lambda back: (today - timedelta(days=back)).isoformat()
 
 view = c.get("/paths").json()
-assert view["active"] == [] and {p["key"] for p in view["available"]} == {"scientist", "businessman", "father", "mother", "son", "daughter"}, view
+offered = {p["key"]: p for p in view["available"]}
+assert view["active"] == [] and {"scientist", "businessman", "father", "mother", "son", "daughter", "athlete", "runner", "weight_loss"} <= set(offered), view
+assert len(offered) == 20 and {p["area"] for p in offered.values()} <= set(view["areas"]), view["areas"]
+assert offered["athlete"]["area"] == "sport" and offered["father"]["area"] == "family" and offered["scientist"]["area"] == "mind"
 assert c.post("/paths/astronaut").status_code == 404
 
 # Two weeks of deep work at 2 h a day before starting: the target starts a step above that, not at 3 h
@@ -104,3 +107,11 @@ assert next(p for p in c.get("/paths").json()["active"] if p["key"] == "father")
 c.delete("/paths/father")
 assert c.post("/paths/mother").status_code == 200  # free once Father is left
 print("paths ok")
+
+# A weekly target isn't cut down by a daily baseline: the Runner's 15 km a week stays 15
+c.post("/daily-logs/batch?source=auto", json={"days": [{"date": day(b), "body": {"run_km": 3}} for b in range(1, 11)]})
+c.delete("/paths/businessman")
+runner = next(p for p in c.post("/paths/runner").json()["active"] if p["key"] == "runner")
+distance = next(s for s in runner["halves"]["work"] if s["name"] == "Weekly distance")
+assert distance["target"] == 15 and distance["period"] == "week", distance
+print("library ok")

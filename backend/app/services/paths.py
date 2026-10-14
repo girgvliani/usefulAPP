@@ -65,6 +65,7 @@ class Path:
     chapters: tuple[Chapter, ...]
     titles: tuple[tuple[int, str], ...] = dc_field(default=())
     group: str = "calling"  # calling (up to three) / parent / child (one of each at a time)
+    area: str = "career"  # for finding paths: sport / mind / career / creative / money / wellbeing / social / family
 
 
 SCIENTIST = Path(
@@ -100,6 +101,7 @@ SCIENTIST = Path(
         Chapter("writing_month", "30 days of writing", "Write every day for 30 days in a row.", "streak", "writing", 30, 300),
         Chapter("reviews_1000", "A thousand reviews", "Do 1,000 self-test reviews.", "total", "retrieval", 1000, 250),
     ),
+    area="mind",
     titles=((0, "Curious Mind"), (3, "Lab Apprentice"), (6, "Hypothesis Hunter"), (10, "Researcher"),
             (15, "Principal Investigator"), (25, "Luminary")),
 )
@@ -176,6 +178,7 @@ FATHER = Path(
     ),
     titles=((0, "Father"), (3, "Steady Hand"), (6, "Everyday Hero"), (10, "The Rock"), (15, "Legacy Builder"), (25, "Patriarch")),
     group="parent",
+    area="family",
 )
 
 MOTHER = Path(
@@ -209,6 +212,7 @@ MOTHER = Path(
     ),
     titles=((0, "Mother"), (3, "Steady Heart"), (6, "Everyday Hero"), (10, "The Anchor"), (15, "Legacy Builder"), (25, "Matriarch")),
     group="parent",
+    area="family",
 )
 
 _CHILD_WHY_THANKS = "Saying thanks out loud strengthens the relationship for both of you."
@@ -237,6 +241,7 @@ SON = Path(
     ),
     titles=((0, "Son"), (3, "Good Son"), (6, "Pillar"), (10, "Keeper of the Story"), (15, "Family Rock")),
     group="child",
+    area="family",
 )
 
 DAUGHTER = Path(
@@ -265,9 +270,12 @@ DAUGHTER = Path(
     ),
     titles=((0, "Daughter"), (3, "Good Daughter"), (6, "Pillar"), (10, "Keeper of the Story"), (15, "Family Heart")),
     group="child",
+    area="family",
 )
 
 PATHS = {p.key: p for p in (SCIENTIST, BUSINESSMAN, FATHER, MOTHER, SON, DAUGHTER)}
+AREAS = {"sport": "Sport & body", "mind": "Mind & learning", "career": "Career", "creative": "Creative",
+         "money": "Money", "wellbeing": "Wellbeing", "social": "Social", "family": "Family"}
 GROUP_NAMES = {"parent": "a parent role", "child": "a child role"}
 
 
@@ -324,7 +332,7 @@ def start(db: Session, user: User, key: str, logs: dict) -> None:
             existing[sub.key].active = True
             continue
         target = None if sub.kind == "rating" else sub.target  # a 1-5 rating has no target
-        baseline = _baseline(sub, logs, today)
+        baseline = _baseline(sub, logs, today) if sub.period == "day" and sub.better == "more" else None
         if baseline is not None and baseline > 0:
             target = _round(min(sub.target, baseline * RAISE), sub.unit)  # a step above where you are, never above the template
         db.add(SubClass(
@@ -540,15 +548,22 @@ def view(db: Session, user: User, logs: dict, sheet_stats: dict, notes: list[str
                 "note": (result.get("components") or [{}])[0].get("note"),
             })
         active.append({
-            "key": key, "name": path.name, "icon": path.icon, "blurb": path.blurb, "group": path.group, "started_on": row.started_on,
+            "key": key, "name": path.name, "icon": path.icon, "blurb": path.blurb, "group": path.group, "area": path.area,
+            "started_on": row.started_on,
             "xp": xp, "level": level, "level_start_xp": levels.xp_for_level(level), "next_level_xp": levels.xp_for_level(level + 1),
             "title": title, "next_title": next_title, "today_xp": sum(x for _, x in xp_days.get(today.isoformat(), [])),
             "halves": halves, "chapters": chapters,
             "next_chapter": next((c["key"] for c in chapters if not c["done"]), None),
         })
     available = [
-        {"key": p.key, "name": p.name, "icon": p.icon, "blurb": p.blurb, "group": p.group, "started_before": p.key in mine,
+        {"key": p.key, "name": p.name, "icon": p.icon, "blurb": p.blurb, "group": p.group, "area": p.area, "started_before": p.key in mine,
          "work": [s.name for s in p.subs if s.half == "work"], "smart": [s.name for s in p.subs if s.half == "smart"]}
         for p in PATHS.values() if not (p.key in mine and mine[p.key].active)
     ]
-    return {"max": MAX_CALLINGS, "active": active, "available": available, "adjusted": notes or []}
+    return {"max": MAX_CALLINGS, "active": active, "available": available, "adjusted": notes or [], "areas": AREAS}
+
+
+# The rest of the paths live in path_library.py (it needs the classes above)
+from app.services.path_library import LIBRARY  # noqa: E402
+
+PATHS.update({p.key: p for p in LIBRARY})
