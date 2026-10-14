@@ -389,3 +389,16 @@ class WorkSession(Base):
     note: Mapped[str | None] = mapped_column(String(200), nullable=True)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class WellbeingCheck(Base):
+    """A WHO-5 wellbeing check (services/wellbeing.py): five answers 0-5 and the 0-100 score. One a day
+    at most; private (never shared)."""
+    __tablename__ = "wellbeing_checks"
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_wellbeing_user_day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+    answers: Mapped[list] = mapped_column(JSON, nullable=False)
+    score: Mapped[int] = mapped_column(Integer, nullable=False)

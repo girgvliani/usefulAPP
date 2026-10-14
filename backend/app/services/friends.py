@@ -116,7 +116,7 @@ def accept(db: Session, row: Friendship) -> None:
 
 def _sheet(db: Session, user: User, day: date) -> dict:
     profile = profiles.get_profile(db, user)
-    data = daily_logs.stats_input(db, user, day)
+    data = daily_logs.stats_input(db, user, day, private=False)  # how someone feels is theirs alone
     return character_stats.character_sheet(data, day.isoformat(), profile.pushup_target, profile.sleep_target)
 
 
@@ -160,7 +160,7 @@ def shared(db: Session, user: User, everything: bool = False, parts: tuple = SHA
             ],
             "stats": [
                 {"code": code, "name": name, "score": now["stats"][code]["score"], "grade": _grade(now["stats"][code]["score"])}
-                for code, name in character_stats.STATS
+                for code, name in character_stats.STATS if code not in character_stats.PRIVATE_STATS
             ],
         }
     if on["streaks"]:

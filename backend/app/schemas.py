@@ -209,6 +209,9 @@ class WorkLog(LogSection):
 class MindLog(LogSection):
     learning_min: int | None = minutes()
     meditation_min: int | None = minutes()
+    mood: int | None = Field(default=None, ge=1, le=5)  # 1 low … 5 great
+    energy: int | None = Field(default=None, ge=1, le=5)
+    stress: int | None = Field(default=None, ge=1, le=5)  # 1 calm … 5 very stressed
 
 
 class ScreenLog(LogSection):

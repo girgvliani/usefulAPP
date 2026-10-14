@@ -11,7 +11,7 @@ SECTIONS = [
     ('social', 'Social'),
 ]
 
-# kind: decimal / whole / yesno / time (HH:MM). source: phone (synced), checkin (typed in), both, import (a file you upload).
+# kind: decimal / whole / yesno / time (HH:MM) / rating (1-5). source: phone (synced), checkin (typed in), both, import (a file you upload).
 # feeds: stat codes whose formulas read the value (character_stats.py).
 FIELDS = [
     ('sleep', 'hours', 'Hours slept', 'h', 'decimal', 'both', ['MP', 'DIS']),
@@ -25,6 +25,9 @@ FIELDS = [
     ('work', 'deep', 'Deep-focus hours', 'h', 'decimal', 'checkin', ['MP']),
     ('mind', 'learning_min', 'Learning', 'min', 'whole', 'checkin', ['INT']),
     ('mind', 'meditation_min', 'Meditation', 'min', 'whole', 'checkin', ['MP']),
+    ('mind', 'mood', 'Mood today (1 low, 5 great)', '', 'rating', 'checkin', ['WB']),
+    ('mind', 'energy', 'Energy today (1 drained, 5 full)', '', 'rating', 'checkin', ['WB']),
+    ('mind', 'stress', 'Stress today (1 calm, 5 very stressed)', '', 'rating', 'checkin', ['WB']),
     ('screen', 'short_video_min', 'Reels / Shorts / TikTok', 'min', 'whole', 'phone', ['MP', 'FOC']),
     ('screen', 'social_min', 'Social feeds', 'min', 'whole', 'phone', ['FOC']),
     ('screen', 'long_video_min', 'Long video (YouTube, Netflix…)', 'min', 'whole', 'phone', ['MP']),
@@ -50,7 +53,6 @@ FIELDS = [
     ('body', 'cam_situps', 'Sit-ups counted by the camera', '', 'whole', 'phone', []),
     ('body', 'cam_best_set', 'Best camera-counted push-up set', '', 'whole', 'phone', []),
     ('social', 'interactions', 'Meaningful contacts (30+ min)', '', 'whole', 'checkin', ['SOC']),
-    # Estimates from an imported Chrome history; a report for now, no stat reads them
 ]
 
 

@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import DailyLog, Goal, GoalType, Income, Meal, Todo, User
-from app.services import baby_steps, fasting, nutrition, profiles
+from app.services import baby_steps, fasting, nutrition, profiles, wellbeing
 from app.services.character_stats import values, window
 
 
@@ -105,14 +105,22 @@ def meal_totals(db: Session, user: User, since: date, until: date) -> dict:
     return per_day
 
 
-def stats_input(db: Session, user: User, day: date, start: date | None = None) -> dict:
+PRIVATE_MIND = ('mood', 'energy', 'stress')
+
+
+def stats_input(db: Session, user: User, day: date, start: date | None = None, private: bool = True) -> dict:
     """The data shape character_stats expects (the terminal app's JSON), built from the database.
-    Pass `start` to cover every day from `start` to `day` in one load (stat history)."""
+    Pass `start` to cover every day from `start` to `day` in one load (stat history). private=False
+    leaves out how you've been feeling (mood, energy, stress, wellbeing checks): what friends' views use."""
     since = (start or day) - timedelta(days=60)  # longest window any stat looks at
     logs = list_logs(db, user, since, day)
     todos = db.scalars(select(Todo).where(Todo.user_id == user.id, Todo.deadline >= since))
     income = db.scalar(select(Income).where(Income.user_id == user.id))
     merged_logs = {log.date.isoformat(): merged(log) for log in logs}
+    if not private:
+        for entry in merged_logs.values():
+            if 'mind' in entry:
+                entry['mind'] = {k: v for k, v in entry['mind'].items() if k not in PRIVATE_MIND}
     targets = nutrition_targets(db, user, day, merged_logs)
     return {
         'daily_logs': merged_logs,
@@ -136,4 +144,5 @@ def stats_input(db: Session, user: User, day: date, start: date | None = None) -
         },
         'baby_steps': baby_steps.steps(profiles.get_profile(db, user).baby_steps),
         'fasts': fasting.summaries(db, user, since),
+        'wellbeing': wellbeing.for_stats(db, user, since) if private else [],
     }

@@ -28,11 +28,12 @@ for section, info in ((s, i) for s, i in DailyLogIn.model_fields.items() if s !=
 source = Path(character_stats.__file__).read_text(encoding='utf-8')
 read = set(re.findall(r"'(sleep|work|mind|screen|body|social)', '([a-z_]+)'", source))
 read |= {('screen', k) for k in re.findall(r"average\('([a-z_]+)'\)", source)}
+read |= {('mind', k) for k in re.findall(r"rated\('([a-z_]+)'\)", source)}
 read |= {('screen', k) for k in re.findall(r"part\('[^']+', \d+, '([a-z_]+)'", source)}
 read |= {('sleep', k) for k in re.findall(r"sleep\.get\('([a-z_]+)'\)", source)}
 for pair in read:
     assert pair in fields and fields[pair]['feeds'], f'{pair} is read by a formula but feeds nothing in the catalog'
 codes = {code for code, _ in character_stats.STATS}
 assert all(set(f['feeds']) <= codes for f in cat['fields'])
-assert all(f['kind'] in {'decimal', 'whole', 'yesno', 'time'} and f['source'] in {'phone', 'checkin', 'both', 'import'} for f in cat['fields'])
+assert all(f['kind'] in {'decimal', 'whole', 'yesno', 'time', 'rating'} and f['source'] in {'phone', 'checkin', 'both', 'import'} for f in cat['fields'])
 print(f"catalog ok: {len(fields)} fields, formulas read {len(read)} of them")

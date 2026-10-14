@@ -21,12 +21,15 @@ STATS = [
     ('FOC', 'Focus'),
     ('SOC', 'Social'),
     ('WLT', 'Wealth'),
+    ('WB', 'Wellbeing'),
 ]
 
 # The six areas of a life the stats are grouped into. Each area is the average of its stats that have
 # data, and TOTAL is the average of the areas, so every area counts the same however many stats it has.
+PRIVATE_STATS = {'WB'}  # never shown to friends or on leaderboards
+
 CATEGORIES = [
-    ('mental', 'Mental', ['MP', 'FOC']),       # mental energy and attention
+    ('mental', 'Mental', ['MP', 'FOC', 'WB']),  # mental energy, attention and how you feel
     ('physical', 'Physical', ['PS', 'STA', 'H']),  # strength, endurance, eating and weight
     ('practical', 'Practical', ['WLT']),       # earning and providing
     ('cultural', 'Cultural', ['INT']),         # learning, reading, skills
@@ -396,6 +399,31 @@ def focus(data, day):
     ])
 
 
+def wellbeing(data, day):
+    """WB: how you've been feeling. The weekly WHO-5 check (the last one within 14 days) and the daily
+    mood, energy and stress ratings of the last 7 days. Private: only in your own sheet."""
+    checks = [c for c in data.get('wellbeing', []) if c['date'] <= day and (parse(day) - parse(c['date'])).days < 14]
+    latest = checks[-1] if checks else None
+    week = window(data.get('daily_logs', {}), day, 7)
+
+    def rated(key):
+        """The 7-day average of a 1-5 rating from the check-in's Mind section"""
+        found = values(week, 'mind', key)
+        return mean(found) if len(found) >= MIN_DAYS else None
+
+    mood, energy, stress = rated('mood'), rated('energy'), rated('stress')
+    return combine([
+        component('Wellbeing check (WHO-5)', 50, None if latest is None else latest['score'] / 100,
+                  f"{latest['score']}/100 on {latest['date']}" if latest else '', 'take the 2-minute check'),
+        component('Mood (7 days)', 25, None if mood is None else (mood - 1) / 4, f'{mood:.1f}/5' if mood is not None else '',
+                  f'rate your mood in the check-in ({MIN_DAYS}+ days)'),
+        component('Energy (7 days)', 10, None if energy is None else (energy - 1) / 4, f'{energy:.1f}/5' if energy is not None else '',
+                  f'rate your energy in the check-in ({MIN_DAYS}+ days)'),
+        component('Calm (7 days)', 15, None if stress is None else (5 - stress) / 4, f'stress {stress:.1f}/5' if stress is not None else '',
+                  f'rate your stress in the check-in ({MIN_DAYS}+ days)'),
+    ])
+
+
 def calorie_ok(kcal, target):
     return target is not None and CALORIE_BAND[0] * target <= kcal <= CALORIE_BAND[1] * target
 
@@ -518,6 +546,7 @@ def character_sheet(data, day, pushup_requirement=100, sleep_need=SLEEP_NEED, cu
         'FOC': focus(data, day),
         'SOC': social(data, day),
         'WLT': wealth(data),
+        'WB': wellbeing(data, day),
     }
     customize(sheet, custom)
     categories = category_scores({code: stat['score'] for code, stat in sheet.items()})
