@@ -17,6 +17,7 @@ def _out(db: Session, user: User) -> ProfileOut:
         "badge": achievements.featured(db, user),
         "look": (profile.customization or {}).get("look"),
         "reels_budget": profiles.reels_budget(profile),
+        "bedtime": profiles.bedtime(profile),
     })
 
 
@@ -31,9 +32,11 @@ def update_profile(payload: ProfileUpdate, current_user: User = Depends(get_curr
     profile = profiles.get_profile(db, current_user)
     hiding = payload.public_name == "code" and profile.public_name != "code"
     changes = payload.model_dump(exclude_none=True)
-    for key in ("look", "reels_budget"):  # kept with the other personal settings, a new dict so the JSON column is saved
+    for key in ("look", "reels_budget", "bedtime"):  # kept with the other personal settings, a new dict so the JSON column is saved
         if key in changes:
-            profile.customization = {**(profile.customization or {}), key: changes.pop(key)}
+            value = changes.pop(key)
+            rest = {k: v for k, v in (profile.customization or {}).items() if k != key}
+            profile.customization = {**rest, key: value} if value != "" else rest  # an empty bedtime clears it
     for field, value in changes.items():
         setattr(profile, field, value)
     db.commit()

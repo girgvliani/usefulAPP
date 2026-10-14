@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import User
-from app.services import daily_logs, profiles
+from app.services import bedtime, daily_logs, profiles
 from app.services.character_stats import CALORIE_BAND, MEALS_A_DAY, calorie_ok
 
 LOOKBACK_DAYS = 400
@@ -70,6 +70,7 @@ def streaks(db: Session, user: User) -> dict:
 
     # (key, name, emoji, rule, days kept, days already lost)
     budget = profiles.reels_budget(profile)  # your own daily reels budget
+    target = profiles.bedtime(profile)
     rules = [
         ('checkin', 'Check-in', '📝', 'filled in the check-in', checked_in, set()),
         ('pushups', 'Push-ups', '💪', f'{profile.pushup_target}+ push-ups',
@@ -82,6 +83,9 @@ def streaks(db: Session, user: User) -> dict:
         ('shower', 'Shower', '🚿', 'showered', days(lambda e: _field(e, 'body', 'shower') is True), set()),
         ('meals', 'Meals', '🍽️', f'{MEALS_A_DAY} meals logged', {d for d, t in ate.items() if t['count'] >= MEALS_A_DAY}, set()),
     ]
+    if target:  # nights in bed by your bedtime (counted on the day you wake up)
+        rules.append(('bedtime', 'Bedtime', '🌙', f'asleep by {target}', days(lambda e: bedtime.kept(e, target) is True),
+                      days(lambda e: bedtime.kept(e, target) is False)))
     if calories:
         # A day counts once it's fully logged and in range; going over the top ends it for the day
         rules.append(('calories', 'Calories', '🎯', f'within ~{calories} kcal',

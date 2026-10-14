@@ -38,3 +38,8 @@ REELS_BUDGET = 30  # minutes a day, until you choose your own
 def reels_budget(profile) -> int:
     """Your daily reels / shorts budget in minutes"""
     return int((profile.customization or {}).get("reels_budget") or REELS_BUDGET)
+
+
+def bedtime(profile) -> str | None:
+    """Your bedtime goal, "HH:MM", or None while you haven't set one"""
+    return (profile.customization or {}).get("bedtime") or None

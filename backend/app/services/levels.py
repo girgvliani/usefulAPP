@@ -13,7 +13,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Goal, LifeArea, User
-from app.services import daily_logs, fasting, goals, profiles
+from app.services import bedtime, daily_logs, fasting, goals, profiles
 from app.services.character_stats import calorie_ok
 
 GOAL_XP = 250
@@ -51,6 +51,8 @@ def day_xp(entry: dict, meals: dict | None, targets: dict, fasts: list[dict] = (
         earned.append(("Push-up target", 15))
     if (get('body', 'steps') or 0) >= targets['steps']:
         earned.append(("Step target", 15))
+    if bedtime.kept(entry, targets.get('bedtime')):
+        earned.append(("In bed on time", 10))
     if deep := get('work', 'deep'):
         earned.append(("Deep work", min(40, round(10 * deep))))
     if learning := get('mind', 'learning_min'):
@@ -103,6 +105,7 @@ def summary(db: Session, user: User) -> dict:
         'pushups': profile.pushup_target,
         'steps': profile.steps_target,
         'calories': daily_logs.nutrition_targets(db, user, today)['calories'],
+        'bedtime': profiles.bedtime(profile),
     }
 
     days = {row.date.isoformat(): {**daily_logs.merged(row), '_checked_in': bool(row.manual)} for row in rows}

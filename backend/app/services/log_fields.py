@@ -21,6 +21,7 @@ FIELDS = [
     ('sleep', 'alcohol', 'Alcoholic drinks the evening before', 'drinks', 'whole', 'checkin', ['MP']),
     ('sleep', 'late_caffeine', 'Caffeine within 6h of bedtime', '', 'yesno', 'checkin', ['MP']),
     ('sleep', 'screen_before_bed', 'Phone in the last hour before sleep', '', 'yesno', 'phone', ['MP']),
+    ('sleep', 'on_time', 'In bed by your bedtime last night', '', 'yesno', 'checkin', []),
     ('work', 'total', 'Hours worked', 'h', 'decimal', 'checkin', ['MP']),
     ('work', 'deep', 'Deep-focus hours', 'h', 'decimal', 'checkin', ['MP']),
     ('mind', 'learning_min', 'Learning', 'min', 'whole', 'checkin', ['INT']),

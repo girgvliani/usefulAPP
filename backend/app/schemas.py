@@ -198,6 +198,7 @@ class SleepLog(LogSection):
     alcohol: int | None = Field(default=None, ge=0, le=50)
     late_caffeine: bool | None = None
     screen_before_bed: bool | None = None
+    on_time: bool | None = None  # in bed by your bedtime goal (the check-in's answer; the phone's bed time otherwise)
     estimated: bool | None = None  # guessed from phone usage, not measured by a wearable
 
 
@@ -371,6 +372,7 @@ class ProfileOut(BaseModel):
     badge: dict | None = None  # the badge on your photo's corner: {key, icon, name, tier}
     look: Look | None = None  # your pixel character; None until you choose (the app shows the default)
     reels_budget: int = 30  # minutes of reels / shorts a day you allow yourself
+    bedtime: str | None = None  # "23:00": be asleep by then; None while not set
     currency: str
     timezone: str
     pushup_target: int
@@ -395,6 +397,7 @@ class ProfileUpdate(BaseModel):
     sex: Literal["male", "female"] | None = None
     look: Look | None = None
     reels_budget: int | None = Field(default=None, ge=5, le=240)
+    bedtime: str | None = Field(default=None, pattern=r"^(([01]\d|2[0-3]):[0-5]\d)?$")  # "" clears it
 
     @field_validator("timezone")
     @classmethod
