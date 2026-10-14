@@ -14,7 +14,6 @@ from app.services.character_stats import CALORIE_BAND, MEALS_A_DAY, calorie_ok
 LOOKBACK_DAYS = 400
 ANGRY_FROM_HOUR = 18  # an unkept streak turns from worried to angry in the evening
 LEARNING_MIN = 15
-REELS_LIMIT = 30
 
 
 def _current(days: set[date], today: date) -> tuple[int, bool]:
@@ -70,13 +69,14 @@ def streaks(db: Session, user: User) -> dict:
         return days(lambda e: (v := _field(e, section, key)) is not None and not low <= v <= high)
 
     # (key, name, emoji, rule, days kept, days already lost)
+    budget = profiles.reels_budget(profile)  # your own daily reels budget
     rules = [
         ('checkin', 'Check-in', '📝', 'filled in the check-in', checked_in, set()),
         ('pushups', 'Push-ups', '💪', f'{profile.pushup_target}+ push-ups',
          {day for day, count in pushups.items() if count >= profile.pushup_target}, set()),
         ('sleep', 'Sleep', '😴', '7-9h of sleep', days(between('sleep', 'hours', 7, 9)), outside('sleep', 'hours', 7, 9)),
-        ('focus', 'Focus', '📵', f'reels under {REELS_LIMIT} min', days(between('screen', 'short_video_min', 0, REELS_LIMIT)),
-         outside('screen', 'short_video_min', 0, REELS_LIMIT)),
+        ('focus', 'Focus', '📵', f'reels under {budget} min', days(between('screen', 'short_video_min', 0, budget)),
+         outside('screen', 'short_video_min', 0, budget)),
         ('steps', 'Steps', '👟', f'{profile.steps_target:,}+ steps', days(between('body', 'steps', profile.steps_target, 10**9)), set()),
         ('learning', 'Learning', '📚', f'{LEARNING_MIN}+ min learning', days(between('mind', 'learning_min', LEARNING_MIN, 1440)), set()),
         ('shower', 'Shower', '🚿', 'showered', days(lambda e: _field(e, 'body', 'shower') is True), set()),

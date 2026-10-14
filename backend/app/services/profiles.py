@@ -30,3 +30,11 @@ def now(db: Session, user: User) -> datetime:
 
 def today(db: Session, user: User) -> date:
     return now(db, user).date()
+
+
+REELS_BUDGET = 30  # minutes a day, until you choose your own
+
+
+def reels_budget(profile) -> int:
+    """Your daily reels / shorts budget in minutes"""
+    return int((profile.customization or {}).get("reels_budget") or REELS_BUDGET)

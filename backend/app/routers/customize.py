@@ -73,8 +73,8 @@ def set_part_off(payload: PartOffIn, current_user: User = Depends(get_current_us
 
 @router.delete("")
 def reset(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    """Back to the standard stats (always allowed); your character's look stays"""
+    """Back to the standard stats (always allowed); your character's look and reels budget stay"""
     profile = profiles.get_profile(db, current_user)
-    profile.customization = {k: v for k, v in (profile.customization or {}).items() if k == "look"}
+    profile.customization = {k: v for k, v in (profile.customization or {}).items() if k in ("look", "reels_budget")}
     db.commit()
     return _view(db, current_user)

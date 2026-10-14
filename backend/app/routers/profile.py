@@ -16,6 +16,7 @@ def _out(db: Session, user: User) -> ProfileOut:
         "photo_url": photos.own_url(db, user), "title": achievements.worn_title(db, user),
         "badge": achievements.featured(db, user),
         "look": (profile.customization or {}).get("look"),
+        "reels_budget": profiles.reels_budget(profile),
     })
 
 
@@ -30,8 +31,9 @@ def update_profile(payload: ProfileUpdate, current_user: User = Depends(get_curr
     profile = profiles.get_profile(db, current_user)
     hiding = payload.public_name == "code" and profile.public_name != "code"
     changes = payload.model_dump(exclude_none=True)
-    if "look" in changes:  # kept with the other personal settings, a new dict so the JSON column is saved
-        profile.customization = {**(profile.customization or {}), "look": changes.pop("look")}
+    for key in ("look", "reels_budget"):  # kept with the other personal settings, a new dict so the JSON column is saved
+        if key in changes:
+            profile.customization = {**(profile.customization or {}), key: changes.pop(key)}
     for field, value in changes.items():
         setattr(profile, field, value)
     db.commit()

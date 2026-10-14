@@ -370,6 +370,7 @@ class ProfileOut(BaseModel):
     title: str | None = None  # the achievement title you wear, if any
     badge: dict | None = None  # the badge on your photo's corner: {key, icon, name, tier}
     look: Look | None = None  # your pixel character; None until you choose (the app shows the default)
+    reels_budget: int = 30  # minutes of reels / shorts a day you allow yourself
     currency: str
     timezone: str
     pushup_target: int
@@ -393,6 +394,7 @@ class ProfileUpdate(BaseModel):
     birth_year: int | None = Field(default=None, ge=1920, le=2020)
     sex: Literal["male", "female"] | None = None
     look: Look | None = None
+    reels_budget: int | None = Field(default=None, ge=5, le=240)
 
     @field_validator("timezone")
     @classmethod

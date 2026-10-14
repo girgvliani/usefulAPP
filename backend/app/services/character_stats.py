@@ -262,11 +262,15 @@ def mental_power(logs, day, sleep_need=SLEEP_NEED):
     ]
 
     shorts = field(entry, 'screen', 'short_video_min') or 0
+    yesterday = logs.get(last_dates(day, 2)[0], {})
+    shorts_yesterday = field(yesterday, 'screen', 'short_video_min') or 0
     long_video = field(entry, 'screen', 'long_video_min') or 0
     gaming = field(entry, 'screen', 'gaming_min') or 0
     week_work = sum(values(week, 'work', 'total'))
     penalties = [
         penalty('Reels / Shorts / TikTok', interp(shorts, SHORT_VIDEO), f'{shorts} min'),
+        # A night after a scrolling binge: attention takes a while to come back (half the weight)
+        penalty('Reels yesterday', interp(shorts_yesterday, SHORT_VIDEO) / 2, f'{shorts_yesterday} min yesterday'),
         penalty('Passive video over 2h', min(6, max(0, (long_video - 120) / 20)), f'{long_video} min'),
         penalty('Gaming over 2h', min(6, max(0, (gaming - 120) / 20)), f'{gaming} min'),
         # Pencavel 2015: output per hour collapses past ~50h/week; Kivimäki 2015: 55h+ raises stroke risk

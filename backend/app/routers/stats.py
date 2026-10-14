@@ -8,7 +8,7 @@ from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
 from app.schemas import CategoryResult, CharacterDay, CharacterSheetOut, LevelOut, StatResult, StreaksOut
-from app.services import sub_classes, achievements, character_stats, daily_logs, growth, levels, profiles, streaks, tips
+from app.services import sub_classes, achievements, character_stats, daily_logs, growth, insights, levels, profiles, streaks, tips
 
 router = APIRouter(prefix="/stats", tags=["stats"])
 
@@ -77,6 +77,13 @@ def get_growth(current_user: User = Depends(get_current_user), db: Session = Dep
     own = (sub_classes.custom_subs(db, current_user, active_only=True), sub_classes.hidden_builtins(db, current_user))
     sheet_for = lambda day: _sheet(db, current_user, daily_logs.stats_input(db, current_user, day), day, own)
     return growth.timeline(db, current_user, sheet_for)
+
+
+@router.get("/insights")
+def get_insights(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """What moves your mind: your own days compared over the last 90 days (deep work and mood after
+    heavy reels, a short night, moving or not), strongest first, and what to log to see more"""
+    return insights.compute(db, current_user)
 
 
 @router.get("/tip")
