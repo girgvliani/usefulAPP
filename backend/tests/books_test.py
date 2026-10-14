@@ -32,9 +32,9 @@ a = client("reader@example.com")
 
 # Every book starts locked, with what unlocks it; the text stays hidden
 view = a.get("/books").json()
-assert len(view["books"]) == 7 and not any(b["unlocked"] for b in view["books"]), view
+assert len(view["books"]) == 18 and not any(b["unlocked"] for b in view["books"]), view
 deep = next(b for b in view["books"] if b["key"] == "deep_work")
-assert deep["unlock"] == "Scientist LV 1 or Businessman LV 1", deep
+assert deep["unlock"] == "Scientist LV 1 or Businessman LV 1 or Developer LV 1 or Writer LV 1 or Student LV 1", deep
 locked = a.get("/books/deep_work").json()
 assert not locked["unlocked"] and "text" not in locked["chapters"][0] and locked["entries"] == []
 r = a.post("/books/deep_work/entries", json={"kind": "session", "data": {"minutes": 30, "quality": 3}})

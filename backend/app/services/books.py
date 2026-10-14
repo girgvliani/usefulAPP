@@ -9,7 +9,8 @@ turns its method into something you do. It unlocks at a path level, or a friend 
 - What you log feeds the matching path sub-class for that day (a 50-minute focus session adds to Deep
   work hours, a call home to Calling and visiting), so it counts in the check-in, the stats and the path.
 """
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy import select
@@ -67,11 +68,11 @@ REVIEW_AFTER = (30, 90)  # a decision is reviewed after 30 and 90 days
 FEEDS = {
     "session": lambda d: [("field", "work.deep", d["minutes"] / 60)],
     "test": lambda d: [("sub", "retrieval", d["recalled"])],
-    "review": lambda d: [("sub", "retrieval", 1)],
+    "review": lambda d: [("sub", "retrieval", 1), ("sub", "self_test", 1), ("sub", "review", 1)],
     "decision": lambda d: [("sub", "decisions", 1)],
     "conversation": lambda d: [("sub", "customers", 1)],
     "block": lambda d: [("sub", "engaged_time", d["minutes"]), ("sub", "connected_time", d["minutes"]), ("sub", "present", True)],
-    "contact": lambda d: [("sub", "contact", 1)],
+    "contact": lambda d: [("sub", "contact", 1), ("sub", "reach_out", 1)],
 }
 
 
@@ -390,6 +391,14 @@ def _clean(kind: str, data: dict, partial: bool = False) -> dict:
         elif kind_of == "choice":
             if value not in spec[1]:
                 raise ValueError(f"'{name}' must be one of {', '.join(spec[1])}")
+        elif kind_of == "num":
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not spec[1] <= value <= spec[2]:
+                raise ValueError(f"'{name}' must be a number from {spec[1]:g} to {spec[2]:g}")
+            value = round(float(value), 2)
+        elif kind_of == "hhmm":
+            if not isinstance(value, str) or not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", value.strip()):
+                raise ValueError(f"'{name}' must be a time like 23:00")
+            value = value.strip()
         out[name] = value
     return out
 
@@ -412,10 +421,16 @@ def _feed(db: Session, user: User, day: date, feeds: list[tuple], sign: int) -> 
     current = daily_logs.merged(log) if log else {}
     updates: dict[str, dict] = {}
     for target, key, amount in feeds:
+        if target == "set":
+            if sign > 0:
+                section, field = key.split(".", 1)
+                updates.setdefault(section, {})[field] = amount
+            continue
         if target == "field":
             section, field = key.split(".", 1)
             base = updates.get(section, {}).get(field, current.get(section, {}).get(field)) or 0
-            value = max(0.0, min(24.0, round(float(base) + sign * amount, 2)))
+            cap = 24.0 if section in ("work", "sleep") else 100_000.0  # hours stop at a day
+            value = max(0.0, min(cap, round(float(base) + sign * amount, 2)))
             updates.setdefault(section, {})[field] = value
             continue
         sub = db.scalar(select(SubClass).where(SubClass.user_id == user.id, SubClass.template_key == key,
@@ -539,15 +554,28 @@ def summary(db: Session, user: User) -> dict:
             by_day.setdefault(day, []).append((f"{book.icon} {book.name}: chapter {int(index) + 1}", CHAPTER_XP))
         if len(read) >= len(book.chapters):
             by_day.setdefault(max(read.values()), []).append((f"{book.icon} {book.name}: finished", FINISH_XP))
-        practice_days = {e.day.isoformat() for e in entries(db, user, key) if e.kind in PRACTICE}
+        practice_days = {e.day.isoformat() for e in entries(db, user, key) if e.kind in PRACTICE} | _timer_days(db, user, key)
         for day in practice_days:
             by_day.setdefault(day, []).append((f"{book.icon} {book.name}: practice", PRACTICE_XP))
     return {"by_day": by_day}
 
 
+def _timer_days(db: Session, user: User, key: str) -> set[str]:
+    """The Deep Work book now runs on the work timer: days with a session started from the book"""
+    if key != "deep_work":
+        return set()
+    from app.models import WorkSession
+    from app.services import work
+    zone = work.zone_of(db, user)
+    rows = db.scalars(select(WorkSession).where(WorkSession.user_id == user.id, WorkSession.source == "book",
+                                                WorkSession.ended_at.is_not(None)))
+    return {work.day_of(s, zone).isoformat() for s in rows}
+
+
 def _card(db: Session, user: User, book: Book, row: UserBook | None) -> dict:
     read = (row.chapters_read or {}) if row else {}
-    used = {e.day for e in entries(db, user, book.key) if e.kind in PRACTICE} if row else set()
+    used = ({e.day for e in entries(db, user, book.key) if e.kind in PRACTICE}
+            | {date.fromisoformat(d) for d in _timer_days(db, user, book.key)}) if row else set()
     xp = len(read) * CHAPTER_XP + (FINISH_XP if len(read) >= len(book.chapters) else 0) + len(used) * PRACTICE_XP
     gifted_by = db.get(User, row.gifted_by) if row and row.gifted_by else None
     return {
@@ -584,7 +612,9 @@ def detail(db: Session, user: User, key: str) -> dict:
              **({"text": ch.text, "source": ch.source} if row else {})}
             for i, ch in enumerate(book.chapters)
         ],
-        "entries": [{"id": e.id, "kind": e.kind, "day": e.day.isoformat(), "data": e.data} for e in entries(db, user, key)] if row else [],
+        "entries": [{"id": e.id, "kind": e.kind, "day": e.day.isoformat(), "data": e.data,
+                     **({"line": FORMS[e.kind]["line"](e.data)} if e.kind in FORMS else {})} for e in entries(db, user, key)] if row else [],
+        "forms": [_form(kind) for kind in book.kinds if kind in FORMS],
         "today": profiles.today(db, user).isoformat(),
         "next_gift_on": wait.isoformat() if wait else None,
         "review_after": list(REVIEW_AFTER),
@@ -600,3 +630,32 @@ def for_paths(db: Session, user: User) -> dict[str, list[dict]]:
             result.setdefault(path_key, []).append({"key": book.key, "name": book.name, "icon": book.icon,
                                                     "level": level, "unlocked": book.key in mine})
     return result
+
+
+# ---- The books for the newer paths (book_library.py, which needs the classes above) ----------
+
+from app.services.book_library import FEEDS as _FEEDS, FIELDS as _FIELDS, FORMS, LIBRARY, MORE_UNLOCKS  # noqa: E402
+
+ENTRY_FIELDS.update(_FIELDS)
+FEEDS.update(_FEEDS)
+PRACTICE |= set(_FIELDS)
+BOOKS.update({b.key: b for b in LIBRARY})
+for _key, _more in MORE_UNLOCKS.items():
+    BOOKS[_key] = replace(BOOKS[_key], unlock=BOOKS[_key].unlock + _more)
+
+
+def _form(kind: str) -> dict:
+    """A log's fields for the app to draw: label, unit, placeholder, type and limits"""
+    meta = FORMS[kind]
+    fields = []
+    for name, spec in ENTRY_FIELDS[kind].items():
+        label, unit, placeholder = meta["fields"][name]
+        field = {"name": name, "label": label, "unit": unit, "placeholder": placeholder, "type": spec[0], "required": spec[-1]}
+        if spec[0] in ("int", "num"):
+            field.update(min=spec[1], max=spec[2])
+        elif spec[0] == "text":
+            field["max_length"] = spec[1]
+        elif spec[0] == "choice":
+            field["options"] = list(spec[1])
+        fields.append(field)
+    return {"kind": kind, "title": meta["title"], "fields": fields}

@@ -14,10 +14,13 @@ from app.services import profiles, work
 router = APIRouter(prefix="/work", tags=["work"])
 
 Kind = Literal["deep", "shallow"]
+Source = Literal["timer", "book"]  # the work timer, or the Deep Work book (both are the same deep work)
+Quality = Field(default=None, ge=1, le=5)
 
 
 class StartIn(BaseModel):
     kind: Kind = "deep"
+    source: Source = "timer"
     project_id: int | None = None
     note: str | None = Field(default=None, max_length=200)
     started_at: datetime | None = None  # earlier than now when you started before opening the app
@@ -25,11 +28,14 @@ class StartIn(BaseModel):
 
 class StopIn(BaseModel):
     ended_at: datetime | None = None  # defaults to now
+    quality: int | None = Quality
 
 
 class LogIn(BaseModel):
     """A session afterwards: how long, which day (default today)"""
     kind: Kind = "deep"
+    source: Source = "timer"
+    quality: int | None = Quality
     minutes: int = Field(ge=1, le=work.MAX_HOURS * 60)
     day: date | None = None
     project_id: int | None = None
@@ -38,6 +44,7 @@ class LogIn(BaseModel):
 
 class SessionUpdate(BaseModel):
     kind: Kind | None = None
+    quality: int | None = Quality
     project_id: int | None = None
     clear_project: bool = False
     note: str | None = Field(default=None, max_length=200)
@@ -78,7 +85,7 @@ def start(payload: StartIn, current_user: User = Depends(get_current_user), db: 
     def go():
         work.own_project(db, current_user, payload.project_id)
         work.check_times(started, None)
-        db.add(WorkSession(user_id=current_user.id, kind=payload.kind, project_id=payload.project_id,
+        db.add(WorkSession(user_id=current_user.id, kind=payload.kind, source=payload.source, project_id=payload.project_id,
                            note=payload.note, started_at=started))
         db.commit()
     _run(go)
@@ -106,8 +113,9 @@ def log(payload: LogIn, current_user: User = Depends(get_current_user), db: Sess
     def go():
         work.own_project(db, current_user, payload.project_id)
         work.check_times(started, min(ended, work.now()))
-        db.add(WorkSession(user_id=current_user.id, kind=payload.kind, project_id=payload.project_id,
-                           note=payload.note, started_at=started, ended_at=min(ended, work.now()) if day == today else ended))
+        db.add(WorkSession(user_id=current_user.id, kind=payload.kind, source=payload.source, quality=payload.quality,
+                           project_id=payload.project_id, note=payload.note, started_at=started,
+                           ended_at=min(ended, work.now()) if day == today else ended))
         db.commit()
     _run(go)
     work.sync_day(db, current_user, day)
@@ -123,6 +131,8 @@ def stop(session_id: int, payload: StopIn | None = None, current_user: User = De
     ended = (payload.ended_at if payload else None) or work.now()
     _run(lambda: work.check_times(session.started_at, ended))
     session.ended_at = ended
+    if payload and payload.quality is not None:
+        session.quality = payload.quality
     db.commit()
     work.sync_day(db, current_user, work.day_of(session, work.zone_of(db, current_user)))
     return work.overview(db, current_user)
@@ -143,6 +153,8 @@ def update(session_id: int, payload: SessionUpdate, current_user: User = Depends
         work.check_times(started, ended)
         if payload.kind:
             session.kind = payload.kind
+        if payload.quality is not None:
+            session.quality = payload.quality
         if payload.project_id is not None:
             session.project_id = payload.project_id
         if payload.clear_project:

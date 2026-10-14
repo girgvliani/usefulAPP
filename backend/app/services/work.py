@@ -125,7 +125,7 @@ def sync_day(db: Session, user: User, day: date) -> None:
 def view(db: Session, session: WorkSession, zone: ZoneInfo) -> dict:
     project = db.get(Project, session.project_id) if session.project_id else None
     return {
-        "id": session.id, "kind": session.kind, "note": session.note,
+        "id": session.id, "kind": session.kind, "note": session.note, "source": session.source or "timer", "quality": session.quality,
         "project": {"id": project.id, "name": project.name} if project else None,
         "started_at": aware(session.started_at).isoformat(),
         "ended_at": aware(session.ended_at).isoformat() if session.ended_at else None,

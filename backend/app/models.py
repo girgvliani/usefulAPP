@@ -385,6 +385,8 @@ class WorkSession(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
     kind: Mapped[str] = mapped_column(String(10), nullable=False)  # deep / shallow
+    source: Mapped[str] = mapped_column(String(10), nullable=False, default="timer")  # timer / book (the Deep Work book)
+    quality: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1-5, how deep it really was (the book asks)
     project_id: Mapped[int | None] = mapped_column(ForeignKey("projects.id", ondelete="SET NULL"), nullable=True)
     note: Mapped[str | None] = mapped_column(String(200), nullable=True)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
