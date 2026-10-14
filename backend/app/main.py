@@ -10,7 +10,7 @@ from app.config import settings
 from app.rate_limit import limiter
 from app.routers import (
     achievements, auth, books, customize, daily_logs, devices, fasting, finances, friends, goals, money, photos, income, life_areas, meals, milestones, profile, projects, questionnaire,
-    paths, sleep, stats, sub_classes, todos, xp,
+    paths, sleep, stats, sub_classes, todos, work, xp,
 )
 
 logger = logging.getLogger("life_rpg")
@@ -70,6 +70,7 @@ app.include_router(finances.router)
 app.include_router(sub_classes.router)
 app.include_router(paths.router)
 app.include_router(books.router)
+app.include_router(work.router)
 
 
 @app.get("/health")

@@ -48,6 +48,7 @@ SLEEP_DEBT = [(0, 1), (3.5, 0.75), (7, 0.5), (14, 0)]
 SLEEP_SPREAD = [(30, 1), (60, 0.6), (90, 0.3), (120, 0)]
 # Deep-work hours. Ericsson 1993: ~4h/day of full concentration is the ceiling.
 DEEP_WORK = [(0, 0), (1, 0.4), (2, 0.7), (3, 0.9), (4, 1)]
+DEEP_SHARE = [(0, 0), (0.25, 0.5), (0.5, 0.9), (0.6, 1)]  # share of the hours worked that were deep
 # Short-form video minutes → points lost. Nguyen 2025 meta-analysis:
 # r = -.38 with attention, -.41 with inhibitory control.
 SHORT_VIDEO = [(0, 0), (30, 4), (60, 8), (120, 14), (180, 20)]
@@ -248,7 +249,10 @@ def mental_power(logs, day, sleep_need=SLEEP_NEED):
         component('Sleep regularity', 8, None if spread is None else interp(spread, SLEEP_SPREAD),
                   f'bedtime drifts ±{spread:.0f} min' if spread is not None else ''),
         component('Sleep quality', 7, quality, quality_note),
-        component('Deep work', 25, None if deep is None else interp(deep, DEEP_WORK), f'{deep}h focused'),
+        component('Deep work', 20, None if deep is None else interp(deep, DEEP_WORK), f'{deep}h focused'),
+        # Of the hours worked, how many were deep: focus, not just long days
+        component('Deep share', 5, None if deep is None or not total or total < 1 else interp(min(1, deep / total), DEEP_SHARE),
+                  f'{round(100 * min(1, deep / total)) if deep is not None and total else 0}% of {total}h deep', 'log hours worked and deep hours'),
         component('Physical activity', 12, max(moves) if moves else None, f'{active_min or 0} min, {steps or 0} steps'),
         component('Outdoors', 8, None if outdoor is None else min(1, outdoor / 20), f'{outdoor} min'),
         component('Meditation', 5, None if meditation is None else min(1, meditation / 10), f'{meditation} min'),
