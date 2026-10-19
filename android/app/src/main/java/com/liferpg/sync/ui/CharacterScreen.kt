@@ -45,6 +45,7 @@ fun CharacterScreen(api: Api, onOpen: (Dest) -> Unit = {}) {
     // Until you've taken the questionnaire, the Character screen asks you to (null: couldn't tell)
     val taken = rememberLoader { runCatching { api.attempts().isNotEmpty() }.getOrNull() }
     val tip = rememberLoader { runCatching { api.tip("morning") }.getOrNull() }
+    val fast = rememberLoader { runCatching { api.fasts().active }.getOrNull() }
     val levelState = LocalLevel.current
     val scope = rememberCoroutineScope()
     // Character → category → stat; Back walks the same way
@@ -59,9 +60,12 @@ fun CharacterScreen(api: Api, onOpen: (Dest) -> Unit = {}) {
             else -> CharacterSheetView(
                 data, profile?.displayName, levelState?.level,
                 photoUrl = profile?.photoUrl,
+                badge = profile?.badge,
                 wornTitle = profile?.title,
                 askQuestionnaire = (taken.value as? Load.Ready)?.value == false,
                 tip = (tip.value as? Load.Ready)?.value,
+                fast = (fast.value as? Load.Ready)?.value,
+                onFasting = { onOpen(Dest.Fasting) },
                 onQuestionnaire = { onOpen(Dest.Questionnaire) },
                 onOpen = { openStat = it.code },
                 onOpenCategory = { openCategory = it.key },
@@ -85,7 +89,10 @@ internal fun CharacterSheetView(
     onQuestionnaire: () -> Unit = {},
     tip: com.liferpg.sync.Tip? = null,
     photoUrl: String? = null,
+    badge: com.liferpg.sync.AchievementBrief? = null,
     wornTitle: String? = null,
+    fast: com.liferpg.sync.FastInfo? = null,
+    onFasting: () -> Unit = {},
     onRefresh: () -> Unit,
 ) {
     Column(
@@ -93,7 +100,7 @@ internal fun CharacterSheetView(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Avatar(photoUrl, name ?: "?", 56.dp, ring = Rpg.Accent)
+            Avatar(photoUrl, name ?: "?", 56.dp, ring = Rpg.Accent, badge = badge)
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Text("“${(name ?: "Your character").uppercase()}”", style = MaterialTheme.typography.headlineLarge, color = Rpg.Accent)
                 wornTitle?.let { Text("🏆 $it", color = Rpg.Gold, fontWeight = FontWeight.Black, fontSize = 14.sp) }
@@ -101,6 +108,8 @@ internal fun CharacterSheetView(
             }
             TextButton(onClick = onRefresh) { Text("↻ Refresh") }
         }
+
+        fast?.let { FastingBadge(it, onFasting) }
 
         if (askQuestionnaire) {
             HudCard(Modifier.clickable(onClick = onQuestionnaire)) {

@@ -11,8 +11,8 @@ android {
         applicationId = "com.liferpg.sync"
         minSdk = 29
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.14"
+        versionCode = 17
+        versionName = "0.17"
         // ML Kit's pose detection ships native code for every CPU; phones like the Galaxy S23 only need arm64
         ndk { abiFilters += listOf("arm64-v8a") }
     }

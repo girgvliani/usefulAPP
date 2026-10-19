@@ -104,11 +104,42 @@ class Api(private val settings: Settings) {
     /** You (everything) and your friends (what they share) */
     suspend fun leaderboard(): List<FriendView> = list("/friends/leaderboard", ::parseFriendView)
 
+    // ---- Manage finances (subscriptions and recurring bills); each call returns the whole overview
+
+    suspend fun finances(): Finances = parseFinances(JSONObject(call("GET", "/finances")!!))
+
+    suspend fun addSubscription(body: JSONObject): Finances = parseFinances(JSONObject(call("POST", "/finances/subscriptions", body)!!))
+
+    suspend fun updateSubscription(id: Int, body: JSONObject): Finances = parseFinances(JSONObject(call("PATCH", "/finances/subscriptions/$id", body)!!))
+
+    suspend fun subscriptionPaid(id: Int): Finances = parseFinances(JSONObject(call("POST", "/finances/subscriptions/$id/paid")!!))
+
+    suspend fun deleteSubscription(id: Int): Finances = parseFinances(JSONObject(call("DELETE", "/finances/subscriptions/$id")!!))
+
+    // ---- Fasting
+
+    suspend fun fasts(): FastsOverview = parseFastsOverview(JSONObject(call("GET", "/fasts")!!))
+
+    suspend fun startFast(body: JSONObject): FastInfo = parseFast(JSONObject(call("POST", "/fasts", body)!!))
+
+    suspend fun endFast(id: Int): FastInfo = parseFast(JSONObject(call("POST", "/fasts/$id/end")!!))
+
+    suspend fun updateFast(id: Int, body: JSONObject): FastInfo = parseFast(JSONObject(call("PATCH", "/fasts/$id", body)!!))
+
+    suspend fun deleteFast(id: Int) {
+        call("DELETE", "/fasts/$id")
+    }
+
     // ---- Achievements, photos, camera reps
 
     suspend fun achievements(): Achievements = parseAchievements(JSONObject(call("GET", "/achievements")!!))
 
     /** null: back to the level title */
+    /** Shows an earned badge on the corner of your profile photo (null: none) */
+    suspend fun showBadge(key: String?) {
+        call("PUT", "/achievements/badge", JSONObject().put("key", key ?: JSONObject.NULL))
+    }
+
     suspend fun wearTitle(key: String?) {
         call("PUT", "/achievements/title", JSONObject().put("key", key ?: JSONObject.NULL))
     }

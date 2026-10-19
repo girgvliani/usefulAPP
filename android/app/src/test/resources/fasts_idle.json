@@ -1,0 +1,230 @@
+{
+ "active": null,
+ "history": [
+  {
+   "id": 5,
+   "kind": "intermittent",
+   "goal_hours": 18.0,
+   "note": null,
+   "started_at": "2026-10-05T11:18:41.027263+00:00",
+   "ended_at": "2026-10-06T05:30:41.027263+00:00",
+   "goal_end": "2026-10-06T05:18:41.027263+00:00",
+   "hours": 18.2,
+   "progress": 1.0,
+   "completed": true,
+   "active": false,
+   "day": "2026-10-06",
+   "stage": {
+    "from_hours": 16,
+    "name": "Ketosis starting",
+    "detail": "Ketone levels typically begin to climb.",
+    "next": {
+     "at_hours": 24,
+     "name": "Deep fast"
+    }
+   },
+   "eating_window": {
+    "opens": "2026-10-06T05:30:41.027263+00:00",
+    "closes": "2026-10-06T11:30:41.027263+00:00"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "extended",
+   "goal_hours": 24.0,
+   "note": null,
+   "started_at": "2026-10-04T04:30:41.027263+00:00",
+   "ended_at": "2026-10-05T05:30:41.027263+00:00",
+   "goal_end": "2026-10-05T04:30:41.027263+00:00",
+   "hours": 25.0,
+   "progress": 1.0,
+   "completed": true,
+   "active": false,
+   "day": "2026-10-05",
+   "stage": {
+    "from_hours": 24,
+    "name": "Deep fast",
+    "detail": "Glycogen is largely used up; drink water and get electrolytes.",
+    "next": {
+     "at_hours": 48,
+     "name": "Extended fast"
+    }
+   },
+   "eating_window": null
+  },
+  {
+   "id": 3,
+   "kind": "intermittent",
+   "goal_hours": 16.0,
+   "note": null,
+   "started_at": "2026-10-03T17:30:41.027263+00:00",
+   "ended_at": "2026-10-04T05:30:41.027263+00:00",
+   "goal_end": "2026-10-04T09:30:41.027263+00:00",
+   "hours": 12.0,
+   "progress": 0.75,
+   "completed": false,
+   "active": false,
+   "day": "2026-10-04",
+   "stage": {
+    "from_hours": 12,
+    "name": "Fat burning rising",
+    "detail": "Liver glycogen runs low and the body leans on fat.",
+    "next": {
+     "at_hours": 16,
+     "name": "Ketosis starting"
+    }
+   },
+   "eating_window": {
+    "opens": "2026-10-04T05:30:41.027263+00:00",
+    "closes": "2026-10-04T13:30:41.027263+00:00"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "intermittent",
+   "goal_hours": 16.0,
+   "note": null,
+   "started_at": "2026-10-02T12:30:41.027263+00:00",
+   "ended_at": "2026-10-03T05:30:41.027263+00:00",
+   "goal_end": "2026-10-03T04:30:41.027263+00:00",
+   "hours": 17.0,
+   "progress": 1.0,
+   "completed": true,
+   "active": false,
+   "day": "2026-10-03",
+   "stage": {
+    "from_hours": 16,
+    "name": "Ketosis starting",
+    "detail": "Ketone levels typically begin to climb.",
+    "next": {
+     "at_hours": 24,
+     "name": "Deep fast"
+    }
+   },
+   "eating_window": {
+    "opens": "2026-10-03T05:30:41.027263+00:00",
+    "closes": "2026-10-03T13:30:41.027263+00:00"
+   }
+  },
+  {
+   "id": 1,
+   "kind": "intermittent",
+   "goal_hours": 16.0,
+   "note": null,
+   "started_at": "2026-10-01T13:00:41.027263+00:00",
+   "ended_at": "2026-10-02T05:30:41.027263+00:00",
+   "goal_end": "2026-10-02T05:00:41.027263+00:00",
+   "hours": 16.5,
+   "progress": 1.0,
+   "completed": true,
+   "active": false,
+   "day": "2026-10-02",
+   "stage": {
+    "from_hours": 16,
+    "name": "Ketosis starting",
+    "detail": "Ketone levels typically begin to climb.",
+    "next": {
+     "at_hours": 24,
+     "name": "Deep fast"
+    }
+   },
+   "eating_window": {
+    "opens": "2026-10-02T05:30:41.027263+00:00",
+    "closes": "2026-10-02T13:30:41.027263+00:00"
+   }
+  }
+ ],
+ "presets": {
+  "intermittent": [
+   {
+    "name": "14:10",
+    "hours": 14,
+    "note": "A gentle start"
+   },
+   {
+    "name": "16:8",
+    "hours": 16,
+    "note": "The classic: skip breakfast or a late dinner"
+   },
+   {
+    "name": "18:6",
+    "hours": 18,
+    "note": "A 6-hour eating window"
+   },
+   {
+    "name": "20:4",
+    "hours": 20,
+    "note": "The warrior diet"
+   },
+   {
+    "name": "OMAD",
+    "hours": 23,
+    "note": "One meal a day"
+   }
+  ],
+  "extended": [
+   {
+    "name": "24 h",
+    "hours": 24,
+    "note": "Dinner to dinner"
+   },
+   {
+    "name": "36 h",
+    "hours": 36,
+    "note": "Skip a whole day of food"
+   },
+   {
+    "name": "48 h",
+    "hours": 48,
+    "note": "Two days: check with a doctor if you have a condition"
+   },
+   {
+    "name": "72 h",
+    "hours": 72,
+    "note": "Three days: only with experience, and ideally a doctor's OK"
+   }
+  ]
+ },
+ "stages": [
+  {
+   "at_hours": 0,
+   "name": "Digesting",
+   "detail": "Your last meal is still being absorbed."
+  },
+  {
+   "at_hours": 4,
+   "name": "Blood sugar settling",
+   "detail": "Insulin falls back toward its baseline."
+  },
+  {
+   "at_hours": 12,
+   "name": "Fat burning rising",
+   "detail": "Liver glycogen runs low and the body leans on fat."
+  },
+  {
+   "at_hours": 16,
+   "name": "Ketosis starting",
+   "detail": "Ketone levels typically begin to climb."
+  },
+  {
+   "at_hours": 24,
+   "name": "Deep fast",
+   "detail": "Glycogen is largely used up; drink water and get electrolytes."
+  },
+  {
+   "at_hours": 48,
+   "name": "Extended fast",
+   "detail": "Hunger often eases; keep up salt, potassium and magnesium."
+  },
+  {
+   "at_hours": 72,
+   "name": "Long fast",
+   "detail": "Break it gently, with a small meal. Longer fasts belong under medical supervision."
+  }
+ ],
+ "totals": {
+  "completed": 4,
+  "this_week": 4,
+  "longest_hours": 25.0
+ }
+}

@@ -67,6 +67,7 @@ data class Profile(
     val publicName: String = "nickname",  // what friends and the leaderboard see: name / nickname / code
     val photoUrl: String? = null,  // /photos/{token}.jpg on the server
     val title: String? = null,     // the achievement title you wear
+    val badge: AchievementBrief? = null,  // the badge on the corner of your photo
 )
 
 data class MealItem(val name: String, val grams: Double?, val kcal: Double, val protein: Double, val carbs: Double, val fat: Double)
@@ -257,6 +258,7 @@ fun parseProfile(json: JSONObject) = Profile(
     sex = json.stringOrNull("sex"),
     photoUrl = if (json.has("photo_url")) json.stringOrNull("photo_url") else null,
     title = if (json.has("title")) json.stringOrNull("title") else null,
+    badge = json.optJSONObject("badge")?.let(::parseShownBadge),
 )
 
 fun parseMeal(json: JSONObject) = Meal(
@@ -477,6 +479,7 @@ data class FriendView(
     val goals: List<FriendGoal>?,
     val photoUrl: String? = null,
     val achievements: Showcase? = null,  // null when they don't share it
+    val badge: AchievementBrief? = null,  // the badge they show on their photo
 )
 
 data class FriendRequest(val requestId: Int, val name: String, val code: String)
@@ -519,6 +522,7 @@ fun parseFriendView(json: JSONObject) = FriendView(
             AchievementBrief(b.getString("key"), "", b.getString("icon"), b.getString("name"), b.getInt("tier"), 0, null)
         })
     },
+    badge = json.optJSONObject("badge")?.let(::parseShownBadge),
 )
 
 fun parseFriendsOverview(json: JSONObject): FriendsOverview {
@@ -534,7 +538,10 @@ fun parseFriendsOverview(json: JSONObject): FriendsOverview {
 }
 
 /** One player on the global leaderboard: name, level, title and XP only. rank is null when you're hidden. */
-data class GlobalRow(val id: Int, val name: String, val level: Int, val title: String, val xp: Int, val me: Boolean, val rank: Int?, val photoUrl: String? = null)
+data class GlobalRow(
+    val id: Int, val name: String, val level: Int, val title: String, val xp: Int, val me: Boolean, val rank: Int?,
+    val photoUrl: String? = null, val badge: AchievementBrief? = null,
+)
 
 data class GlobalBoard(val players: Int, val top: List<GlobalRow>, val you: GlobalRow)
 
@@ -542,6 +549,7 @@ private fun parseGlobalRow(r: JSONObject) = GlobalRow(
     r.getInt("id"), r.getString("name"), r.getInt("level"), r.getString("title"), r.getInt("xp"), r.optBoolean("me"),
     if (r.isNull("rank")) null else r.getInt("rank"),
     if (r.has("photo_url") && !r.isNull("photo_url")) r.getString("photo_url") else null,
+    r.optJSONObject("badge")?.let(::parseShownBadge),
 )
 
 fun parseGlobalBoard(json: JSONObject) =
@@ -633,7 +641,10 @@ data class AchievementItem(
 /** A story: its chapters (achievement keys, in order), how many are done and the next one */
 data class StoryInfo(val key: String, val name: String, val icon: String, val blurb: String, val chapters: List<String>, val done: Int, val next: String?)
 
-data class Achievements(val earned: Int, val total: Int, val xp: Int, val title: String?, val stories: List<StoryInfo>, val items: List<AchievementItem>) {
+data class Achievements(
+    val earned: Int, val total: Int, val xp: Int, val title: String?, val stories: List<StoryInfo>, val items: List<AchievementItem>,
+    val badge: String? = null,  // the key of the badge on your photo
+) {
     fun item(key: String) = items.firstOrNull { it.brief.key == key }
 }
 
@@ -644,6 +655,9 @@ fun parseAchievementBrief(j: JSONObject) = AchievementBrief(
     j.getString("key"), j.optString("story"), j.getString("icon"), j.getString("name"), j.getInt("tier"), j.optInt("xp"),
     if (j.has("title") && !j.isNull("title")) j.getString("title") else null,
 )
+
+/** {key, icon, name, tier}: the badge someone shows on their photo */
+fun parseShownBadge(j: JSONObject) = AchievementBrief(j.getString("key"), "", j.getString("icon"), j.getString("name"), j.getInt("tier"), 0, null)
 
 fun parseAchievements(json: JSONObject) = Achievements(
     earned = json.getInt("earned"),
@@ -663,4 +677,5 @@ fun parseAchievements(json: JSONObject) = Achievements(
             a.getDouble("progress"), if (a.isNull("earned_at")) null else a.getString("earned_at"),
         )
     },
+    badge = if (json.has("badge") && !json.isNull("badge")) json.getString("badge") else null,
 )

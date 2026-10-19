@@ -1,0 +1,242 @@
+{
+ "currency": "GEL",
+ "subscriptions": [
+  {
+   "id": 3,
+   "name": "Rent",
+   "amount": 1200.0,
+   "currency": "GEL",
+   "cycle": "monthly",
+   "cycle_label": "Monthly",
+   "next_due": "2026-10-05",
+   "days_until": -2,
+   "status": "overdue",
+   "category": "Rent & utilities",
+   "note": null,
+   "autopay": false,
+   "active": true,
+   "remind_days": 2,
+   "last_paid": null,
+   "monthly": 1200.0,
+   "yearly": 14400.0
+  },
+  {
+   "id": 1,
+   "name": "Netflix",
+   "amount": 15.99,
+   "currency": "USD",
+   "cycle": "monthly",
+   "cycle_label": "Monthly",
+   "next_due": "2026-10-08",
+   "days_until": 1,
+   "status": "soon",
+   "category": "Streaming",
+   "note": null,
+   "autopay": true,
+   "active": true,
+   "remind_days": 2,
+   "last_paid": null,
+   "monthly": 15.99,
+   "yearly": 191.88
+  },
+  {
+   "id": 2,
+   "name": "Spotify",
+   "amount": 18.99,
+   "currency": "GEL",
+   "cycle": "monthly",
+   "cycle_label": "Monthly",
+   "next_due": "2026-10-13",
+   "days_until": 6,
+   "status": "soon",
+   "category": "Music",
+   "note": null,
+   "autopay": true,
+   "active": true,
+   "remind_days": 2,
+   "last_paid": null,
+   "monthly": 18.99,
+   "yearly": 227.88
+  },
+  {
+   "id": 5,
+   "name": "iCloud 200 GB",
+   "amount": 2.99,
+   "currency": "USD",
+   "cycle": "monthly",
+   "cycle_label": "Monthly",
+   "next_due": "2026-10-19",
+   "days_until": 12,
+   "status": "later",
+   "category": "Cloud & storage",
+   "note": null,
+   "autopay": true,
+   "active": true,
+   "remind_days": 2,
+   "last_paid": null,
+   "monthly": 2.99,
+   "yearly": 35.88
+  },
+  {
+   "id": 6,
+   "name": "Magti phone + internet",
+   "amount": 45.0,
+   "currency": "GEL",
+   "cycle": "monthly",
+   "cycle_label": "Monthly",
+   "next_due": "2026-10-27",
+   "days_until": 20,
+   "status": "later",
+   "category": "Phone & internet",
+   "note": null,
+   "autopay": false,
+   "active": true,
+   "remind_days": 2,
+   "last_paid": null,
+   "monthly": 45.0,
+   "yearly": 540.0
+  },
+  {
+   "id": 4,
+   "name": "Gym",
+   "amount": 600.0,
+   "currency": "GEL",
+   "cycle": "yearly",
+   "cycle_label": "Yearly",
+   "next_due": "2026-11-21",
+   "days_until": 45,
+   "status": "later",
+   "category": "Gym & health",
+   "note": null,
+   "autopay": true,
+   "active": true,
+   "remind_days": 2,
+   "last_paid": null,
+   "monthly": 50.0,
+   "yearly": 600.0
+  }
+ ],
+ "upcoming": [
+  {
+   "id": 3,
+   "name": "Rent",
+   "amount": 1200.0,
+   "currency": "GEL",
+   "date": "2026-10-05",
+   "days_until": -2
+  },
+  {
+   "id": 1,
+   "name": "Netflix",
+   "amount": 15.99,
+   "currency": "USD",
+   "date": "2026-10-08",
+   "days_until": 1
+  },
+  {
+   "id": 2,
+   "name": "Spotify",
+   "amount": 18.99,
+   "currency": "GEL",
+   "date": "2026-10-13",
+   "days_until": 6
+  },
+  {
+   "id": 5,
+   "name": "iCloud 200 GB",
+   "amount": 2.99,
+   "currency": "USD",
+   "date": "2026-10-19",
+   "days_until": 12
+  },
+  {
+   "id": 6,
+   "name": "Magti phone + internet",
+   "amount": 45.0,
+   "currency": "GEL",
+   "date": "2026-10-27",
+   "days_until": 20
+  },
+  {
+   "id": 3,
+   "name": "Rent",
+   "amount": 1200.0,
+   "currency": "GEL",
+   "date": "2026-11-05",
+   "days_until": 29
+  }
+ ],
+ "totals": {
+  "active": 6,
+  "monthly": {
+   "GEL": 1313.99,
+   "USD": 18.98
+  },
+  "yearly": {
+   "GEL": 15767.88,
+   "USD": 227.76
+  },
+  "next_30_days": {
+   "GEL": 2463.99,
+   "USD": 18.98
+  },
+  "by_category": [
+   {
+    "category": "Rent & utilities",
+    "monthly": {
+     "GEL": 1200.0
+    }
+   },
+   {
+    "category": "Gym & health",
+    "monthly": {
+     "GEL": 50.0
+    }
+   },
+   {
+    "category": "Phone & internet",
+    "monthly": {
+     "GEL": 45.0
+    }
+   },
+   {
+    "category": "Music",
+    "monthly": {
+     "GEL": 18.99
+    }
+   },
+   {
+    "category": "Streaming",
+    "monthly": {
+     "USD": 15.99
+    }
+   },
+   {
+    "category": "Cloud & storage",
+    "monthly": {
+     "USD": 2.99
+    }
+   }
+  ]
+ },
+ "cycles": {
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+  "quarterly": "Every 3 months",
+  "yearly": "Yearly"
+ },
+ "categories": [
+  "Streaming",
+  "Music",
+  "Software",
+  "Cloud & storage",
+  "Phone & internet",
+  "Gym & health",
+  "News & reading",
+  "Gaming",
+  "Insurance",
+  "Rent & utilities",
+  "Loans",
+  "Other"
+ ]
+}

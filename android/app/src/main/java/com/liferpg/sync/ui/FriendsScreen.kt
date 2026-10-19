@@ -237,7 +237,7 @@ private fun GlobalRowView(row: GlobalRow) {
             when (row.rank) { null -> "–"; 1 -> "🥇"; 2 -> "🥈"; 3 -> "🥉"; else -> "${row.rank}" },
             Modifier.width(40.dp), fontWeight = FontWeight.Black, color = Rpg.Muted,
         )
-        Avatar(row.photoUrl, row.name, 34.dp)
+        Avatar(row.photoUrl, row.name, 34.dp, badge = row.badge)
         Column(Modifier.weight(1f).padding(start = 10.dp)) {
             Text(if (row.me) "${row.name} (you)" else row.name, fontWeight = if (row.me) FontWeight.Black else FontWeight.Normal,
                 color = if (row.me) Rpg.Accent else Rpg.Text)
@@ -280,7 +280,7 @@ internal fun Leaderboard(board: Board, rows: List<FriendView>) {
 internal fun FriendCard(friend: FriendView, onRemove: () -> Unit) {
     HudCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Avatar(friend.photoUrl, friend.name, 48.dp, ring = Rpg.Outline)
+            Avatar(friend.photoUrl, friend.name, 48.dp, ring = Rpg.Outline, badge = friend.badge)
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(friend.name, fontWeight = FontWeight.Black, fontSize = 18.sp)
                 Text(friend.code, color = Rpg.Muted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)

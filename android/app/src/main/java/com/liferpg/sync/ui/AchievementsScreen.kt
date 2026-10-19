@@ -75,6 +75,15 @@ fun AchievementsScreen(api: Api) {
         open?.let { item ->
             AchievementDialog(
                 item, wearing = all.title == item.brief.key,
+                shown = all.badge == item.brief.key,
+                onShow = { key ->
+                    scope.launch {
+                        runCatching { api.showBadge(key) }
+                            .onSuccess { message = if (key == null) "No badge on your photo" else "${item.brief.name} now shows on your profile photo"; data.reload() }
+                            .onFailure { message = "❌ ${it.message}" }
+                        open = null
+                    }
+                },
                 onWear = { key ->
                     scope.launch {
                         runCatching { api.wearTitle(key) }
@@ -189,17 +198,22 @@ internal fun progressText(item: AchievementItem): String {
 
 /** One badge: what it takes, how far along you are, its XP and title */
 @Composable
-internal fun AchievementDialog(item: AchievementItem, wearing: Boolean, onWear: (String?) -> Unit, onDismiss: () -> Unit) {
+internal fun AchievementDialog(
+    item: AchievementItem, wearing: Boolean, onWear: (String?) -> Unit, onDismiss: () -> Unit,
+    shown: Boolean = false, onShow: (String?) -> Unit = {},
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Rpg.Surface,
         confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
-        text = { AchievementDetail(item, wearing, onWear) },
+        text = { AchievementDetail(item, wearing, onWear, shown, onShow) },
     )
 }
 
 @Composable
-internal fun AchievementDetail(item: AchievementItem, wearing: Boolean, onWear: (String?) -> Unit = {}) {
+internal fun AchievementDetail(
+    item: AchievementItem, wearing: Boolean, onWear: (String?) -> Unit = {}, shown: Boolean = false, onShow: (String?) -> Unit = {},
+) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         HexBadge(item.brief.icon, item.brief.tier, item.earned, 116.dp)
         Text(item.brief.name.uppercase(), fontWeight = FontWeight.Black, fontSize = 20.sp, letterSpacing = 1.sp, textAlign = TextAlign.Center)
@@ -215,6 +229,12 @@ internal fun AchievementDetail(item: AchievementItem, wearing: Boolean, onWear: 
             Text(progressText(item), color = Rpg.Muted, fontSize = 12.sp)
         } else {
             Text("Not earned yet", color = Rpg.Muted, fontSize = 13.sp)
+        }
+        if (item.earned) {
+            if (shown) OutlinedButton(onClick = { onShow(null) }) { Text("Take it off my photo") }
+            else OutlinedButton(onClick = { onShow(item.brief.key) }) { Text("🖼️ Show on my photo") }
+            Text("One badge sits on the corner of your profile photo, wherever friends and the leaderboard see it.",
+                color = Rpg.Muted, fontSize = 12.sp, textAlign = TextAlign.Center)
         }
         item.brief.title?.let { title ->
             Text("Title: “$title”", color = Rpg.Gold, fontWeight = FontWeight.Black, fontSize = 15.sp)

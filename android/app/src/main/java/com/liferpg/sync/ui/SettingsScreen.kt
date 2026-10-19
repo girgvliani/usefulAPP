@@ -478,7 +478,7 @@ private fun ProfilePhotoCard(api: Api, profile: Profile, onSaved: () -> Unit) {
     HudCard {
         SectionTitle("Profile photo")
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Avatar(profile.photoUrl, profile.displayName ?: profile.nickname ?: "?", 72.dp, ring = Rpg.Accent)
+            Avatar(profile.photoUrl, profile.displayName ?: profile.nickname ?: "?", 72.dp, ring = Rpg.Accent, badge = profile.badge)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Button(enabled = !busy, onClick = {
                     pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))

@@ -32,12 +32,14 @@ private val CATEGORIES: Map<String, List<Pair<String, (String) -> Boolean>>> = m
     "H" to listOf(
         "🍽️ Eating" to { n -> n in setOf("Calories on target", "Protein", "Meals logged") },
         "⚖️ Body" to { n -> n == "Weight trend" },
+        "⏳ Fasting" to { n -> n == "Fasting rhythm" },
     ),
     "INT" to listOf("📚 Learning" to { _ -> true }),
     "DIS" to listOf(
         "✅ Habits" to { n -> n in setOf("Daily check-ins", "Slept 7-9h", "Showered") || n.endsWith("push-ups") },
         "📋 Tasks" to { n -> n == "Tasks done on time" },
         "🍽️ Eating" to { n -> n == "Ate within calories" },
+        "⏳ Fasting" to { n -> n == "Fasts kept" },
     ),
     "FOC" to listOf(
         "📱 Feeds" to { n -> n == "Reels / Shorts / TikTok" || n == "Social feeds" },
@@ -77,6 +79,8 @@ private val TIPS = mapOf(
     "Showered" to "Shower daily and tick it in the check-in.",
     "Tasks done on time" to "Finish tasks before their deadline.",
     "Ate within calories" to "Stay within your calorie target.",
+    "Fasts kept" to "Pick a fast you can finish; ending early still counts against this.",
+    "Fasting rhythm" to "Complete 5 fasts a week (a 16:8 most days is enough).",
     "Social feeds" to "30 minutes of social feeds a day is plenty.",
     "Unlocks" to "Put the phone in another room while you work.",
     "Phone after midnight" to "Phone away by midnight.",

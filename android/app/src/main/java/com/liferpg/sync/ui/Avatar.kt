@@ -6,6 +6,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -24,6 +25,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import com.liferpg.sync.AchievementBrief
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -52,9 +54,26 @@ object PhotoCache {
     }
 }
 
-/** A round profile photo, or the name's first letter on the accent gradient */
+/**
+ * A round profile photo, or the name's first letter on the accent gradient, with the badge its owner
+ * chose (if any) on the top-right corner
+ */
 @Composable
-fun Avatar(path: String?, name: String, size: Dp, modifier: Modifier = Modifier, ring: Color? = null) {
+fun Avatar(path: String?, name: String, size: Dp, modifier: Modifier = Modifier, ring: Color? = null, badge: AchievementBrief? = null) {
+    if (badge == null) {
+        Photo(path, name, size, modifier, ring)
+        return
+    }
+    val corner = maxOf(size * 0.5f, Dp(18f))
+    Box(modifier.size(size)) {
+        Photo(path, name, size, Modifier, ring)
+        HexBadge(badge.icon, badge.tier, earned = true, size = corner,
+            modifier = Modifier.align(Alignment.TopEnd).offset(x = corner * 0.22f, y = -corner * 0.22f))
+    }
+}
+
+@Composable
+private fun Photo(path: String?, name: String, size: Dp, modifier: Modifier, ring: Color?) {
     val base = LocalServerUrl.current
     val url = path?.let { if (it.startsWith("http")) it else base + it }
     val image by produceState(url?.let { PhotoCache.cached(it) }, url) {

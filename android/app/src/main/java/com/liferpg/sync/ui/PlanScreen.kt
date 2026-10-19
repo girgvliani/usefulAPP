@@ -39,6 +39,7 @@ data class PlanData(
     val projects: List<Project>,
     val skills: List<Skill>,
     val babySteps: BabySteps? = null,  // null if it couldn't load; the card then just opens the page
+    val finances: com.liferpg.sync.Finances? = null,
 )
 
 /** One page with everything you're working toward; each card opens its full list. */
@@ -52,7 +53,8 @@ fun PlanScreen(api: Api, onOpen: (Dest) -> Unit) {
             val projects = async { api.projects() }
             val skills = async { api.skills() }
             val babySteps = async { runCatching { api.babySteps() }.getOrNull() }
-            PlanData(goals.await(), milestones.await(), quests.await(), projects.await(), skills.await(), babySteps.await())
+            val finances = async { runCatching { api.finances() }.getOrNull() }
+            PlanData(goals.await(), milestones.await(), quests.await(), projects.await(), skills.await(), babySteps.await(), finances.await())
         }
     }
     var goalPreset by remember { mutableStateOf<GoalPreset?>(null) }
@@ -136,6 +138,17 @@ internal fun PlanOverview(
                 PreviewRow(s.title, s.note)
                 if (s.applies) Meter((s.progress ?: 0.0).toFloat(), Rpg.Accent)
             }
+        }
+
+        val finances = data.finances
+        PlanCard(
+            Dest.Finances,
+            if (finances != null && finances.active > 0)
+                "${finances.active} ${if (finances.active == 1) "subscription" else "subscriptions"} · ${finances.monthly.entries.joinToString(" + ") { com.liferpg.sync.money(it.value, it.key) }} a month"
+            else "Subscriptions and bills: what they cost, when they're due",
+            onOpen,
+        ) {
+            finances?.upcoming?.take(3)?.forEach { u -> PreviewRow(u.name, "${com.liferpg.sync.money(u.amount, u.currency)} · ${com.liferpg.sync.whenText(u.daysUntil)}") }
         }
     }
 }
