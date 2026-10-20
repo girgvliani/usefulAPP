@@ -30,7 +30,7 @@ def _updates(payload: DailyLogIn) -> dict:
 
 def _to_schema(log: DailyLog) -> DailyLogOut:
     return DailyLogOut(
-        date=log.date, auto=log.auto or {}, manual=log.manual or {}, merged=daily_logs.merged(log), updated_at=log.updated_at
+        date=log.date, auto=log.auto or {}, manual=log.manual or {}, journal=log.journal or {}, merged=daily_logs.merged(log), updated_at=log.updated_at
     )
 
 

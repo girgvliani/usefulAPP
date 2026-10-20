@@ -99,6 +99,6 @@ def evening(db: Session, user: User) -> dict:
     if steps < profile.steps_target:
         return {"title": f"👟 {profile.steps_target - steps:,} steps to go today",
                 "detail": f"{steps:,} of your {profile.steps_target:,}. A 20-minute walk is about 2,500.", "stat": "STA", "points": 0}
-    if not (log and log.manual):
+    if not (log and daily_logs.checked_in(log)):
         return {"title": "📝 Do your check-in", "detail": "30 seconds: sleep, work, learning, push-ups, people.", "stat": "DIS", "points": 0}
     return {"title": "😴 Wind down", "detail": "Phone away by midnight and aim for 7-9 hours of sleep.", "stat": "MP", "points": 0}

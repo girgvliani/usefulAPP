@@ -48,7 +48,7 @@ def streaks(db: Session, user: User) -> dict:
 
     rows = daily_logs.list_logs(db, user, since, today)
     logs = {row.date: daily_logs.merged(row) for row in rows}
-    checked_in = {row.date for row in rows if row.manual}
+    checked_in = {row.date for row in rows if daily_logs.checked_in(row)}
     pushups: dict[date, int] = {}
     for day, entry in logs.items():
         if (count := _field(entry, 'body', 'pushups')) is not None:

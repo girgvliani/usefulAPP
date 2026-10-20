@@ -12,6 +12,7 @@ from sqlalchemy import (
     Integer,
     JSON,
     String,
+    Text,
     UniqueConstraint,
     func,
 )
@@ -117,7 +118,8 @@ class Income(Base):
 
 class DailyLog(Base):
     """One row per user per day, shaped like the check-in: {section: {field: value}}.
-    `auto` is written by devices (phone sync), `manual` by check-ins; manual wins per field."""
+    `auto` is written by devices (phone sync), `journal` by journal entries (worked out again from the
+    day's entries each time one changes), `manual` by check-ins; manual wins, then journal, per field."""
     __tablename__ = "daily_logs"
     __table_args__ = (UniqueConstraint("user_id", "date", name="uq_daily_log_user_date"),)
 
@@ -126,6 +128,7 @@ class DailyLog(Base):
     date: Mapped[date] = mapped_column(Date, nullable=False)
     auto: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     manual: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    journal: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False, server_default="{}")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
@@ -404,3 +407,33 @@ class WellbeingCheck(Base):
     day: Mapped[date] = mapped_column(Date, nullable=False)
     answers: Mapped[list] = mapped_column(JSON, nullable=False)
     score: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class JournalEntry(Base):
+    """What someone wrote about their day (services/journal.py) and what it logged, as they confirmed it:
+    [{type: field / sub / skill, ...}]. The day's `journal` values are summed up from these."""
+    __tablename__ = "journal_entries"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    items: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class UserSkill(Base):
+    """A hidden skill someone unlocked by doing it (services/skills.py): one from the catalogue
+    (skill_library.py) or their own (custom, key "my_<slug>"). Practice lives in the day logs."""
+    __tablename__ = "user_skills"
+    __table_args__ = (UniqueConstraint("user_id", "key", name="uq_user_skill"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    key: Mapped[str] = mapped_column(String(40), nullable=False)
+    name: Mapped[str] = mapped_column(String(40), nullable=False)
+    icon: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    area: Mapped[str] = mapped_column(String(20), nullable=False)
+    custom: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    unlocked_on: Mapped[date] = mapped_column(Date, nullable=False)
+    entry_id: Mapped[int | None] = mapped_column(ForeignKey("journal_entries.id", ondelete="SET NULL"), nullable=True)

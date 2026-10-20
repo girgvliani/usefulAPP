@@ -95,7 +95,7 @@ def sync_day(db: Session, user: User, day: date) -> None:
     if log is None and not done:
         return
     if log is None:
-        log = DailyLog(user_id=user.id, date=day, auto={}, manual={})
+        log = DailyLog(user_id=user.id, date=day, auto={}, manual={}, journal={})
         db.add(log)
     auto = {section: dict(fields) for section, fields in (log.auto or {}).items()}
     work = auto.pop("work", {})
@@ -117,7 +117,7 @@ def sync_day(db: Session, user: User, day: date) -> None:
         if custom:
             auto["custom"] = custom
     log.auto = auto  # a new dict, so the JSON column is saved
-    if not log.auto and not log.manual:
+    if daily_logs.is_empty(log):
         db.delete(log)
     db.commit()
 

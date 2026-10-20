@@ -177,7 +177,7 @@ def facts(db: Session, user: User, level: int | None = None) -> dict:
     checked_in: set[date] = set()
     for row in daily_logs.list_logs(db, user, date(2000, 1, 1), today):
         days[row.date] = daily_logs.merged(row)
-        if row.manual:
+        if daily_logs.checked_in(row):
             checked_in.add(row.date)
 
     def get(entry, section, key):

@@ -285,7 +285,8 @@ class DailyLogOut(BaseModel):
     date: date
     auto: dict
     manual: dict
-    merged: dict  # what the stats use: auto, overridden field by field by manual
+    journal: dict = {}  # summed up from the day's journal entries
+    merged: dict  # what the stats use: auto, overridden field by field by journal, then manual
     updated_at: datetime | None
 
 

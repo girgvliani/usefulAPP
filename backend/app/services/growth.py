@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import DailyLog, User, UserPath
-from app.services import achievements, books, character_stats, levels, profiles
+from app.services import achievements, books, character_stats, daily_logs, levels, profiles
 
 POINTS = ((30, "A month ago"), (90, "Three months ago"), (365, "A year ago"))
 
@@ -61,7 +61,7 @@ def timeline(db: Session, user: User, sheet_for: Callable[[date], dict]) -> dict
         book = books.BOOKS.get(key)
         if book and len(read) >= len(book.chapters) and max(read.values()) >= since.isoformat():
             finished += 1
-    checkins = sum(1 for log in db.scalars(select(DailyLog).where(DailyLog.user_id == user.id, DailyLog.date >= since)) if log.manual)
+    checkins = sum(1 for log in db.scalars(select(DailyLog).where(DailyLog.user_id == user.id, DailyLog.date >= since)) if daily_logs.checked_in(log))
     paths_started = [p.path_key for p in db.scalars(select(UserPath).where(UserPath.user_id == user.id, UserPath.started_on >= since))]
     year = {
         "since": since.isoformat(), "days": (today - since).days, "whole_year": since == today - timedelta(days=365),

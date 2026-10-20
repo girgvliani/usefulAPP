@@ -2,7 +2,7 @@
 counted twice and past days count too.
 
 XP = quest XP (life areas: todos, projects, milestones, habits) + daily activity XP (below)
-     + GOAL_XP per goal reached + each earned achievement's bonus XP.
+     + GOAL_XP per goal reached + each earned achievement's bonus XP + paths, books and hidden skills.
 Levels get steadily longer: reaching level L takes 50·L·(L+1) XP (L1 100, L2 300, L5 1,500, L10 5,500).
 """
 
@@ -108,7 +108,7 @@ def summary(db: Session, user: User) -> dict:
         'bedtime': profiles.bedtime(profile),
     }
 
-    days = {row.date.isoformat(): {**daily_logs.merged(row), '_checked_in': bool(row.manual)} for row in rows}
+    days = {row.date.isoformat(): {**daily_logs.merged(row), '_checked_in': daily_logs.checked_in(row)} for row in rows}
     activity = 0
     per_day: dict[str, int] = {}
     today_items: list[tuple[str, int]] = []
@@ -137,6 +137,13 @@ def summary(db: Session, user: User) -> dict:
         if day == today.isoformat():
             today_items = today_items + items
     book_xp = sum(xp for items in book_info['by_day'].values() for _, xp in items)
+    # Hidden skills: days practised and the day each was found (services/skills.py)
+    from app.services import skills
+    skill_info = skills.summary(db, user, days)
+    for day, items in skill_info['by_day'].items():
+        per_day[day] = per_day.get(day, 0) + sum(xp for _, xp in items)
+        if day == today.isoformat():
+            today_items = today_items + items
     history = [
         {'date': d, 'xp': per_day.get(d, 0)}
         for d in ((today - timedelta(days=back)).isoformat() for back in range(HISTORY_DAYS - 1, -1, -1))
@@ -151,7 +158,7 @@ def summary(db: Session, user: User) -> dict:
 
     from app.services import achievements
     bonus = achievements.xp_earned(db, user)
-    xp = activity + quests + GOAL_XP * reached + bonus + path_xp + book_xp
+    xp = activity + quests + GOAL_XP * reached + bonus + path_xp + book_xp + skill_info['xp']
     level = level_for(xp)
     return {
         'level': level,
@@ -162,7 +169,7 @@ def summary(db: Session, user: User) -> dict:
         'next_level_xp': xp_for_level(level + 1),
         'today_xp': sum(value for _, value in today_items),
         'today': [{'reason': reason, 'xp': value} for reason, value in today_items],
-        'sources': {'activity': activity, 'quests': quests, 'goals': GOAL_XP * reached, 'achievements': bonus, 'paths': path_xp, 'books': book_xp},
+        'sources': {'activity': activity, 'quests': quests, 'goals': GOAL_XP * reached, 'achievements': bonus, 'paths': path_xp, 'books': book_xp, 'skills': skill_info['xp']},
         'history': history,
-        'per_day': per_day,  # {day: XP from activity, paths and books}; for the growth timeline, not in /stats/level
+        'per_day': per_day,  # {day: XP from activity, paths, books and skills}; for the growth timeline, not in /stats/level
     }

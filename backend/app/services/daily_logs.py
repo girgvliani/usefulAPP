@@ -20,7 +20,17 @@ def merge_sections(base: dict, updates: dict) -> dict:
 
 
 def merged(log: DailyLog) -> dict:
-    return merge_sections(log.auto or {}, log.manual or {})
+    """What the stats read: the phone's values, overridden by the journal's, overridden by the check-in's"""
+    return merge_sections(merge_sections(log.auto or {}, log.journal or {}), log.manual or {})
+
+
+def checked_in(log: DailyLog) -> bool:
+    """A day you logged yourself: a check-in or a journal entry"""
+    return bool(log.manual or log.journal)
+
+
+def is_empty(log: DailyLog) -> bool:
+    return not log.auto and not log.manual and not log.journal
 
 
 def get_log(db: Session, user: User, day: date) -> DailyLog | None:
@@ -31,7 +41,7 @@ def save(db: Session, user: User, day: date, source: str, updates: dict) -> Dail
     """Merge `updates` into the day's `source` column, creating the row if needed."""
     log = get_log(db, user, day)
     if log is None:
-        log = DailyLog(user_id=user.id, date=day, auto={}, manual={})
+        log = DailyLog(user_id=user.id, date=day, auto={}, manual={}, journal={})
         db.add(log)
     # Assign a new dict so SQLAlchemy notices the JSON change
     setattr(log, source, merge_sections(getattr(log, source) or {}, updates))
@@ -42,7 +52,7 @@ def save(db: Session, user: User, day: date, source: str, updates: dict) -> Dail
 
 def clear(db: Session, user: User, day: date, sources: tuple[str, ...], section: str | None, field: str | None) -> bool:
     """Remove a whole source, one section, or one field from a day. Deletes the row once both
-    sources are empty. Returns False if nothing was logged that day."""
+    sources (and the journal's values) are empty. Returns False if nothing was logged that day."""
     log = get_log(db, user, day)
     if log is None:
         return False
@@ -57,7 +67,7 @@ def clear(db: Session, user: User, day: date, sources: tuple[str, ...], section:
             if not data[section]:
                 data.pop(section)
         setattr(log, source, data)
-    if not log.auto and not log.manual:
+    if is_empty(log):
         db.delete(log)
     db.commit()
     return True

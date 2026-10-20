@@ -48,7 +48,7 @@ ok(c.post('/xp/manual', headers=h, json={'area_id': area['id'], 'xp': 10}))
 ok(c.post('/goals', headers=h, json={'type': 'custom', 'title': 'x', 'unit': 'x', 'start_value': 0, 'target_value': 1, 'current_value': 1}), 201)
 lv = ok(c.get('/stats/level', headers=h))
 # reaching the goal also earns Goal Getter (+100)
-assert lv['sources'] == {'activity': 150, 'quests': 10, 'goals': 250, 'achievements': 275, 'paths': 0, 'books': 0} and lv['xp'] == 685 and lv['level'] == 3, lv
+assert lv['sources'] == {'activity': 150, 'quests': 10, 'goals': 250, 'achievements': 275, 'paths': 0, 'books': 0, 'skills': 0} and lv['xp'] == 685 and lv['level'] == 3, lv
 assert (lv['title'], lv['next_title']) == ('Novice', 'Apprentice at LV 5'), lv
 assert len(lv['history']) == 30 and lv['history'][-2]['xp'] == 150 and lv['history'][-1]['xp'] == 0, lv['history'][-3:]
 from app.services.levels import title_for
