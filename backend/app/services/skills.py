@@ -7,7 +7,7 @@ grows like the global one, just on a smaller step.
 """
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from math import floor, sqrt
 
 from sqlalchemy import select
@@ -118,4 +118,80 @@ def view(db: Session, user: User, days: dict) -> dict:
         'areas': areas,
         'found': catalogue_found, 'total': len(CATALOGUE), 'own': sum(1 for s in mine.values() if s.custom),
         'xp': {'day': SKILL_XP, 'unlock': UNLOCK_XP, 'minute_bonus_cap': MINUTE_BONUS_CAP},
+    }
+
+
+# ---- The skill tree (the app draws it in pixels)
+#
+# Trunk: one ring for every week your Discipline was great (GREAT_DISCIPLINE or more at the week's end);
+# rings never go away. Branches: a limb for each area you found skills in, a branch per skill; a branch
+# is as long as the skill's level and gains a ring for every week you practised it STRONG_DAYS+ days.
+# Leaves: what you've learned (learning minutes, book chapters read, mind and language skills).
+
+GREAT_DISCIPLINE = 70  # B or better
+STRONG_DAYS = 4  # days practised in a week that thicken a branch
+MAX_WEEKS = 52
+LEAF_MINUTES = 4  # a leaf for every 4 minutes learned
+CHAPTER_MINUTES = 15  # a chapter read counts as 15 minutes of learning
+MAX_LEAVES = 700
+LEARNING_AREAS = ('mind', 'words')
+
+
+def _weeks_back(today: date, day: str) -> int:
+    return (today - date.fromisoformat(day)).days // 7
+
+
+def tree(db: Session, user: User, today: date) -> dict:
+    from app.models import UserBook
+    from app.services import character_stats, daily_logs, profiles
+
+    rows = daily_logs.list_logs(db, user, date(2000, 1, 1), today)
+    days = {row.date.isoformat(): daily_logs.merged(row) for row in rows}
+    first = rows[0].date if rows else today
+    weeks = min(MAX_WEEKS, (today - first).days // 7 + 1)
+
+    # Trunk: Discipline at the end of each week (the stat already looks back 14 days)
+    profile = profiles.get_profile(db, user)
+    data = daily_logs.stats_input(db, user, today, start=today - timedelta(days=7 * (weeks - 1)))
+    scores = []
+    for w in range(weeks):
+        end = (today - timedelta(days=7 * w)).isoformat()
+        sheet = character_stats.character_sheet(data, end, profile.pushup_target, profile.sleep_target, profile.customization)
+        scores.append(sheet['stats']['DIS']['score'])
+    great = sum(1 for s in scores if s is not None and s >= GREAT_DISCIPLINE)
+
+    # Branches
+    mine = owned(db, user)
+    done = practice(days)
+    areas = []
+    for area, (name, icon, _) in AREAS.items():
+        branch = []
+        for skill in sorted((s for s in mine.values() if s.area == area), key=lambda s: (s.unlocked_on, s.id)):
+            per_day = done.get(skill.key, {})
+            by_week: dict[int, int] = {}
+            for day in per_day:
+                by_week[_weeks_back(today, day)] = by_week.get(_weeks_back(today, day), 0) + 1
+            card = _card(skill, per_day)
+            branch.append({
+                'key': skill.key, 'name': skill.name, 'icon': skill.icon, 'custom': skill.custom, 'level': card['level'],
+                'strong_weeks': sum(1 for n in by_week.values() if n >= STRONG_DAYS),
+                'days_this_week': by_week.get(0, 0), 'today': today.isoformat() in per_day,
+            })
+        if branch:
+            areas.append({'key': area, 'name': name, 'icon': icon, 'skills': branch})
+
+    # Leaves
+    learned = sum((entry.get('mind') or {}).get('learning_min') or 0 for entry in days.values())
+    learned += sum(m for key, per_day in done.items() if key in mine and mine[key].area in LEARNING_AREAS for m in per_day.values())
+    chapters = sum(len(b.chapters_read or {}) for b in db.scalars(select(UserBook).where(UserBook.user_id == user.id)))
+    week_ago = (today - timedelta(days=6)).isoformat()
+    fresh = any(((entry.get('mind') or {}).get('learning_min') or 0) > 0 for day, entry in days.items() if day >= week_ago) or any(
+        day >= week_ago for key, per_day in done.items() if key in mine and mine[key].area in LEARNING_AREAS for day in per_day)
+    total = learned + CHAPTER_MINUTES * chapters
+    return {
+        'since': first.isoformat(), 'weeks': weeks,
+        'trunk': {'rings': great, 'discipline': scores[0] if scores else None, 'great_at': GREAT_DISCIPLINE},
+        'areas': areas,
+        'leaves': {'count': min(MAX_LEAVES, round(total / LEAF_MINUTES)), 'minutes': round(learned), 'chapters': chapters, 'fresh': fresh},
+        'rules': {'strong_days': STRONG_DAYS, 'leaf_minutes': LEAF_MINUTES, 'chapter_minutes': CHAPTER_MINUTES},
     }

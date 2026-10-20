@@ -81,3 +81,10 @@ def discover(current_user: User = Depends(get_current_user), db: Session = Depen
     today = profiles.today(db, current_user)
     rows = daily_logs.list_logs(db, current_user, date(2000, 1, 1), today)
     return skills.view(db, current_user, {row.date.isoformat(): daily_logs.merged(row) for row in rows})
+
+
+@skills_router.get("/tree")
+def tree(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """What your skill tree is made of: trunk rings (great Discipline weeks), a limb per area with a branch
+    per skill (level, strong weeks), and leaves from what you've learned"""
+    return skills.tree(db, current_user, profiles.today(db, current_user))
