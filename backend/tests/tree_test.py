@@ -38,6 +38,9 @@ coding = t["areas"][0]["skills"][0]
 # This week: 7 days (strong); the week before: 3 (not)
 assert coding["key"] == "coding" and coding["strong_weeks"] == 1 and coding["days_this_week"] == 7 and coding["today"], coding
 assert coding["level"] == 4, coding  # 25 + 10 days × 30 XP = 325 XP
+assert coding["idle_days"] == 0 and 0 <= coding["progress"] < 1 and coding["days"] == 10 and coding["minutes"] == 600, coding
+spanish = t["areas"][1]["skills"][0]
+assert spanish["idle_days"] == 2 and t["rules"]["dry_days"] == 14, spanish  # last practised two days ago
 assert t["leaves"] == {"count": 15, "minutes": 60, "chapters": 0, "fresh": True}, t["leaves"]  # (40 + 20 Spanish) / 4
 
 # A week without learning: the leaves stay, but turn

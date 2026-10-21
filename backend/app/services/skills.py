@@ -135,6 +135,8 @@ LEAF_MINUTES = 4  # a leaf for every 4 minutes learned
 CHAPTER_MINUTES = 15  # a chapter read counts as 15 minutes of learning
 MAX_LEAVES = 700
 LEARNING_AREAS = ('mind', 'words')
+DRYING_DAYS = 7  # a branch not practised for a week: its leaves turn
+DRY_DAYS = 14  # two weeks: the branch dries out
 
 
 def _weeks_back(today: date, day: str) -> int:
@@ -176,6 +178,11 @@ def tree(db: Session, user: User, today: date) -> dict:
                 'key': skill.key, 'name': skill.name, 'icon': skill.icon, 'custom': skill.custom, 'level': card['level'],
                 'strong_weeks': sum(1 for n in by_week.values() if n >= STRONG_DAYS),
                 'days_this_week': by_week.get(0, 0), 'today': today.isoformat() in per_day,
+                # how far into its level (the branch grows a little with every practice) and how long it's
+                # waited (DRYING_DAYS: its leaves turn; DRY_DAYS: the branch dries out)
+                'progress': round((card['xp'] - card['level_start_xp']) / max(1, card['next_level_xp'] - card['level_start_xp']), 2),
+                'idle_days': (today - date.fromisoformat(card['last_day'])).days,
+                'xp': card['xp'], 'days': card['days'], 'minutes': card['minutes'],
             })
         if branch:
             areas.append({'key': area, 'name': name, 'icon': icon, 'skills': branch})
@@ -193,5 +200,6 @@ def tree(db: Session, user: User, today: date) -> dict:
         'trunk': {'rings': great, 'discipline': scores[0] if scores else None, 'great_at': GREAT_DISCIPLINE},
         'areas': areas,
         'leaves': {'count': min(MAX_LEAVES, round(total / LEAF_MINUTES)), 'minutes': round(learned), 'chapters': chapters, 'fresh': fresh},
-        'rules': {'strong_days': STRONG_DAYS, 'leaf_minutes': LEAF_MINUTES, 'chapter_minutes': CHAPTER_MINUTES},
+        'rules': {'strong_days': STRONG_DAYS, 'leaf_minutes': LEAF_MINUTES, 'chapter_minutes': CHAPTER_MINUTES,
+                  'drying_days': DRYING_DAYS, 'dry_days': DRY_DAYS},
     }
