@@ -2,7 +2,8 @@
 
 The content is app/content/study/<key>/: book.json (chapters of short lessons, each with its stretch of the
 chapter's audio; scripts/import_study_book.py makes it) and cards.json (a few cards per lesson). The audio
-is served from STUDY_AUDIO_BASE/<key>/<file>.
+is served from STUDY_AUDIO_BASE/<key>/<file> when that is set, otherwise by this server from the book's
+audio/ folder (GET /study/<key>/audio/<file>).
 
 - A study book is free: it's yours from the start, and it is one of the books (books.BOOKS), so finishing
   a chapter's lessons marks the chapter read (book XP, and leaves on the tree).
@@ -12,6 +13,7 @@ is served from STUDY_AUDIO_BASE/<key>/<file>.
   grows that branch of the tree, and as a mind skill it counts as learning, so it grows leaves too.
 """
 import json
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
@@ -332,12 +334,30 @@ def set_options(db: Session, user: User, key: str, per_day: int) -> None:
 
 # ---- Views ---------------------------------------------------------------------------------------
 
-def audio_url(book: StudyBook, file: str) -> str | None:
+AUDIO_FILE = re.compile(r"ch\d{2}\.mp3")
+
+
+def audio_file(key: str, file: str) -> Path:
+    """A chapter's MP3 kept with the book, for the server to send"""
+    get(key)
+    path = CONTENT / key / "audio" / file
+    if not AUDIO_FILE.fullmatch(file) or not path.is_file():
+        raise LookupError("No such audio")
+    return path
+
+
+def audio_url(book: StudyBook, file: str, here: str | None) -> str | None:
+    """Where the app plays a chapter from: STUDY_AUDIO_BASE, else this server (`here`, its own address)
+    if the file is kept with the book, else nowhere yet"""
     base = settings.study_audio_base
-    return f"{base.rstrip('/')}/{book.key}/{file}" if base else None
+    if base:
+        return f"{base.rstrip('/')}/{book.key}/{file}"
+    if here and (CONTENT / book.key / "audio" / file).is_file():
+        return f"{here.rstrip('/')}/study/{book.key}/audio/{file}"
+    return None
 
 
-def overview(db: Session, user: User, key: str) -> dict:
+def overview(db: Session, user: User, key: str, here: str | None = None) -> dict:
     """The plan: every chapter and lesson with what's done, the cards (seen, known, due), today's work,
     the streak and pace, and where the audio stopped"""
     from app.services import skills
@@ -360,7 +380,7 @@ def overview(db: Session, user: User, key: str) -> dict:
         ids = [c["id"] for l in ch["lessons"] for c in cards_of.get(l["id"], [])]
         chapters.append({
             "index": ch["index"], "title": ch["title"], "tag": ch["tag"], "blurb": ch["blurb"],
-            "audio": {"url": audio_url(book, ch["audio"]["file"]), "file": ch["audio"]["file"], "seconds": ch["audio"]["seconds"]} if ch["audio"] else None,
+            "audio": {"url": audio_url(book, ch["audio"]["file"], here), "file": ch["audio"]["file"], "seconds": ch["audio"]["seconds"]} if ch["audio"] else None,
             "lessons": lessons, "read": str(ch["index"]) in read, "test": tests.get(str(ch["index"])),
             "cards": {"total": len(ids), "seen": sum(1 for i in ids if i in states),
                       "known": sum(1 for i in ids if i in states and states[i].interval >= MATURE_DAYS)},
@@ -386,7 +406,7 @@ def overview(db: Session, user: User, key: str) -> dict:
         "key": book.key, "name": book.name, "icon": book.icon, "blurb": book.blurb,
         "skill": {"key": book.skill, "name": skill.name if skill else item.get("name", book.skill),
                   "icon": skill.icon if skill else item.get("icon"), "found": skill is not None},
-        "audio_ready": settings.study_audio_base is not None,
+        "audio_ready": any(c["audio"] and c["audio"]["url"] for c in chapters),
         "chapters": chapters,
         "progress": {
             "lessons": len(book.lessons), "lessons_done": len(done), "chapters": len(book.chapters), "chapters_read": len(read),
@@ -412,7 +432,7 @@ def overview(db: Session, user: User, key: str) -> dict:
     }
 
 
-def chapter(db: Session, user: User, key: str, index: int) -> dict:
+def chapter(db: Session, user: User, key: str, index: int, here: str | None = None) -> dict:
     """One chapter to read: its lessons' blocks, its audio, and its cards (for the test)"""
     book = get(key)
     _book_row(db, user, book)
@@ -423,7 +443,7 @@ def chapter(db: Session, user: User, key: str, index: int) -> dict:
     ids = {l["id"] for l in ch["lessons"]}
     return {
         "key": book.key, "name": book.name, "index": ch["index"], "title": ch["title"], "tag": ch["tag"], "blurb": ch["blurb"],
-        "audio": {"url": audio_url(book, ch["audio"]["file"]), "file": ch["audio"]["file"], "seconds": ch["audio"]["seconds"]} if ch["audio"] else None,
+        "audio": {"url": audio_url(book, ch["audio"]["file"], here), "file": ch["audio"]["file"], "seconds": ch["audio"]["seconds"]} if ch["audio"] else None,
         "lessons": [{**l, "done": l["id"] in done} for l in ch["lessons"]],
         "cards": [_card_text(c) for c in book.cards if c["lesson"] in ids],
         "chapters": len(book.chapters),

@@ -45,7 +45,15 @@ plan = c.get(f"/study/{KEY}").json()
 assert plan["progress"]["lessons"] == 97 and plan["progress"]["cards"] == len(study_service.STUDY[KEY].cards), plan["progress"]
 assert plan["next_lesson"]["id"] == "c00l01" and plan["today"]["due"] == 0 and plan["today"]["new"] == 0
 assert not plan["skill"]["found"] and plan["skill"]["name"] == "Science"
-assert plan["audio_ready"] is False and plan["chapters"][1]["audio"]["url"] is None and plan["chapters"][1]["audio"]["seconds"] > 700
+# The audio is kept with the book: served by this server, with seeking (Range), no sign-in needed
+assert plan["audio_ready"] and plan["chapters"][1]["audio"]["url"] == f"http://testserver/study/{KEY}/audio/ch01.mp3", plan["chapters"][1]["audio"]
+assert plan["chapters"][1]["audio"]["seconds"] > 700
+behind_proxy = c.get(f"/study/{KEY}", headers={"x-forwarded-proto": "https", "host": "api.example.com"}).json()
+assert behind_proxy["chapters"][1]["audio"]["url"] == f"https://api.example.com/study/{KEY}/audio/ch01.mp3"
+mp3 = TestClient(app).get(f"/study/{KEY}/audio/ch01.mp3", headers={"Range": "bytes=1000-1999"})
+assert mp3.status_code == 206 and len(mp3.content) == 1000 and mp3.headers["content-type"] == "audio/mpeg", mp3.headers
+assert TestClient(app).get(f"/study/{KEY}/audio/book.json").status_code == 404
+assert TestClient(app).get(f"/study/{KEY}/audio/ch99.mp3").status_code == 404
 
 chapter = c.get(f"/study/{KEY}/chapters/1").json()
 assert chapter["title"] == "The machine and its parts" and len(chapter["lessons"]) == 10
