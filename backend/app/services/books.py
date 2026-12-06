@@ -295,6 +295,8 @@ def owned(db: Session, user: User) -> dict[str, UserBook]:
 
 
 def unlock_text(book: Book) -> str:
+    if not book.unlock:
+        return "Free"
     return " or ".join(f"{paths.PATHS[p].name} LV {lv}" for p, lv in book.unlock)
 
 
@@ -306,8 +308,9 @@ def sync_unlocks(db: Session, user: User, logs: dict) -> list[str]:
     for book in BOOKS.values():
         if book.key in mine:
             continue
-        if any(levels.get(p, -1) >= lv for p, lv in book.unlock):
-            db.add(UserBook(user_id=user.id, book_key=book.key, via="level", unlocked_at=datetime.now(timezone.utc), chapters_read={}))
+        if not book.unlock or any(levels.get(p, -1) >= lv for p, lv in book.unlock):
+            via = "level" if book.unlock else "free"
+            db.add(UserBook(user_id=user.id, book_key=book.key, via=via, unlocked_at=datetime.now(timezone.utc), chapters_read={}))
             new.append(book.name)
     if new:
         db.commit()
@@ -585,6 +588,7 @@ def _card(db: Session, user: User, book: Book, row: UserBook | None) -> dict:
         "gifted_by": friends.name_of(db, gifted_by) if gifted_by else None,
         "chapters_total": len(book.chapters), "chapters_read": len(read),
         "practice_days": len(used), "used_today": profiles.today(db, user) in used, "xp": xp,
+        "study": book.key in STUDY,  # a study book: the app opens its own screen (services/study.py)
     }
 
 
@@ -642,6 +646,15 @@ PRACTICE |= set(_FIELDS)
 BOOKS.update({b.key: b for b in LIBRARY})
 for _key, _more in MORE_UNLOCKS.items():
     BOOKS[_key] = replace(BOOKS[_key], unlock=BOOKS[_key].unlock + _more)
+
+
+# ---- Study books (study.py): free, read lesson by lesson, with audio and cards ---------------------
+
+from app.services.study import STUDY  # noqa: E402
+
+BOOKS.update({s.key: Book(s.key, s.name, s.icon, s.blurb, unlock=(), kinds=(),
+                          chapters=tuple(BookChapter(ch["title"], ch["blurb"]) for ch in s.chapters))
+              for s in STUDY.values()})
 
 
 def _form(kind: str) -> dict:

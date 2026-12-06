@@ -94,6 +94,13 @@ The website is behind the app (compared 2026-10-01):
 - [ ] Deploy backend (0013 + 0014) + website; install APK v0.16.
 - [ ] Later? Count subscriptions in Wealth, a yearly "you spend X on streaming" review, currency conversion.
 
+## Study books: Technology and Production, 1965 ✅ built 2026-12-06 (NOT deployed / committed; needs migration 0024)
+- [x] Server: study books (free), 97 lessons with audio stretches, 445 cards (Anki-style), chapter/book tests, learning plan; study time grows Science and the leaves (tests/study_test.py).
+- [x] Phone (usefulAPP-expo 1.2.0): plan, chapter reader with "Play this part", background audio with lock-screen controls, save chapters offline, reviews, tests.
+- [ ] Put the MP3s on homeserver (`tailscale serve`), set `STUDY_AUDIO_BASE` on Railway.
+- [ ] Deploy backend (0024); build and install APK 1.2.0 (expo-audio is native).
+- [ ] Next books: `scripts/import_study_book.py <site> <key> ...`, then write cards.json.
+
 ## Waiting on a decision
 - [ ] **Customize categories** per account (which stat goes in which category), asked 2026-10-06.
 - [ ] **Import Linear tasks** completed since 14 Sep as done quests: CSV export (preferred) or screenshots; needs a server import with real completion dates; XP or not?

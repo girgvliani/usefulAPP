@@ -364,6 +364,8 @@ class UserBook(Base):
     gifted_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True)
     unlocked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     chapters_read: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    # study books only (services/study.py): {"position": {"chapter", "t"}, "new_per_day", "tests": {chapter: {...}}}
+    study: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict, server_default="{}")
 
 
 class BookEntry(Base):
@@ -437,3 +439,52 @@ class UserSkill(Base):
     custom: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     unlocked_on: Mapped[date] = mapped_column(Date, nullable=False)
     entry_id: Mapped[int | None] = mapped_column(ForeignKey("journal_entries.id", ondelete="SET NULL"), nullable=True)
+
+
+class StudyLesson(Base):
+    """A lesson someone finished in a study book (services/study.py): its cards join the reviews."""
+    __tablename__ = "study_lessons"
+    __table_args__ = (UniqueConstraint("user_id", "book_key", "lesson_id", name="uq_study_lesson"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    book_key: Mapped[str] = mapped_column(String(30), nullable=False)
+    lesson_id: Mapped[str] = mapped_column(String(20), nullable=False)
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+
+
+class StudyCard(Base):
+    """Where one of a study book's cards stands for someone, scheduled the way Anki does it
+    (services/study.py). No row yet: the card is new. interval 0: missed, back again today."""
+    __tablename__ = "study_cards"
+    __table_args__ = (UniqueConstraint("user_id", "book_key", "card_id", name="uq_study_card"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    book_key: Mapped[str] = mapped_column(String(30), nullable=False)
+    card_id: Mapped[str] = mapped_column(String(30), nullable=False)
+    interval: Mapped[int] = mapped_column(Integer, nullable=False)  # days
+    ease: Mapped[float] = mapped_column(Float, nullable=False)
+    reps: Mapped[int] = mapped_column(Integer, nullable=False)
+    lapses: Mapped[int] = mapped_column(Integer, nullable=False)
+    due: Mapped[date] = mapped_column(Date, nullable=False)
+    first_day: Mapped[date] = mapped_column(Date, nullable=False)
+    last_day: Mapped[date] = mapped_column(Date, nullable=False)
+
+
+class StudyDay(Base):
+    """A day's study of one book: seconds listening, reading and reviewing (together they are practice
+    for the book's skill), the cards reviewed, how many were not missed, and how many were new."""
+    __tablename__ = "study_days"
+    __table_args__ = (UniqueConstraint("user_id", "book_key", "day", name="uq_study_day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    book_key: Mapped[str] = mapped_column(String(30), nullable=False)
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+    listen_s: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    read_s: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    review_s: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    reviews: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    correct: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    new_cards: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

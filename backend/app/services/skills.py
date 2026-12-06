@@ -1,7 +1,8 @@
 """Hidden skills: found by doing them (a journal entry that mentions guitar unlocks Guitar), then levelled
 up by practice. The catalogue is skill_library.py; anything else can become your own skill.
 
-Practice lives in the day logs' journal values: {"skills": {key: minutes}}. XP: SKILL_XP a day you
+Practice lives in the day logs' journal values: {"skills": {key: minutes}}, plus time on study books
+(services/study.py: Science for the 1965 technology book). XP: SKILL_XP a day you
 practised plus a minute bonus (capped), and UNLOCK_XP the day a skill is found. A skill's own level
 grows like the global one, just on a smaller step.
 """
@@ -74,11 +75,22 @@ def practice(days: dict) -> dict[str, dict[str, float]]:
     return out
 
 
+def all_practice(db: Session, user: User, days: dict) -> dict[str, dict[str, float]]:
+    """practice() plus the minutes spent on study books (services/study.py), added together"""
+    from app.services import study
+    out = practice(days)
+    for key, per_day in study.practice(db, user).items():
+        mine = out.setdefault(key, {})
+        for day, minutes in per_day.items():
+            mine[day] = (mine.get(day) or 0) + minutes
+    return out
+
+
 def summary(db: Session, user: User, days: dict) -> dict:
     """XP by day for the global level: [(reason, XP)] per day, and the total"""
     mine = owned(db, user)
     by_day: dict[str, list[tuple[str, int]]] = {}
-    for key, per_day in practice(days).items():
+    for key, per_day in all_practice(db, user, days).items():
         skill = mine.get(key)
         if skill is None:
             continue
@@ -105,7 +117,7 @@ def view(db: Session, user: User, days: dict) -> dict:
     """The Discover tree: every area with the skills you found (level, practice) and the ones still
     hidden (only a hint: the name stays a secret until you do it)"""
     mine = owned(db, user)
-    done = practice(days)
+    done = all_practice(db, user, days)
     areas = []
     for area, (name, icon, class_key) in AREAS.items():
         found = sorted((_card(s, done.get(s.key, {})) for s in mine.values() if s.area == area),
@@ -164,7 +176,7 @@ def tree(db: Session, user: User, today: date) -> dict:
 
     # Branches
     mine = owned(db, user)
-    done = practice(days)
+    done = all_practice(db, user, days)
     areas = []
     for area, (name, icon, _) in AREAS.items():
         branch = []

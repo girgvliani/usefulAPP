@@ -32,7 +32,8 @@ a = client("reader@example.com")
 
 # Every book starts locked, with what unlocks it; the text stays hidden
 view = a.get("/books").json()
-assert len(view["books"]) == 18 and not any(b["unlocked"] for b in view["books"]), view
+shelf = [b for b in view["books"] if not b["study"]]  # study books (study_test.py) are free from the start
+assert len(shelf) == 18 and not any(b["unlocked"] for b in shelf), view
 deep = next(b for b in view["books"] if b["key"] == "deep_work")
 assert deep["unlock"] == "Scientist LV 1 or Businessman LV 1 or Developer LV 1 or Writer LV 1 or Student LV 1", deep
 locked = a.get("/books/deep_work").json()

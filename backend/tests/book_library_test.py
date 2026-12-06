@@ -39,7 +39,7 @@ def log(book, kind, data):
 
 
 # The newer books are there, locked, with what opens them
-books = {b["key"]: b for b in c.get("/books").json()["books"]}
+books = {b["key"]: b for b in c.get("/books").json()["books"] if not b["study"]}
 assert len(books) == 18 and books["run_log"]["unlock"] == "Runner LV 1 or Athlete LV 2", books["run_log"]
 assert "Connector LV 1" in books["calling_home"]["unlock"] and "Language Learner LV 1" in books["spaced_repetition"]["unlock"]
 

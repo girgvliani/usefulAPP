@@ -1,0 +1,3117 @@
+[
+ {
+  "id": "c00l01-1",
+  "lesson": "c00l01",
+  "front": "Gleb Krzhizhanovsky, the engineer who opens the 1965 encyclopedia, led the commission behind which Soviet plan?",
+  "back": "The Soviet Union's **first electrification plan**, in 1920.",
+  "then_now": false
+ },
+ {
+  "id": "c00l01-2",
+  "lesson": "c00l01",
+  "front": "Which space achievements gave Soviet technology writing of 1965 its tone of complete confidence?",
+  "back": "The **first satellite** and the **first person in orbit**, both Soviet.",
+  "then_now": false
+ },
+ {
+  "id": "c00l01-3",
+  "lesson": "c00l01",
+  "front": "When reading a 1965 Soviet technology text, which two layers should you tell apart?",
+  "back": "The **engineering**, which is sound, and the **political framing**, which belongs to its time.",
+  "then_now": false
+ },
+ {
+  "id": "c00l01-4",
+  "lesson": "c00l01",
+  "front": "What happened to the Soviet state after 1965, in contrast to the physics in its technology books?",
+  "back": "The state **dissolved in 1991**; the physics did not change at all.",
+  "then_now": true
+ },
+ {
+  "id": "c00l02-1",
+  "lesson": "c00l02",
+  "front": "In the energy-steps story of technology, what extended human muscle before animals and water power?",
+  "back": "The **lever, the wedge and the wheel**.",
+  "then_now": false
+ },
+ {
+  "id": "c00l02-2",
+  "lesson": "c00l02",
+  "front": "How did the 18th-century steam engine change where a factory could be built?",
+  "back": "It broke the link with rivers: a factory could stand **anywhere coal could reach**.",
+  "then_now": false
+ },
+ {
+  "id": "c00l02-3",
+  "lesson": "c00l02",
+  "front": "What self-reinforcing loop was the real motor of the industrial revolution?",
+  "back": "**Machines making better machines.** Engines needed accurately bored cylinders, which demanded better machine tools, which made better engines.",
+  "then_now": false
+ },
+ {
+  "id": "c00l02-4",
+  "lesson": "c00l02",
+  "front": "What did electricity, from the 1870s on, separate for the first time?",
+  "back": "The place where **power is made** from the place where it is **used**. One station could feed a thousand motors through wires.",
+  "then_now": false
+ },
+ {
+  "id": "c00l02-5",
+  "lesson": "c00l02",
+  "front": "How have historians revised the 1960s European story of technology's history?",
+  "back": "They give more credit to **earlier work in China, India and the Islamic world**.",
+  "then_now": true
+ },
+ {
+  "id": "c00l03-1",
+  "lesson": "c00l03",
+  "front": "Which four forces did a 1965 technology encyclopedia see shaping its own day?",
+  "back": "**Power, automation, chemistry** (new materials such as plastics), and a frontier of **rockets, semiconductors and computing**.",
+  "then_now": false
+ },
+ {
+  "id": "c00l03-2",
+  "lesson": "c00l03",
+  "front": "By the economic test that still holds, when does a new technique actually matter?",
+  "back": "Only when it **lowers the labour needed per unit of output**. A machine costing more than the work it saves is a failure.",
+  "then_now": false
+ },
+ {
+  "id": "c00l03-3",
+  "lesson": "c00l03",
+  "front": "In 1965 technical writing, in what units was progress measured, and what was assumed about size?",
+  "back": "In **tonnes of steel and kilowatt hours**; bigger was assumed to be better.",
+  "then_now": false
+ },
+ {
+  "id": "c00l03-4",
+  "lesson": "c00l03",
+  "front": "Looking back, what did the 1965 list of forces shaping technology get wrong in its weighting?",
+  "back": "**Electronics and computing**, a small item then, moved to the centre.",
+  "then_now": true
+ },
+ {
+  "id": "c00l04-1",
+  "lesson": "c00l04",
+  "front": "Which 1960s forecasts for the end of the century failed to come true?",
+  "back": "**Fusion power** is still experimental, **nuclear power** never became cheap, and **human spaceflight** stayed rare.",
+  "then_now": false
+ },
+ {
+  "id": "c00l04-2",
+  "lesson": "c00l04",
+  "front": "Which of the biggest changes since the 1960s did forecasters of that era not foresee at all?",
+  "back": "The **personal computer, the internet, the mobile phone**, and the idea that industry has **environmental limits**.",
+  "then_now": false
+ },
+ {
+  "id": "c00l04-3",
+  "lesson": "c00l04",
+  "front": "What systematic error do technology forecasters tend to make?",
+  "back": "They **extend what is already large** (energy, heavy industry) and **overlook what is small but doubling**.",
+  "then_now": false
+ },
+ {
+  "id": "c00l04-4",
+  "lesson": "c00l04",
+  "front": "What do the failed 1960s forecasts suggest about today's confident predictions on AI, fusion and space?",
+  "back": "They probably contain **the same kinds of error**.",
+  "then_now": true
+ },
+ {
+  "id": "c01l01-1",
+  "lesson": "c01l01",
+  "front": "What turns a tool into a machine?",
+  "back": "**Something other than your muscles does the work**, and something inside shapes the motion. A hammer is a tool; a power hammer is a machine.",
+  "then_now": false
+ },
+ {
+  "id": "c01l01-2",
+  "lesson": "c01l01",
+  "front": "What are the three links in the chain of almost every machine?",
+  "back": "**Engine** (supplies power), **transmission** (carries it and changes speed, force or direction), **working part** (does the job).",
+  "then_now": false
+ },
+ {
+  "id": "c01l01-3",
+  "lesson": "c01l01",
+  "front": "Besides engine, transmission and working part, which two elements complete the five-part reading of a machine?",
+  "back": "**Controls**, to start, stop and steer it, and the **frame**, which holds every part in position against the forces on it.",
+  "then_now": false
+ },
+ {
+  "id": "c01l01-4",
+  "lesson": "c01l01",
+  "front": "What sixth element have machines gained since 1965, and what is the blend called?",
+  "back": "**Sensors and a computer** that adjust the machine many times a second; the blend is called **mechatronics**.",
+  "then_now": true
+ },
+ {
+  "id": "c01l02-1",
+  "lesson": "c01l02",
+  "front": "Why do machine designers start with the working part rather than the engine?",
+  "back": "It is **the reason the machine exists**; everything upstream exists to deliver its one motion.",
+  "then_now": false
+ },
+ {
+  "id": "c01l02-2",
+  "lesson": "c01l02",
+  "front": "Why did the electric motor win the factory floor by the 1960s?",
+  "back": "**Each machine could have its own motor**, with no forest of belts running from one big steam engine.",
+  "then_now": false
+ },
+ {
+  "id": "c01l02-3",
+  "lesson": "c01l02",
+  "front": "What mismatch between engines and jobs is the reason transmissions exist?",
+  "back": "Engines like to **spin fast with modest force**; most jobs need **slow, strong motion**.",
+  "then_now": false
+ },
+ {
+  "id": "c01l02-4",
+  "lesson": "c01l02",
+  "front": "What has helped electric motors spread into cars, tools and aircraft systems since 1965?",
+  "back": "**Batteries** and **electronic drives** that vary motor speed directly.",
+  "then_now": true
+ },
+ {
+  "id": "c01l03-1",
+  "lesson": "c01l03",
+  "front": "A 12-tooth gear drives a 30-tooth gear. How do the big gear's speed and turning force compare?",
+  "back": "**2.5 times slower, with 2.5 times the force.** Speed changes in proportion to tooth counts: speed is traded for force.",
+  "then_now": false
+ },
+ {
+  "id": "c01l03-2",
+  "lesson": "c01l03",
+  "front": "Two meshing gears turn in opposite directions. How do you make the output turn the same way as the input?",
+  "back": "**Put a third gear between them.** The direction flips back without changing the ratio.",
+  "then_now": false
+ },
+ {
+  "id": "c01l03-3",
+  "lesson": "c01l03",
+  "front": "What two properties make a worm drive useful in hoists?",
+  "back": "A **very large reduction in one compact step**, and it **usually cannot be driven backwards**.",
+  "then_now": false
+ },
+ {
+  "id": "c01l03-4",
+  "lesson": "c01l03",
+  "front": "In a transmission, why might you choose a belt over a chain, and a chain over a belt?",
+  "back": "A **belt slips under overload**, protecting the machine. A **chain cannot slip**, so it keeps exact timing, as on a bicycle.",
+  "then_now": false
+ },
+ {
+  "id": "c01l03-5",
+  "lesson": "c01l03",
+  "front": "Since 1965, what has reduced the need for gearboxes and stepped pulleys in machines?",
+  "back": "**Variable-speed electric drives**, and motors mounted directly on the working shaft. Gear geometry itself is unchanged.",
+  "then_now": true
+ },
+ {
+  "id": "c01l04-1",
+  "lesson": "c01l04",
+  "front": "In a plain bearing, what carries the load once the shaft is spinning?",
+  "back": "**A thin film of oil.** Metal never touches metal, so plain bearings take enormous loads, as in engine crankshafts.",
+  "then_now": false
+ },
+ {
+  "id": "c01l04-2",
+  "lesson": "c01l04",
+  "front": "In a rolling bearing, when are balls used and when are rollers used?",
+  "back": "**Balls** for high speed and light load; **rollers** for heavy load.",
+  "then_now": false
+ },
+ {
+  "id": "c01l04-3",
+  "lesson": "c01l04",
+  "front": "Why are the bearings the first thing to find when studying a machine drawing?",
+  "back": "Bearings are **where machines usually wear out**, so they are the places a mechanic will visit most.",
+  "then_now": false
+ },
+ {
+  "id": "c01l04-4",
+  "lesson": "c01l04",
+  "front": "What bearing developments have been added since 1965?",
+  "back": "**Sealed bearings greased for life**, **ceramic balls** for very high speed, and bearings floating the shaft on **air or a magnetic field**.",
+  "then_now": true
+ },
+ {
+  "id": "c01l05-1",
+  "lesson": "c01l05",
+  "front": "Viewed as a kind of transmission, what does a brake do?",
+  "back": "It is **a transmission run in reverse**: it turns motion into **heat by friction**.",
+  "then_now": false
+ },
+ {
+  "id": "c01l05-2",
+  "lesson": "c01l05",
+  "front": "What separates detachable joints from permanent joints in a machine?",
+  "back": "Detachable ones **can be undone without damage** (bolts, screws, keys, splines); permanent ones cannot (rivets, welds, press fits).",
+  "then_now": false
+ },
+ {
+  "id": "c01l05-3",
+  "lesson": "c01l05",
+  "front": "How does an engineer decide whether to bolt a part or weld it?",
+  "back": "**Bolt** anything that will wear or that a mechanic must reach; **weld or rivet** what must stay together for the machine's life.",
+  "then_now": false
+ },
+ {
+  "id": "c01l05-4",
+  "lesson": "c01l05",
+  "front": "How do electric vehicles brake in a way 1965 machines did not?",
+  "back": "By **running the motor as a generator**. Disc brakes and anti-lock electronics also replaced older drum designs.",
+  "then_now": true
+ },
+ {
+  "id": "c01l06-1",
+  "lesson": "c01l06",
+  "front": "Why is a cam's outline described as a stored program?",
+  "back": "As the shaped disc turns it pushes a follower in and out, so **its outline encodes one motion**. Cams ran automatic lathes and engine valves.",
+  "then_now": false
+ },
+ {
+  "id": "c01l06-2",
+  "lesson": "c01l06",
+  "front": "Why must the frame (bed) of a machine tool such as a lathe be very stiff?",
+  "back": "**If the frame flexes by a hair, the part comes out wrong by a hair.** Hence old machine tools sit on massive iron castings.",
+  "then_now": false
+ },
+ {
+  "id": "c01l06-3",
+  "lesson": "c01l06",
+  "front": "In a machine that travels, what replaces the fixed bed, and what second job does its frame take on?",
+  "back": "A **chassis and running gear** (wheels, tracks, springs, axles); it must carry the machine **over rough ground without shaking apart**.",
+  "then_now": false
+ },
+ {
+  "id": "c01l06-4",
+  "lesson": "c01l06",
+  "front": "Since 1965, what replaced cams and levers in machine control, and what does a new motion now require?",
+  "back": "**Electronic controllers and servo motors**; a new motion is just **a software change**.",
+  "then_now": true
+ },
+ {
+  "id": "c01l07-1",
+  "lesson": "c01l07",
+  "front": "In mass production, what does interchangeability mean?",
+  "back": "**Any part fits its mate without hand filing**, e.g. a shaft made Monday fits a hole made Friday in another city.",
+  "then_now": false
+ },
+ {
+  "id": "c01l07-2",
+  "lesson": "c01l07",
+  "front": "On an engineering drawing, what is a tolerance and why is it needed?",
+  "back": "A **permitted range of size**, because no part can be made to an exact size.",
+  "then_now": false
+ },
+ {
+  "id": "c01l07-3",
+  "lesson": "c01l07",
+  "front": "How can tolerances on a shaft and a hole guarantee a fit that always slides?",
+  "back": "Choose the ranges so they **never overlap**, the shaft always smaller. Overlap the other way and the fit always grips.",
+  "then_now": false
+ },
+ {
+  "id": "c01l07-4",
+  "lesson": "c01l07",
+  "front": "What did the Soviet state standard GOST fix, and for what purpose?",
+  "back": "**Thread sizes, bearing sizes, steel grades and drawing rules**, so factories could exchange parts and drawings.",
+  "then_now": false
+ },
+ {
+  "id": "c01l07-5",
+  "lesson": "c01l07",
+  "front": "Since 1965, what replaced drawing boards, slide rules and many physical prototypes in machine design?",
+  "back": "**3D computer models and simulation**; many prototypes are now tested virtually.",
+  "then_now": true
+ },
+ {
+  "id": "c01l08-1",
+  "lesson": "c01l08",
+  "front": "What makes a technical drawing different from a picture?",
+  "back": "It is **a set of instructions** precise enough that a stranger can make the part without asking a question.",
+  "then_now": false
+ },
+ {
+  "id": "c01l08-2",
+  "lesson": "c01l08",
+  "front": "On a technical drawing, how are hidden edges and the axes of round parts shown?",
+  "back": "Hidden edges are **dashed**; axes get a **long-dash, short-dash centre line**.",
+  "then_now": false
+ },
+ {
+  "id": "c01l08-3",
+  "lesson": "c01l08",
+  "front": "On a technical drawing, what is a section?",
+  "back": "The part **cut open on paper** to show the inside, with the cut metal filled with **diagonal hatching**.",
+  "then_now": false
+ },
+ {
+  "id": "c01l08-4",
+  "lesson": "c01l08",
+  "front": "How has the technical drawing changed since 1965, and what has stayed the same?",
+  "back": "Drawings are now **generated from 3D models**; views, sections, centre lines and dimensions are **the same language**.",
+  "then_now": true
+ },
+ {
+  "id": "c01l09-1",
+  "lesson": "c01l09",
+  "front": "In a factory, what does the word 'technology' narrowly mean?",
+  "back": "**The planned sequence of operations** that turns raw stock into a finished part. The designer says what to make; the process engineer says how.",
+  "then_now": false
+ },
+ {
+  "id": "c01l09-2",
+  "lesson": "c01l09",
+  "front": "In process planning, why do as many machining operations as possible in one clamping?",
+  "back": "**So accuracy is not lost.**",
+  "then_now": false
+ },
+ {
+  "id": "c01l09-3",
+  "lesson": "c01l09",
+  "front": "Why are mass-produced goods cheap and one-off machines expensive?",
+  "back": "**The fixed cost of the factory and tooling is spread over every unit.** Over ten units each carries a huge share; over 100,000 it almost vanishes.",
+  "then_now": false
+ },
+ {
+  "id": "c01l09-4",
+  "lesson": "c01l09",
+  "front": "Since 1965, what has reshaped how the production flow on a factory floor is run?",
+  "back": "**Computer-controlled machine tools, robots and lean production methods.** The fixed versus per-unit cost logic is unchanged.",
+  "then_now": true
+ },
+ {
+  "id": "c01l10-1",
+  "lesson": "c01l10",
+  "front": "Why is the ease of use of a machine's controls an engineering matter rather than decoration?",
+  "back": "**A control that falls naturally under the hand causes fewer mistakes.**",
+  "then_now": false
+ },
+ {
+  "id": "c01l10-2",
+  "lesson": "c01l10",
+  "front": "What practical benefits does a clean machine shape with no pointless ledges bring?",
+  "back": "It is **easier to keep clean** and often **easier to make**.",
+  "then_now": false
+ },
+ {
+  "id": "c01l10-3",
+  "lesson": "c01l10",
+  "front": "What modern fields grew from the 1960s idea that machines should be good to look at and use?",
+  "back": "**Industrial design and ergonomics.**",
+  "then_now": false
+ },
+ {
+  "id": "c01l10-4",
+  "lesson": "c01l10",
+  "front": "Where has industrial design and ergonomic thinking spread since 1965?",
+  "back": "**Onto screens, as interface design**; both also became full professions.",
+  "then_now": true
+ },
+ {
+  "id": "c02l01-1",
+  "lesson": "c02l01",
+  "front": "What did the Soviet GOELRO plan of 1920 propose?",
+  "back": "**Thirty regional power stations** over 10 to 15 years: electrify first and let industry follow the wires.",
+  "then_now": false
+ },
+ {
+  "id": "c02l01-2",
+  "lesson": "c02l01",
+  "front": "Through what three means does electric energy get cheap?",
+  "back": "**Large units**, stations **near fuel or on rivers**, and **high-voltage lines** carrying power to cities.",
+  "then_now": false
+ },
+ {
+  "id": "c02l01-3",
+  "lesson": "c02l01",
+  "front": "Why does joining power stations into one grid help them meet peak demand?",
+  "back": "**Peaks arrive at different hours in different time zones**, so stations can help each other.",
+  "then_now": false
+ },
+ {
+  "id": "c02l01-4",
+  "lesson": "c02l01",
+  "front": "Why does a joined power grid need less spare capacity than separate stations?",
+  "back": "**When one unit fails, the others cover for it.**",
+  "then_now": false
+ },
+ {
+  "id": "c02l01-5",
+  "lesson": "c02l01",
+  "front": "How has the hard problem of running a power grid flipped since 1965?",
+  "back": "From a few giant stations to **balancing millions of small solar and wind sources** whose output follows the weather.",
+  "then_now": true
+ },
+ {
+  "id": "c02l02-1",
+  "lesson": "c02l02",
+  "front": "In any heat engine, what decides how much of the heat becomes work?",
+  "back": "**How hot the gas starts and how cool it ends.**",
+  "then_now": false
+ },
+ {
+  "id": "c02l02-2",
+  "lesson": "c02l02",
+  "front": "What are the four repeating strokes of an internal combustion engine?",
+  "back": "**Draw in, compress, burn and push, expel.**",
+  "then_now": false
+ },
+ {
+  "id": "c02l02-3",
+  "lesson": "c02l02",
+  "front": "How does a diesel engine ignite its fuel, unlike a petrol engine?",
+  "back": "It **compresses air until it is hot enough to ignite the fuel**; petrol engines use a spark. The diesel is more efficient.",
+  "then_now": false
+ },
+ {
+  "id": "c02l02-4",
+  "lesson": "c02l02",
+  "front": "Why do turbines drive nearly every large generator and jet aircraft?",
+  "back": "**No back-and-forth motion**: a steady flow spins the rotor smoothly, which lets turbines reach enormous power.",
+  "then_now": false
+ },
+ {
+  "id": "c02l02-5",
+  "lesson": "c02l02",
+  "front": "How efficient are today's best combined gas-and-steam turbine plants compared with typical 1960s stations?",
+  "back": "**About 60%** of fuel heat becomes electricity, **roughly twice** a typical 1960s station.",
+  "then_now": true
+ },
+ {
+  "id": "c02l03-1",
+  "lesson": "c02l03",
+  "front": "What physical effect makes an electrical generator work?",
+  "back": "**Moving a wire through a magnetic field makes a voltage appear in it.**",
+  "then_now": false
+ },
+ {
+  "id": "c02l03-2",
+  "lesson": "c02l03",
+  "front": "What physical effect makes an electric motor work?",
+  "back": "**A current-carrying wire in a magnetic field is pushed sideways.**",
+  "then_now": false
+ },
+ {
+  "id": "c02l03-3",
+  "lesson": "c02l03",
+  "front": "How does a brushless induction motor turn its rotor?",
+  "back": "**Three alternating currents make a rotating magnetic field**, which drags the rotor round with it.",
+  "then_now": false
+ },
+ {
+  "id": "c02l03-4",
+  "lesson": "c02l03",
+  "front": "At what speed must a two-pole power-station generator turn to give 50 cycles a second?",
+  "back": "**3,000 revolutions per minute**, giving the 50 Hz of the European and Soviet grids.",
+  "then_now": false
+ },
+ {
+  "id": "c02l03-5",
+  "lesson": "c02l03",
+  "front": "Roughly what share of all electricity generated do electric motors consume today?",
+  "back": "**Approaching half**, by most estimates.",
+  "then_now": true
+ },
+ {
+  "id": "c02l04-1",
+  "lesson": "c02l04",
+  "front": "Trace the water loop of a thermal power station.",
+  "back": "**Boiler** makes steam, **turbine** spins, **condenser** turns steam back to water, **pump** returns it to the boiler.",
+  "then_now": false
+ },
+ {
+  "id": "c02l04-2",
+  "lesson": "c02l04",
+  "front": "In a thermal power station, why is the condenser essential rather than wasteful?",
+  "back": "It leaves **a near vacuum behind the turbine**, so steam expands further and gives up more work. It needs much cooling water.",
+  "then_now": false
+ },
+ {
+  "id": "c02l04-3",
+  "lesson": "c02l04",
+  "front": "In a steam turbine, why do the blades get longer towards the exhaust end?",
+  "back": "**The steam expands as it gives up energy**, so it needs more space.",
+  "then_now": false
+ },
+ {
+  "id": "c02l04-4",
+  "lesson": "c02l04",
+  "front": "What does a combined heat and power plant do with its leftover heat?",
+  "back": "**Pipes it to warm a city**, so much less of the fuel's energy is thrown away.",
+  "then_now": false
+ },
+ {
+  "id": "c02l04-5",
+  "lesson": "c02l04",
+  "front": "Why is coal power in decline in many countries today, a concern rarely raised in 1965?",
+  "back": "**The carbon dioxide it releases.**",
+  "then_now": true
+ },
+ {
+  "id": "c02l05-1",
+  "lesson": "c02l05",
+  "front": "What two quantities decide the power of a hydro station?",
+  "back": "The **head** (height the water falls) and the **flow** (how much water passes each second).",
+  "then_now": false
+ },
+ {
+  "id": "c02l05-2",
+  "lesson": "c02l05",
+  "front": "What rule of thumb gives a hydro station's output in kilowatts?",
+  "back": "**Flow (m³/s) × head (m) × about 9.** E.g. 500 m³/s falling 100 m gives roughly 450,000 kW.",
+  "then_now": false
+ },
+ {
+  "id": "c02l05-3",
+  "lesson": "c02l05",
+  "front": "In a hydro station, what is the penstock?",
+  "back": "**The pipe** carrying water from the intake **down to the turbine**.",
+  "then_now": false
+ },
+ {
+  "id": "c02l05-4",
+  "lesson": "c02l05",
+  "front": "Why is a hydro station especially useful to a power grid?",
+  "back": "It **starts in minutes and can follow demand** through the day, and its reservoir is a store of energy.",
+  "then_now": false
+ },
+ {
+  "id": "c02l05-5",
+  "lesson": "c02l05",
+  "front": "What is, by a wide margin, the largest form of energy storage on today's grids?",
+  "back": "**Pumped hydro**: pumping water uphill into a reservoir when power is plentiful.",
+  "then_now": true
+ },
+ {
+  "id": "c02l06-1",
+  "lesson": "c02l06",
+  "front": "In a nuclear reactor, what do the control rods do?",
+  "back": "**Absorb surplus neutrons**, holding the fission chain reaction exactly steady.",
+  "then_now": false
+ },
+ {
+  "id": "c02l06-2",
+  "lesson": "c02l06",
+  "front": "In a nuclear reactor, what does the moderator (graphite or water) do?",
+  "back": "**Slows the neutrons** so they are more likely to cause fission.",
+  "then_now": false
+ },
+ {
+  "id": "c02l06-3",
+  "lesson": "c02l06",
+  "front": "How does a nuclear power station differ from a coal-fired thermal station?",
+  "back": "**The reactor replaces the boiler**; everything after it is an ordinary steam plant.",
+  "then_now": false
+ },
+ {
+  "id": "c02l06-4",
+  "lesson": "c02l06",
+  "front": "About how much coal releases as much heat as one kilogram of uranium-235 fully split?",
+  "back": "**Two to three thousand tonnes.** This fuel density is nuclear power's attraction.",
+  "then_now": false
+ },
+ {
+  "id": "c02l06-5",
+  "lesson": "c02l06",
+  "front": "Which three accidents since 1965 reshaped nuclear safety rules and costs?",
+  "back": "**Three Mile Island, Chernobyl and Fukushima.**",
+  "then_now": true
+ },
+ {
+  "id": "c02l07-1",
+  "lesson": "c02l07",
+  "front": "Why is electricity transmitted at high voltage?",
+  "back": "Line loss grows with **the square of the current**. Ten times the voltage means a tenth the current and **a hundredth the loss**.",
+  "then_now": false
+ },
+ {
+  "id": "c02l07-2",
+  "lesson": "c02l07",
+  "front": "Why did alternating current win for power transmission and distribution?",
+  "back": "**Its voltage is easy to change with a transformer**: two coils on an iron core, no moving parts.",
+  "then_now": false
+ },
+ {
+  "id": "c02l07-3",
+  "lesson": "c02l07",
+  "front": "What two things does three-phase current provide?",
+  "back": "**Smooth power delivery** and **the rotating field** that induction motors need.",
+  "then_now": false
+ },
+ {
+  "id": "c02l07-4",
+  "lesson": "c02l07",
+  "front": "Where did direct current keep its uses in the 1960s?",
+  "back": "**Aluminium electrolysis, trams and trains, and anything electronic.**",
+  "then_now": false
+ },
+ {
+  "id": "c02l07-5",
+  "lesson": "c02l07",
+  "front": "How has direct current made a comeback since 1965?",
+  "back": "**Lines of about a million volts carry DC thousands of kilometres**, and solar panels, batteries and phones all run on DC.",
+  "then_now": true
+ },
+ {
+  "id": "c02l08-1",
+  "lesson": "c02l08",
+  "front": "How does a plasma generator, a 1965 future-energy candidate, make electricity?",
+  "back": "It passes **very hot conducting gas through a magnetic field** and takes off current with **no turbine**.",
+  "then_now": false
+ },
+ {
+  "id": "c02l08-2",
+  "lesson": "c02l08",
+  "front": "What did 1965 forecasters propose as the fuel for fusion power?",
+  "back": "**Hydrogen from sea water**, its nuclei joined as in the Sun.",
+  "then_now": false
+ },
+ {
+  "id": "c02l08-3",
+  "lesson": "c02l08",
+  "front": "Each 1965 future-energy idea was real physics. What could no reader of the time answer about them?",
+  "back": "**Which would become cheap.**",
+  "then_now": false
+ },
+ {
+  "id": "c02l08-4",
+  "lesson": "c02l08",
+  "front": "Which 1965 future-energy candidate won beyond expectation, and how far did its price fall?",
+  "back": "**Solar cells**, whose price fell **several hundred times** over.",
+  "then_now": true
+ },
+ {
+  "id": "c03l01-1",
+  "lesson": "c03l01",
+  "front": "What makes a device automatic?",
+  "back": "It does its job **without a person guiding each step**. Examples are as old as the float valve in a cistern and the clock escapement.",
+  "then_now": false
+ },
+ {
+  "id": "c03l01-2",
+  "lesson": "c03l01",
+  "front": "How did James Watt's governor of 1788 keep a steam engine's speed in check?",
+  "back": "**Spinning balls flew outward as the engine sped up** and, through a linkage, closed the steam valve a little.",
+  "then_now": false
+ },
+ {
+  "id": "c03l01-3",
+  "lesson": "c03l01",
+  "front": "What four kinds of process make automation pay off?",
+  "back": "Processes that are **too fast, too dangerous, too monotonous or too precise** for people.",
+  "then_now": false
+ },
+ {
+  "id": "c03l01-4",
+  "lesson": "c03l01",
+  "front": "Name three modern devices that run on the same automatic principle as the old float valve and governor.",
+  "back": "**The wall thermostat, a car's cruise control and an airliner's autopilot.**",
+  "then_now": true
+ },
+ {
+  "id": "c03l02-1",
+  "lesson": "c03l02",
+  "front": "What does a fully automatic machine tool do that a semi-automatic one does not?",
+  "back": "**It feeds itself**, from a long metal bar or a hopper of blanks. On a semi-automatic, a worker loads the blank and removes the part.",
+  "then_now": false
+ },
+ {
+  "id": "c03l02-2",
+  "lesson": "c03l02",
+  "front": "In 1960s automatic machine tools, what physically held the 'program'?",
+  "back": "**Cams, stops and gears**, which fixed every motion of the machine.",
+  "then_now": false
+ },
+ {
+  "id": "c03l02-3",
+  "lesson": "c03l02",
+  "front": "What is an automatic line of machine tools?",
+  "back": "**Several automatic machines linked by conveyors**, so the part travels from station to station untouched.",
+  "then_now": false
+ },
+ {
+  "id": "c03l02-4",
+  "lesson": "c03l02",
+  "front": "What did rigid (cam-programmed) automation give up in exchange for its huge productivity?",
+  "back": "**Flexibility.** A new part meant hours of resetting, so it only paid when one part was made by the hundred thousand.",
+  "then_now": false
+ },
+ {
+  "id": "c03l02-5",
+  "lesson": "c03l02",
+  "front": "Since 1965, how did numerical and computer control make machine-tool automation flexible?",
+  "back": "**The program moved from metal to data**: changing the part means loading a different file. Robots took over the loading.",
+  "then_now": true
+ },
+ {
+  "id": "c03l03-1",
+  "lesson": "c03l03",
+  "front": "What are the steps of a feedback loop?",
+  "back": "**Measure the result, compare it with what you wanted, act to reduce the difference, then measure again.**",
+  "then_now": false
+ },
+ {
+  "id": "c03l03-2",
+  "lesson": "c03l03",
+  "front": "In negative feedback, how does the correction relate to the error, and what is the result?",
+  "back": "**The correction opposes the error, so the system settles.** A thermostat and Watt's governor work this way.",
+  "then_now": false
+ },
+ {
+  "id": "c03l03-3",
+  "lesson": "c03l03",
+  "front": "What happens in a system with positive feedback?",
+  "back": "**The effect strengthens its own cause**, so the system runs away or snaps from one state to another, like a microphone howling near its speaker.",
+  "then_now": false
+ },
+ {
+  "id": "c03l03-4",
+  "lesson": "c03l03",
+  "front": "Why can a feedback loop whose correction arrives late swing back and forth?",
+  "back": "**It overshoots, then over-corrects the other way**, and may oscillate for ever. The craft is making a loop fast without making it unstable.",
+  "then_now": false
+ },
+ {
+  "id": "c03l03-5",
+  "lesson": "c03l03",
+  "front": "How have industrial feedback control loops changed since 1965?",
+  "back": "**The mathematics is unchanged; it now runs as software.** One simple control rule from that era still runs most industrial loops.",
+  "then_now": true
+ },
+ {
+  "id": "c03l04-1",
+  "lesson": "c03l04",
+  "front": "In an automatic system, what does a sensor do?",
+  "back": "**Turns a physical quantity into a signal**, usually an electrical one (e.g. temperature, force, light, level or speed).",
+  "then_now": false
+ },
+ {
+  "id": "c03l04-2",
+  "lesson": "c03l04",
+  "front": "Why does a sensor's signal usually go through an amplifier?",
+  "back": "**The sensor's signal is weak**; the amplifier strengthens it using power from an outside source.",
+  "then_now": false
+ },
+ {
+  "id": "c03l04-3",
+  "lesson": "c03l04",
+  "front": "How does a relay work?",
+  "back": "**A small current in a coil pulls an iron arm that closes contacts carrying a large current**: a switch worked by a signal.",
+  "then_now": false
+ },
+ {
+  "id": "c03l04-4",
+  "lesson": "c03l04",
+  "front": "When does current flow through two relays wired one after the other, versus side by side?",
+  "back": "**In series: only when both are on. Side by side: when either is on.** Control systems and the first computers were built from this logic.",
+  "then_now": false
+ },
+ {
+  "id": "c03l04-5",
+  "lesson": "c03l04",
+  "front": "Since 1965, what took over the logic work of relays, and what are relays still used for?",
+  "back": "**Transistors took over the logic.** Relays that switch real power are still everywhere.",
+  "then_now": true
+ },
+ {
+  "id": "c03l05-1",
+  "lesson": "c03l05",
+  "front": "List the four jobs of automatic devices as steps on a 'ladder of trust', in order.",
+  "back": "**Monitoring, protection, regulation, control**: inform you, protect itself, hold a setting, run the whole procedure.",
+  "then_now": false
+ },
+ {
+  "id": "c03l05-2",
+  "lesson": "c03l05",
+  "front": "How does a radioactive thickness gauge measure a moving strip of steel or paper?",
+  "back": "**By how much radiation from a weak source passes through the strip**, so it measures thickness without touching it.",
+  "then_now": false
+ },
+ {
+  "id": "c03l05-3",
+  "lesson": "c03l05",
+  "front": "What does a protection device do in automation? Give an example.",
+  "back": "**It watches for danger and shuts things down.** Examples: a fuse, a safety valve, a circuit breaker.",
+  "then_now": false
+ },
+ {
+  "id": "c03l05-4",
+  "lesson": "c03l05",
+  "front": "How does a regulation device differ from a control device?",
+  "back": "**Regulation holds one quantity steady** (temperature, pressure, speed); **control runs a sequence**, starting and stopping machines in order.",
+  "then_now": false
+ },
+ {
+  "id": "c03l05-5",
+  "lesson": "c03l05",
+  "front": "What single device, appearing at the end of the 1960s, merged all four jobs of automatic devices?",
+  "back": "**The industrial controller**, later joined by plant-wide control systems.",
+  "then_now": true
+ },
+ {
+  "id": "c03l06-1",
+  "lesson": "c03l06",
+  "front": "What is the 'sister of automation' described in the 1965 book?",
+  "back": "**Measuring and commanding at a distance**: a dispatcher reads instruments and works switches at faraway stations over wires or radio.",
+  "then_now": false
+ },
+ {
+  "id": "c03l06-2",
+  "lesson": "c03l06",
+  "front": "What does 'comprehensive automation' mean?",
+  "back": "**Automating everything between raw blank and packed product**, not just a single machine.",
+  "then_now": false
+ },
+ {
+  "id": "c03l06-3",
+  "lesson": "c03l06",
+  "front": "What was the limit of the 1960s fully automatic plants, such as those making bearings or pistons?",
+  "back": "**They were superb at one product and nearly useless for any other.**",
+  "then_now": false
+ },
+ {
+  "id": "c03l06-4",
+  "lesson": "c03l06",
+  "front": "Why are factories that run with the lights off still rare today?",
+  "back": "**People remain better at changeovers and at dealing with surprises.**",
+  "then_now": true
+ },
+ {
+  "id": "c03l07-1",
+  "lesson": "c03l07",
+  "front": "What did the 1965 outlook expect to come next in automation?",
+  "back": "**Systems that adjust themselves, and computers supervising whole plants.**",
+  "then_now": false
+ },
+ {
+  "id": "c03l07-2",
+  "lesson": "c03l07",
+  "front": "Why did the 1971 microprocessor matter so much for automation?",
+  "back": "**It put a whole computer on one chip**, cheap enough to build into every machine.",
+  "then_now": false
+ },
+ {
+  "id": "c03l07-3",
+  "lesson": "c03l07",
+  "front": "What was the 1965 book's answer to the social question raised by automation?",
+  "back": "**Automation frees people from heavy, monotonous labour for creative work.** Whether the gains are shared that way is still argued.",
+  "then_now": false
+ },
+ {
+  "id": "c03l07-4",
+  "lesson": "c03l07",
+  "front": "How does a modern learning system still rely on the feedback-loop idea?",
+  "back": "**It is trained by measuring an error and acting to reduce it.** The feedback loop has not been replaced.",
+  "then_now": true
+ },
+ {
+  "id": "c04l01-1",
+  "lesson": "c04l01",
+  "front": "What is radio electronics?",
+  "back": "**Using electrons, in a vacuum, a gas or a crystal, to create, strengthen, send and receive signals.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l01-2",
+  "lesson": "c04l01",
+  "front": "What is the founding idea of radio electronics?",
+  "back": "**Any information can be turned into a changing voltage, carried somewhere, and turned back.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l01-3",
+  "lesson": "c04l01",
+  "front": "Why did one field of engineering come to cover the telephone, radio, TV, radar and computers?",
+  "back": "**Once information is electrical, the same wires, amplifiers and radio links carry every kind of it.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l01-4",
+  "lesson": "c04l01",
+  "front": "What is the modern step beyond turning information into a changing voltage?",
+  "back": "**Everything is first turned into numbers, and the numbers travel.** The idea of one universal carrier is the same.",
+  "then_now": true
+ },
+ {
+  "id": "c04l02-1",
+  "lesson": "c04l02",
+  "front": "What is the spectrum of a signal?",
+  "back": "**The list of pure tones (frequencies) it contains.** Any signal, however jagged, can be built by adding pure tones.",
+  "then_now": false
+ },
+ {
+  "id": "c04l02-2",
+  "lesson": "c04l02",
+  "front": "What frequency range keeps telephone speech understandable?",
+  "back": "**About 300 to 3,400 cycles a second.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l02-3",
+  "lesson": "c04l02",
+  "front": "How does the frequency range needed for a TV picture compare with music?",
+  "back": "**A TV picture needs several million cycles a second**; music wants up to 15,000 or 20,000.",
+  "then_now": false
+ },
+ {
+  "id": "c04l02-4",
+  "lesson": "c04l02",
+  "front": "Why is bandwidth called the currency of communication?",
+  "back": "**Every channel passes only a limited band, and sending more information each second always costs more bandwidth.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l02-5",
+  "lesson": "c04l02",
+  "front": "What does the bandwidth accounting of 1965, sharpened into information theory, determine today?",
+  "back": "**The speed of every mobile and fibre link.**",
+  "then_now": true
+ },
+ {
+  "id": "c04l03-1",
+  "lesson": "c04l03",
+  "front": "In a vacuum valve, where do the electrons come from and where do they go?",
+  "back": "**From a heated cathode to a positive plate, the anode.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l03-2",
+  "lesson": "c04l03",
+  "front": "Why does a vacuum valve with just two electrodes work as a rectifier?",
+  "back": "**Current can pass in only one direction**, from cathode to anode, never back.",
+  "then_now": false
+ },
+ {
+  "id": "c04l03-3",
+  "lesson": "c04l03",
+  "front": "How does the grid in a triode valve make it an amplifier?",
+  "back": "**A small voltage on the grid controls the large current flowing past it** from cathode to anode.",
+  "then_now": false
+ },
+ {
+  "id": "c04l03-4",
+  "lesson": "c04l03",
+  "front": "What advantages did the transistor (1947) have over the vacuum valve?",
+  "back": "**No heater, runs on a few volts, tiny, and lasts for decades.** It does the triode's job inside a crystal.",
+  "then_now": false
+ },
+ {
+  "id": "c04l03-5",
+  "lesson": "c04l03",
+  "front": "Where do vacuum valves still survive today?",
+  "back": "**In microwave ovens, high-power transmitters and guitar amplifiers.** Transistors took everything else.",
+  "then_now": true
+ },
+ {
+  "id": "c04l04-1",
+  "lesson": "c04l04",
+  "front": "How does a capacitor treat rapid changes versus a steady voltage?",
+  "back": "**Lets rapid changes through and blocks a steady voltage.** It stores charge.",
+  "then_now": false
+ },
+ {
+  "id": "c04l04-2",
+  "lesson": "c04l04",
+  "front": "How does a coil (inductor) treat steady current versus rapid changes?",
+  "back": "**Lets steady current through and resists rapid change.** It stores energy in a magnetic field.",
+  "then_now": false
+ },
+ {
+  "id": "c04l04-3",
+  "lesson": "c04l04",
+  "front": "What happens when a coil and a capacitor are put together in a circuit?",
+  "back": "**Energy swings between them at one natural frequency**, like a pendulum; the circuit responds strongly to that frequency only.",
+  "then_now": false
+ },
+ {
+  "id": "c04l04-4",
+  "lesson": "c04l04",
+  "front": "How does turning a radio's tuning knob select one station?",
+  "back": "**It changes the capacitor in the resonant circuit**, shifting the one frequency it responds to strongly.",
+  "then_now": false
+ },
+ {
+  "id": "c04l04-5",
+  "lesson": "c04l04",
+  "front": "How have circuit parts and circuit diagrams changed since 1965?",
+  "back": "**Parts are now the size of sand grains and placed by machine, but diagrams use the same symbols.**",
+  "then_now": true
+ },
+ {
+  "id": "c04l05-1",
+  "lesson": "c04l05",
+  "front": "What is the hard problem of the telephone network, and what solves it?",
+  "back": "**Connection: any subscriber must reach any other.** The exchange solves it.",
+  "then_now": false
+ },
+ {
+  "id": "c04l05-2",
+  "lesson": "c04l05",
+  "front": "How does an automatic telephone exchange build a path to the number dialled?",
+  "back": "**Each dialled digit steps a selector switch to the right contact**, building the path one digit at a time.",
+  "then_now": false
+ },
+ {
+  "id": "c04l05-3",
+  "lesson": "c04l05",
+  "front": "Why were amplifiers placed along long-distance telephone cables?",
+  "back": "**The signal fades over long distances.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l05-4",
+  "lesson": "c04l05",
+  "front": "How could one telephone cable carry thousands of calls at once?",
+  "back": "**Each conversation is shifted to its own band of frequencies** and separated again at the far end, like radio stations sharing the air.",
+  "then_now": false
+ },
+ {
+  "id": "c04l05-5",
+  "lesson": "c04l05",
+  "front": "How has wired communication changed since 1965, and what idea survives?",
+  "back": "**Exchanges are software, voices travel as data packets, one fibre outcarries all 1965 cables.** Many signals still share one line.",
+  "then_now": true
+ },
+ {
+  "id": "c04l06-1",
+  "lesson": "c04l06",
+  "front": "How does a radio transmitter make a carrier wave carry sound in AM versus FM?",
+  "back": "**AM varies the carrier's height (amplitude); FM varies its frequency**, in step with the sound signal.",
+  "then_now": false
+ },
+ {
+  "id": "c04l06-2",
+  "lesson": "c04l06",
+  "front": "In a radio receiver, what does the detector do?",
+  "back": "**Strips away the carrier wave and leaves the sound signal**, which is then amplified for the loudspeaker.",
+  "then_now": false
+ },
+ {
+  "id": "c04l06-3",
+  "lesson": "c04l06",
+  "front": "How can short radio waves reach around the globe?",
+  "back": "**They bounce off an electrified layer of the upper atmosphere.** (Long waves instead bend around the Earth's curve.)",
+  "then_now": false
+ },
+ {
+  "id": "c04l06-4",
+  "lesson": "c04l06",
+  "front": "Why are ultra-short waves used for TV and high-quality sound, despite reaching only the horizon?",
+  "back": "**They have room for wide bands.** They travel only in straight lines to the horizon.",
+  "then_now": false
+ },
+ {
+  "id": "c04l06-5",
+  "lesson": "c04l06",
+  "front": "How has radio modulation changed since 1965?",
+  "back": "**Phones, Wi-Fi, satellite positioning and earphones use digital modulation**; old-style AM broadcasting is fading out.",
+  "then_now": true
+ },
+ {
+  "id": "c04l07-1",
+  "lesson": "c04l07",
+  "front": "How does a television camera turn a picture into a signal?",
+  "back": "**An electron beam sweeps the image row by row**, and the brightness at each point becomes a voltage.",
+  "then_now": false
+ },
+ {
+  "id": "c04l07-2",
+  "lesson": "c04l07",
+  "front": "What was the Soviet and European TV standard of 1965?",
+  "back": "**625 lines, 25 complete pictures a second.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l07-3",
+  "lesson": "c04l07",
+  "front": "How does the TV receiver's beam stay in step with the camera's beam?",
+  "back": "**Synchronising pulses sent along with the picture** keep it in time.",
+  "then_now": false
+ },
+ {
+  "id": "c04l07-4",
+  "lesson": "c04l07",
+  "front": "Why did 1960s television need tall towers, relay chains and satellites?",
+  "back": "**TV uses ultra-short waves, so each transmitter reaches only to its horizon.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l07-5",
+  "lesson": "c04l07",
+  "front": "How has television changed since 1965, and what survives from the old standard?",
+  "back": "**Flat screens light each point directly and pictures travel as compressed data.** The old frame rates live on in European broadcasting.",
+  "then_now": true
+ },
+ {
+  "id": "c04l08-1",
+  "lesson": "c04l08",
+  "front": "How does radar find how far away a target is?",
+  "back": "**It sends a short burst of radio waves and times the echo.** The aerial's pointing direction gives the bearing.",
+  "then_now": false
+ },
+ {
+  "id": "c04l08-2",
+  "lesson": "c04l08",
+  "front": "A radar echo returns after one thousandth of a second. How far away is the target?",
+  "back": "**About 150 km.** Radio covers 300 km in that time, there and back.",
+  "then_now": false
+ },
+ {
+  "id": "c04l08-3",
+  "lesson": "c04l08",
+  "front": "How did a Soviet probe in 1959 send home photos of the far side of the Moon?",
+  "back": "**It shot them on film, developed the film on board, scanned it and radioed the images home.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l08-4",
+  "lesson": "c04l08",
+  "front": "Where is radar found today, and how far away are the old spacecraft still in radio contact?",
+  "back": "**Radar is now in cars, on a single chip.** Dishes still talk to 1970s spacecraft more than 20 billion km away.",
+  "then_now": true
+ },
+ {
+  "id": "c04l09-1",
+  "lesson": "c04l09",
+  "front": "What is a semiconductor?",
+  "back": "**A material that conducts better than an insulator and worse than a metal**, with conduction controlled by impurities, light, heat or voltage.",
+  "then_now": false
+ },
+ {
+  "id": "c04l09-2",
+  "lesson": "c04l09",
+  "front": "What two things can semiconductor junctions do with heat?",
+  "back": "**Turn heat directly into electricity, or pump heat to make cold.**",
+  "then_now": false
+ },
+ {
+  "id": "c04l09-3",
+  "lesson": "c04l09",
+  "front": "What is an integrated circuit (the 1965 book's 'molecular electronics')?",
+  "back": "**A complete circuit, transistors, resistors and connections, formed in one piece of crystal.** Invented at the end of the 1950s.",
+  "then_now": false
+ },
+ {
+  "id": "c04l09-4",
+  "lesson": "c04l09",
+  "front": "What did Gordon Moore observe and predict in 1965?",
+  "back": "**The number of parts on a chip was doubling at a regular pace**, and he predicted it would continue.",
+  "then_now": false
+ },
+ {
+  "id": "c04l09-5",
+  "lesson": "c04l09",
+  "front": "How long did Moore's doubling of chip parts continue, and what grew out of it?",
+  "back": "**About fifty years.** Personal computers, the internet and phones grew out of it.",
+  "then_now": true
+ },
+ {
+  "id": "c05l01-1",
+  "lesson": "c05l01",
+  "front": "Why was the 1960s Soviet economy shifting from coal toward oil and gas?",
+  "back": "**Oil and gas cost less to extract and far less to move.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l01-2",
+  "lesson": "c05l01",
+  "front": "In rotary drilling, what jobs does the drilling mud do?",
+  "back": "**Carries rock chips up, cools the bit, supports the hole's walls and holds back the oil's pressure.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l01-3",
+  "lesson": "c05l01",
+  "front": "Why does a rotary drilling rig need a tall derrick?",
+  "back": "**To lift the whole string of pipes out when the bit wears and must be changed.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l01-4",
+  "lesson": "c05l01",
+  "front": "How does a turbodrill avoid turning kilometres of pipe from the top?",
+  "back": "**A small turbine at the bottom, driven by the drilling mud, turns only the bit.** Turning the whole pipe wastes power and breaks pipes.",
+  "then_now": false
+ },
+ {
+  "id": "c05l01-5",
+  "lesson": "c05l01",
+  "front": "What did putting a motor at the bottom of the hole later make possible in drilling?",
+  "back": "**Steering wells**: they now curve and run sideways for kilometres through a thin layer.",
+  "then_now": true
+ },
+ {
+  "id": "c05l02-1",
+  "lesson": "c05l02",
+  "front": "How does oil rise from a new field, and what is done as the field ages?",
+  "back": "**At first it rises by its own pressure.** Later it is pumped, or pressure is kept up by injecting water or gas through other wells.",
+  "then_now": false
+ },
+ {
+  "id": "c05l02-2",
+  "lesson": "c05l02",
+  "front": "What was the Soviet idea of getting gas from a coal seam without mining it?",
+  "back": "**Set the seam alight underground, feed it controlled air, and pipe the burnable gas to the surface.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l02-3",
+  "lesson": "c05l02",
+  "front": "What is the cheapest way to move oil over land?",
+  "back": "**A pipeline**, by far (versus tanker or rail).",
+  "then_now": false
+ },
+ {
+  "id": "c05l02-4",
+  "lesson": "c05l02",
+  "front": "Even with every modern method, roughly how much of an oil field's oil is recovered?",
+  "back": "**Only around a third.**",
+  "then_now": true
+ },
+ {
+  "id": "c05l03-1",
+  "lesson": "c05l03",
+  "front": "What is the basic layout of a deep underground mine?",
+  "back": "**Vertical shafts down from the surface, level tunnels out to the seam, and the face** where the mineral is cut.",
+  "then_now": false
+ },
+ {
+  "id": "c05l03-2",
+  "lesson": "c05l03",
+  "front": "Why does a coal mine drive air down one shaft and up another?",
+  "back": "**To dilute the methane that coal releases**; without the flow, gas would collect and explode.",
+  "then_now": false
+ },
+ {
+  "id": "c05l03-3",
+  "lesson": "c05l03",
+  "front": "At a mechanised coal face, what do the steel roof supports do as the face advances?",
+  "back": "**Hold up the roof just long enough, then step forward and let it collapse behind them.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l03-4",
+  "lesson": "c05l03",
+  "front": "How has working a long coal face changed since 1965?",
+  "back": "**It became largely automatic**, with operators standing well back or at the surface.",
+  "then_now": true
+ },
+ {
+  "id": "c05l04-1",
+  "lesson": "c05l04",
+  "front": "When is an open pit used instead of an underground mine, and how is the pit shaped?",
+  "back": "**When the deposit lies close to the surface.** The pit is cut in steps, called benches, spiralling down like a stadium.",
+  "then_now": false
+ },
+ {
+  "id": "c05l04-2",
+  "lesson": "c05l04",
+  "front": "How does a bucket-wheel excavator work?",
+  "back": "**A huge wheel ringed with buckets turns without stopping**, pouring a steady stream onto a conveyor belt.",
+  "then_now": false
+ },
+ {
+  "id": "c05l04-3",
+  "lesson": "c05l04",
+  "front": "What rule explains why the bucket-wheel excavator beats a power shovel?",
+  "back": "**A machine that works continuously beats one that works in cycles** of dig, swing and dump.",
+  "then_now": false
+ },
+ {
+  "id": "c05l04-4",
+  "lesson": "c05l04",
+  "front": "What has changed most about open-pit mining since 1965?",
+  "back": "**The obligation to restore the land afterwards.**",
+  "then_now": true
+ },
+ {
+  "id": "c05l05-1",
+  "lesson": "c05l05",
+  "front": "Why must most ore be enriched before smelting?",
+  "back": "**As mined, it is mostly worthless rock**; copper ore may hold less than one percent copper.",
+  "then_now": false
+ },
+ {
+  "id": "c05l05-2",
+  "lesson": "c05l05",
+  "front": "After ore is ground to powder, how can heavy grains and iron minerals be separated?",
+  "back": "**Heavy grains settle out in flowing water; iron minerals are pulled out with magnets.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l05-3",
+  "lesson": "c05l05",
+  "front": "In flotation, what makes the wanted mineral rise while the waste rock stays behind?",
+  "back": "**Chemicals make only the wanted mineral repel water**, so its grains cling to air bubbles and rise as a froth that is skimmed off.",
+  "then_now": false
+ },
+ {
+  "id": "c05l05-4",
+  "lesson": "c05l05",
+  "front": "Which substances does sea water hold as a thin ore?",
+  "back": "**Salt, magnesium and bromine.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l05-5",
+  "lesson": "c05l05",
+  "front": "Why do mines today grind more rock per tonne of metal than in 1965?",
+  "back": "**The richest deposits were mined first, so today's ores are poorer.** Storing the extra waste safely is now a major problem.",
+  "then_now": true
+ },
+ {
+  "id": "c05l06-1",
+  "lesson": "c05l06",
+  "front": "How do diamonds form and reach the surface?",
+  "back": "**Carbon crystallises under immense pressure deep in the Earth** and is carried up in narrow volcanic pipes.",
+  "then_now": false
+ },
+ {
+  "id": "c05l06-2",
+  "lesson": "c05l06",
+  "front": "What are most diamonds used for, and why?",
+  "back": "**Cutting, drilling and grinding**, because of their hardness. Most never become jewels.",
+  "then_now": false
+ },
+ {
+  "id": "c05l06-3",
+  "lesson": "c05l06",
+  "front": "In 1960s logging, how did logs travel from the forest to the sawmill?",
+  "back": "**Tractors dragged them to a roadside; lorries, narrow railways and rivers** (often floated in rafts) took them on.",
+  "then_now": false
+ },
+ {
+  "id": "c05l06-4",
+  "lesson": "c05l06",
+  "front": "What did 1960s sawmills do with offcuts and sawdust?",
+  "back": "**Turned them into chipboard and paper pulp.**",
+  "then_now": false
+ },
+ {
+  "id": "c05l06-5",
+  "lesson": "c05l06",
+  "front": "Where does nearly all industrial diamond come from today?",
+  "back": "**It is made in presses and reactors**, not mined.",
+  "then_now": true
+ },
+ {
+  "id": "c06l01-1",
+  "lesson": "c06l01",
+  "front": "What single difference separates nearly pure iron, steel and cast iron?",
+  "back": "**The amount of carbon.** Steel holds up to about 2%; cast iron holds more and is hard and brittle.",
+  "then_now": false
+ },
+ {
+  "id": "c06l01-2",
+  "lesson": "c06l01",
+  "front": "In a blast furnace, what does the gas from the burning coke do to the ore?",
+  "back": "**Pulls the oxygen out of it**, freeing the iron, which melts, soaks up carbon and trickles into the hearth.",
+  "then_now": false
+ },
+ {
+  "id": "c06l01-3",
+  "lesson": "c06l01",
+  "front": "What is the job of the limestone charged into a blast furnace?",
+  "back": "**It forms slag** by combining with sand and clay from the ore; the slag floats on the liquid iron.",
+  "then_now": false
+ },
+ {
+  "id": "c06l01-4",
+  "lesson": "c06l01",
+  "front": "About how much carbon does pig iron from a blast furnace hold, and what does that make it?",
+  "back": "**About 4% carbon**, which makes it too brittle for most uses.",
+  "then_now": false
+ },
+ {
+  "id": "c06l01-5",
+  "lesson": "c06l01",
+  "front": "What is the blast furnace's big problem today, and what alternative is being tried?",
+  "back": "**Carbon dioxide**: iron and steel cause about 7% of world emissions. Plants using hydrogen instead of coke are being tried.",
+  "then_now": true
+ },
+ {
+  "id": "c06l02-1",
+  "lesson": "c06l02",
+  "front": "What does turning pig iron into steel chiefly involve?",
+  "back": "**Burning out the surplus carbon and impurities.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l02-2",
+  "lesson": "c06l02",
+  "front": "In an oxygen converter, why is no outside fuel needed to make steel?",
+  "back": "Pure oxygen blown onto the liquid iron **burns the carbon so fiercely** that it supplies the heat. A batch takes well under an hour.",
+  "then_now": false
+ },
+ {
+  "id": "c06l02-3",
+  "lesson": "c06l02",
+  "front": "What does adding chromium to steel do?",
+  "back": "**Makes it stainless.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l02-4",
+  "lesson": "c06l02",
+  "front": "Why is tungsten added to steel for cutting tools?",
+  "back": "It lets the tool **stay hard when red hot.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l02-5",
+  "lesson": "c06l02",
+  "front": "Since 1965, what happened to open-hearth steelmaking, and where does most steel come from now?",
+  "back": "**The open hearth has almost vanished.** About 70% comes from oxygen converters, most of the rest from electric furnaces melting scrap.",
+  "then_now": true
+ },
+ {
+  "id": "c06l03-1",
+  "lesson": "c06l03",
+  "front": "In traditional steelmaking, what was done to an ingot before it could be rolled into products?",
+  "back": "**Reheated and passed through a blooming or slabbing mill**, reducing it to a long bar or a thick slab.",
+  "then_now": false
+ },
+ {
+  "id": "c06l03-2",
+  "lesson": "c06l03",
+  "front": "How does continuous casting of steel work?",
+  "back": "Steel is poured into a **water-cooled mould with no bottom**; a skin freezes and the strand is drawn steadily down, cooled and cut to length.",
+  "then_now": false
+ },
+ {
+  "id": "c06l03-3",
+  "lesson": "c06l03",
+  "front": "What does continuous casting save compared with casting ingots?",
+  "back": "**Energy, time and metal**, because the ingot, reheating and blooming-mill stages are skipped.",
+  "then_now": false
+ },
+ {
+  "id": "c06l03-4",
+  "lesson": "c06l03",
+  "front": "In rolling steel, what do plain rolls produce compared with grooved rolls?",
+  "back": "**Plain rolls: plate and sheet. Grooved rolls: rails and beams.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l03-5",
+  "lesson": "c06l03",
+  "front": "What share of steel is continuously cast today?",
+  "back": "**More than 19 out of every 20 tonnes.** The great blooming mills are now museum pieces.",
+  "then_now": true
+ },
+ {
+  "id": "c06l04-1",
+  "lesson": "c06l04",
+  "front": "How is copper refined to the purity electrical wire needs?",
+  "back": "**By electrolysis:** impure copper dissolves from one plate and pure copper deposits on another.",
+  "then_now": false
+ },
+ {
+  "id": "c06l04-2",
+  "lesson": "c06l04",
+  "front": "Aluminium cannot be smelted with carbon. How is it obtained from its refined oxide powder?",
+  "back": "The oxide is **dissolved in a molten salt and split by a very large electric current.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l04-3",
+  "lesson": "c06l04",
+  "front": "Why are aluminium smelters built beside big hydroelectric stations?",
+  "back": "Making aluminium takes **huge amounts of electricity**; it is sometimes called solid electricity.",
+  "then_now": false
+ },
+ {
+  "id": "c06l04-4",
+  "lesson": "c06l04",
+  "front": "What does adding a little copper and magnesium do to aluminium?",
+  "back": "Makes an alloy **several times stronger** yet still light, strong enough to build aircraft.",
+  "then_now": false
+ },
+ {
+  "id": "c06l04-5",
+  "lesson": "c06l04",
+  "front": "How much energy does remelting aluminium take compared with making it new?",
+  "back": "**About a twentieth.** That is why recycling matters much more today than in 1965.",
+  "then_now": true
+ },
+ {
+  "id": "c06l05-1",
+  "lesson": "c06l05",
+  "front": "In sand casting, how is the hollow for the metal made?",
+  "back": "A **wooden pattern** of the part is pressed into damp sand packed in a two-part box, then removed.",
+  "then_now": false
+ },
+ {
+  "id": "c06l05-2",
+  "lesson": "c06l05",
+  "front": "In sand casting, what forms the hollows inside the finished casting?",
+  "back": "**Separate sand cores** placed in the mould.",
+  "then_now": false
+ },
+ {
+  "id": "c06l05-3",
+  "lesson": "c06l05",
+  "front": "Why does every sand casting need a new mould?",
+  "back": "**The mould is broken** to free the casting.",
+  "then_now": false
+ },
+ {
+  "id": "c06l05-4",
+  "lesson": "c06l05",
+  "front": "How does investment casting work?",
+  "back": "A **wax model is coated in ceramic**, the wax is melted out, and metal fills the space. It is precise enough for turbine blades.",
+  "then_now": false
+ },
+ {
+  "id": "c06l05-5",
+  "lesson": "c06l05",
+  "front": "How do foundries now check how metal will freeze in a mould before pouring?",
+  "back": "**Computer simulation.** Sand moulds can also be printed directly.",
+  "then_now": true
+ },
+ {
+  "id": "c06l06-1",
+  "lesson": "c06l06",
+  "front": "Why must metal for hot forging be heated within limits?",
+  "back": "**Too cold, it cracks** under the hammer; **too hot, it is ruined.** In between it flows like stiff clay.",
+  "then_now": false
+ },
+ {
+  "id": "c06l06-2",
+  "lesson": "c06l06",
+  "front": "How does die forging differ from open forging?",
+  "back": "The hot blank is **squeezed between two shaped steel dies** and takes their form at one blow, suiting mass production.",
+  "then_now": false
+ },
+ {
+  "id": "c06l06-3",
+  "lesson": "c06l06",
+  "front": "Why are forged crankshafts and connecting rods stronger than cast ones?",
+  "back": "Forging **lines up the grain of the metal** along the part.",
+  "then_now": false
+ },
+ {
+  "id": "c06l06-4",
+  "lesson": "c06l06",
+  "front": "How does powder metallurgy make a part without melting metal?",
+  "back": "Metal powder is **pressed to shape and baked until the grains fuse.** Used for very hard cutting tips and porous self-oiling bearings.",
+  "then_now": false
+ },
+ {
+  "id": "c06l06-5",
+  "lesson": "c06l06",
+  "front": "Which modern process best follows the rule 'make the blank as near the finished shape as possible'?",
+  "back": "**Printing metal parts**, building them from powder with a laser.",
+  "then_now": true
+ },
+ {
+  "id": "c06l07-1",
+  "lesson": "c06l07",
+  "front": "What three settings govern cutting metal on a machine tool?",
+  "back": "**Cutting speed** (how fast the surface passes the tool), **feed** (how far the tool advances each turn) and **depth of cut.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l07-2",
+  "lesson": "c06l07",
+  "front": "On a lathe, what moves, and what shapes does it produce?",
+  "back": "**The work spins and the tool travels along it**, making cylinders, cones and threads.",
+  "then_now": false
+ },
+ {
+  "id": "c06l07-3",
+  "lesson": "c06l07",
+  "front": "How does a milling machine cut metal?",
+  "back": "It **spins a cutter with many teeth across the work**, making flat faces and slots.",
+  "then_now": false
+ },
+ {
+  "id": "c06l07-4",
+  "lesson": "c06l07",
+  "front": "Why did each new tool material (carbon steel, high-speed steel, carbide) raise machining output?",
+  "back": "Each let tools **run hotter, and so faster.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l07-5",
+  "lesson": "c06l07",
+  "front": "What does a modern machining centre do that 1965 shops needed several machines for?",
+  "back": "**Turns, mills and drills in one clamping** under computer control, changing its own tools.",
+  "then_now": true
+ },
+ {
+  "id": "c06l08-1",
+  "lesson": "c06l08",
+  "front": "How does ultrasonic machining shape glass or ceramic?",
+  "back": "A tool vibrating about **20,000 times a second drives abrasive grains** into the material, sinking its own shape into it.",
+  "then_now": false
+ },
+ {
+  "id": "c06l08-2",
+  "lesson": "c06l08",
+  "front": "How does electro-erosion (spark machining) remove metal?",
+  "back": "**Thousands of tiny sparks** jump between an electrode and the work under a liquid; each removes a speck of metal.",
+  "then_now": false
+ },
+ {
+  "id": "c06l08-3",
+  "lesson": "c06l08",
+  "front": "Why is electro-erosion used to make dies of hardened steel?",
+  "back": "**The hardness of the work makes no difference** to it.",
+  "then_now": false
+ },
+ {
+  "id": "c06l08-4",
+  "lesson": "c06l08",
+  "front": "How can a steel gear be given a hard surface over a tough core using electricity?",
+  "back": "**High-frequency current induced by a coil** heats only the outer skin in seconds.",
+  "then_now": false
+ },
+ {
+  "id": "c06l08-5",
+  "lesson": "c06l08",
+  "front": "Which tool, a novelty in 1965, became an everyday means of cutting and welding metal?",
+  "back": "**The laser.**",
+  "then_now": true
+ },
+ {
+  "id": "c06l09-1",
+  "lesson": "c06l09",
+  "front": "In submerged-arc welding, what protects the molten metal from air?",
+  "back": "**A layer of granular flux**, under which the arc burns hidden.",
+  "then_now": false
+ },
+ {
+  "id": "c06l09-2",
+  "lesson": "c06l09",
+  "front": "How does contact (spot) welding join two metal sheets?",
+  "back": "It **presses them together and passes a heavy current through the spot.** This is how car bodies are assembled.",
+  "then_now": false
+ },
+ {
+  "id": "c06l09-3",
+  "lesson": "c06l09",
+  "front": "What is electroslag welding good for?",
+  "back": "**Joining very thick sections in a single pass.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l09-4",
+  "lesson": "c06l09",
+  "front": "How were huge oil tanks welded in a factory yet still transported to site?",
+  "back": "**Welded flat, rolled up like a carpet**, and unrolled on site.",
+  "then_now": false
+ },
+ {
+  "id": "c06l09-5",
+  "lesson": "c06l09",
+  "front": "How does the welding process invented in 1991 join aluminium?",
+  "back": "By **stirring it with a spinning tool, without melting.**",
+  "then_now": true
+ },
+ {
+  "id": "c06l10-1",
+  "lesson": "c06l10",
+  "front": "What two things does the rusting of iron need?",
+  "back": "**Water and oxygen.** Rusting is an electrical process on the metal's surface.",
+  "then_now": false
+ },
+ {
+  "id": "c06l10-2",
+  "lesson": "c06l10",
+  "front": "Why does rust keep eating into steel, while aluminium's oxide stops further attack?",
+  "back": "**Rust is loose and flaky** and does not seal the steel; aluminium's oxide forms a **tight, invisible film.**",
+  "then_now": false
+ },
+ {
+  "id": "c06l10-3",
+  "lesson": "c06l10",
+  "front": "Why does a scratched galvanised steel sheet stay protected?",
+  "back": "**The zinc corrodes in place of the steel.** Zinc blocks on ship hulls and pipelines work the same way.",
+  "then_now": false
+ },
+ {
+  "id": "c06l10-4",
+  "lesson": "c06l10",
+  "front": "How does stainless steel protect itself from corrosion?",
+  "back": "It is **alloyed with chromium**, so it forms its own protective film.",
+  "then_now": false
+ },
+ {
+  "id": "c06l10-5",
+  "lesson": "c06l10",
+  "front": "Roughly what does corrosion still cost the world each year?",
+  "back": "**A few percent of total world output.**",
+  "then_now": true
+ },
+ {
+  "id": "c07l01-1",
+  "lesson": "c07l01",
+  "front": "Why must every workshop measure in the same way?",
+  "back": "So that **parts are interchangeable.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l01-2",
+  "lesson": "c07l01",
+  "front": "How does a vernier caliper read tenths of a millimetre?",
+  "back": "Its sliding scale has **slightly smaller divisions**; the one line that lines up with a main-scale line gives the tenths.",
+  "then_now": false
+ },
+ {
+  "id": "c07l01-3",
+  "lesson": "c07l01",
+  "front": "How does a micrometer read to a hundredth of a millimetre?",
+  "back": "Its screw **advances 0.5 mm per turn** and the thimble rim has **50 divisions**, so each division is 0.01 mm.",
+  "then_now": false
+ },
+ {
+  "id": "c07l01-4",
+  "lesson": "c07l01",
+  "front": "What principle do the vernier caliper and the micrometer share?",
+  "back": "**Convert a tiny length into a large, readable movement.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l01-5",
+  "lesson": "c07l01",
+  "front": "What has changed in calipers and micrometers since 1965, and what has not?",
+  "back": "**Digital displays were added**; the jaws, the screw and the skill of holding them square are unchanged.",
+  "then_now": true
+ },
+ {
+  "id": "c07l02-1",
+  "lesson": "c07l02",
+  "front": "How does a dial indicator magnify a tiny movement?",
+  "back": "A plunger moves a small toothed rack; **a gear train enlarges the motion** onto a pointer reading hundredths of a mm.",
+  "then_now": false
+ },
+ {
+  "id": "c07l02-2",
+  "lesson": "c07l02",
+  "front": "What does a dial indicator actually measure?",
+  "back": "**How much a part differs from a reference**, not its size directly.",
+  "then_now": false
+ },
+ {
+  "id": "c07l02-3",
+  "lesson": "c07l02",
+  "front": "What are gauge blocks?",
+  "back": "**Steel blocks finished so flat that two cling together**; stacked, they make any length to a fraction of a thousandth of a mm.",
+  "then_now": false
+ },
+ {
+  "id": "c07l02-4",
+  "lesson": "c07l02",
+  "front": "How can light itself be used as a ruler?",
+  "back": "Overlapping beams form **bands**; counting them measures distance **in wavelengths of the light.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l02-5",
+  "lesson": "c07l02",
+  "front": "How was the metre defined from 1960, and how has it been defined since 1983?",
+  "back": "**1960:** a set number of wavelengths of an orange light. **Since 1983:** the distance light travels in a fixed fraction of a second.",
+  "then_now": true
+ },
+ {
+  "id": "c07l03-1",
+  "lesson": "c07l03",
+  "front": "How does a pair of fixed gauges check a part's size?",
+  "back": "The part **must enter one gauge and must not enter the other.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l03-2",
+  "lesson": "c07l03",
+  "front": "In air gauging, how does the gap between nozzle and part affect the pressure behind the nozzle?",
+  "back": "**Narrower gap, higher pressure**, because less air escapes. A change of 0.001 mm shows clearly.",
+  "then_now": false
+ },
+ {
+  "id": "c07l03-3",
+  "lesson": "c07l03",
+  "front": "Besides its sensitivity, what two practical advantages does air gauging have?",
+  "back": "**Nothing touches the part**, and the air **blows dust out of the way.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l03-4",
+  "lesson": "c07l03",
+  "front": "What is the best arrangement for automatic gauging during grinding?",
+  "back": "**Measure the part while it is ground and stop the machine at exactly the right size**: a feedback loop.",
+  "then_now": false
+ },
+ {
+  "id": "c07l03-5",
+  "lesson": "c07l03",
+  "front": "How has much factory inspection become statistical since 1965?",
+  "back": "**Measure samples, watch the trend**, and correct the process before any bad part is made.",
+  "then_now": true
+ },
+ {
+  "id": "c07l04-1",
+  "lesson": "c07l04",
+  "front": "Why did two Comet jet airliners break apart in flight in 1954?",
+  "back": "**Metal fatigue:** repeated cabin pressurising let a crack grow from the corner of an opening until the skin tore.",
+  "then_now": false
+ },
+ {
+  "id": "c07l04-2",
+  "lesson": "c07l04",
+  "front": "In ultrasonic flaw detection, what betrays a flaw inside a part?",
+  "back": "**An echo arriving early.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l04-3",
+  "lesson": "c07l04",
+  "front": "How does magnetic inspection reveal a crack in a steel part?",
+  "back": "In the magnetised part, **fine iron powder gathers along the crack.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l04-4",
+  "lesson": "c07l04",
+  "front": "How do X-rays or a radioactive source reveal flaws inside metal?",
+  "back": "The radiation passes through, and **cavities show as shadows on film.**",
+  "then_now": false
+ },
+ {
+  "id": "c07l04-5",
+  "lesson": "c07l04",
+  "front": "On what assumption about cracks are aircraft designed today?",
+  "back": "**That small cracks exist**; aircraft are inspected on a schedule that finds them before they matter.",
+  "then_now": true
+ },
+ {
+  "id": "c08l01-1",
+  "lesson": "c08l01",
+  "front": "Why was sulphuric acid output treated as a measure of a country's industry?",
+  "back": "**So many processes need it:** fertiliser, metal refining, oil refining, dyes.",
+  "then_now": false
+ },
+ {
+  "id": "c08l01-2",
+  "lesson": "c08l01",
+  "front": "How is sulphuric acid made?",
+  "back": "**Burn sulphur** or sulphur ore, pass the gas **over a catalyst** to add oxygen, then **absorb** it to give acid.",
+  "then_now": false
+ },
+ {
+  "id": "c08l01-3",
+  "lesson": "c08l01",
+  "front": "From what is soda made, and what chemical is used and recovered in the cycle?",
+  "back": "**From ordinary salt and limestone**, in a cycle that uses ammonia and then recovers it.",
+  "then_now": false
+ },
+ {
+  "id": "c08l01-4",
+  "lesson": "c08l01",
+  "front": "Where does most of the sulphur for sulphuric acid come from today?",
+  "back": "**From cleaning oil and gas**, so a pollutant became a raw material.",
+  "then_now": true
+ },
+ {
+  "id": "c08l02-1",
+  "lesson": "c08l02",
+  "front": "Air is four fifths nitrogen, so why do crops still need nitrogen fertiliser?",
+  "back": "Air's nitrogen is **in a form plants cannot use**; combining it with hydrogen into ammonia makes it usable.",
+  "then_now": false
+ },
+ {
+  "id": "c08l02-2",
+  "lesson": "c08l02",
+  "front": "Under what conditions are nitrogen and hydrogen combined into ammonia?",
+  "back": "**Hundreds of atmospheres, several hundred degrees, over an iron catalyst.**",
+  "then_now": false
+ },
+ {
+  "id": "c08l02-3",
+  "lesson": "c08l02",
+  "front": "In ammonia synthesis, why is the gas sent round a loop?",
+  "back": "**Only part reacts on each pass**, so the ammonia is condensed out and the unreacted gas is recycled.",
+  "then_now": false
+ },
+ {
+  "id": "c08l02-4",
+  "lesson": "c08l02",
+  "front": "Roughly how much of the world's food now depends on nitrogen fixed from air?",
+  "back": "**About half.** The process also uses a noticeable share of the world's natural gas.",
+  "then_now": true
+ },
+ {
+  "id": "c08l03-1",
+  "lesson": "c08l03",
+  "front": "Besides coke, what does heating coal without air yield?",
+  "back": "**Tar and gases rich in useful compounds**, the starting point of the dye and drug industries.",
+  "then_now": false
+ },
+ {
+  "id": "c08l03-2",
+  "lesson": "c08l03",
+  "front": "How does distillation separate crude oil?",
+  "back": "**By boiling point**, into petrol, kerosene, diesel and heavy fuel oil.",
+  "then_now": false
+ },
+ {
+  "id": "c08l03-3",
+  "lesson": "c08l03",
+  "front": "Why are heavy oil fractions cracked?",
+  "back": "There is **never enough of the light fractions**; cracking breaks long molecules into shorter ones.",
+  "then_now": false
+ },
+ {
+  "id": "c08l03-4",
+  "lesson": "c08l03",
+  "front": "Besides lighter fuels, what does oil cracking yield for the chemical industry?",
+  "back": "**Simple reactive gases**, the feedstock for plastics, synthetic rubber and fibres.",
+  "then_now": false
+ },
+ {
+  "id": "c08l03-5",
+  "lesson": "c08l03",
+  "front": "What is now the most produced organic chemical in the world?",
+  "back": "**Ethylene**, one of the gases from cracking oil.",
+  "then_now": true
+ },
+ {
+  "id": "c08l04-1",
+  "lesson": "c08l04",
+  "front": "What is a polymer?",
+  "back": "**A giant molecule of thousands of identical small units joined in a chain**, as ethylene links into polyethylene.",
+  "then_now": false
+ },
+ {
+  "id": "c08l04-2",
+  "lesson": "c08l04",
+  "front": "Why do some plastics set hard once and never soften again, unlike those that can be remelted?",
+  "back": "**Cross-links form between their chains.**",
+  "then_now": false
+ },
+ {
+  "id": "c08l04-3",
+  "lesson": "c08l04",
+  "front": "How is a plastic part made by injection moulding?",
+  "back": "**Molten plastic is injected into a cooled steel mould.**",
+  "then_now": false
+ },
+ {
+  "id": "c08l04-4",
+  "lesson": "c08l04",
+  "front": "Why has plastic's durability, praised in 1965, become a problem?",
+  "back": "**Plastic waste lasts**: about 400 million tonnes are made a year and only a small fraction is recycled.",
+  "then_now": true
+ },
+ {
+  "id": "c08l05-1",
+  "lesson": "c08l05",
+  "front": "What is the backbone of a silicone polymer made of?",
+  "back": "**Silicon and oxygen**, as in sand, with organic groups attached.",
+  "then_now": false
+ },
+ {
+  "id": "c08l05-2",
+  "lesson": "c08l05",
+  "front": "What temperature advantage do silicones have over ordinary rubber?",
+  "back": "They **stay flexible in hard frost** and **survive heat** that destroys ordinary rubber.",
+  "then_now": false
+ },
+ {
+  "id": "c08l05-3",
+  "lesson": "c08l05",
+  "front": "What does heating raw rubber with sulphur do?",
+  "back": "**Links the chains**, turning soft, sticky raw rubber into the elastic material of tyres.",
+  "then_now": false
+ },
+ {
+  "id": "c08l05-4",
+  "lesson": "c08l05",
+  "front": "What do ion-exchange resins do?",
+  "back": "**Swap one kind of dissolved particle for another**, so they soften hard water and gather valuable metals from weak solutions.",
+  "then_now": false
+ },
+ {
+  "id": "c08l05-5",
+  "lesson": "c08l05",
+  "front": "What share of the world's rubber is synthetic today?",
+  "back": "**More than half.**",
+  "then_now": true
+ },
+ {
+  "id": "c08l06-1",
+  "lesson": "c08l06",
+  "front": "What is the difference between an artificial fibre and a synthetic fibre?",
+  "back": "**Artificial** starts from a natural polymer such as wood pulp; **synthetic** is built from simple chemicals.",
+  "then_now": false
+ },
+ {
+  "id": "c08l06-2",
+  "lesson": "c08l06",
+  "front": "How is viscose fibre made?",
+  "back": "**Wood pulp is dissolved and squirted through fine holes** into a bath where each jet hardens into a filament.",
+  "then_now": false
+ },
+ {
+  "id": "c08l06-3",
+  "lesson": "c08l06",
+  "front": "Why are synthetic fibre filaments stretched after spinning?",
+  "back": "Stretching **lines up the long molecules** along the fibre, making it strong.",
+  "then_now": false
+ },
+ {
+  "id": "c08l06-4",
+  "lesson": "c08l06",
+  "front": "Which fibre overtook cotton around the turn of the century?",
+  "back": "**Polyester.** Synthetic fibres are now well over half of all fibre made.",
+  "then_now": true
+ },
+ {
+  "id": "c09l01-1",
+  "lesson": "c09l01",
+  "front": "What housing problem drove mass Soviet construction from the late 1950s?",
+  "back": "After the war, **millions of families shared rooms in communal flats.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l01-2",
+  "lesson": "c09l01",
+  "front": "What were the standard Soviet apartment blocks built from the late 1950s like?",
+  "back": "**Mostly five storeys, assembled from factory-made panels.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l01-3",
+  "lesson": "c09l01",
+  "front": "What does the 'industrialisation of building' mean?",
+  "back": "**Move as much work as possible off the site into a factory**, and turn the site into an assembly line.",
+  "then_now": false
+ },
+ {
+  "id": "c09l01-4",
+  "lesson": "c09l01",
+  "front": "What is the situation of the Soviet panel blocks today?",
+  "back": "**They still house many millions**, well past their intended life; what to do with them is a live question.",
+  "then_now": true
+ },
+ {
+  "id": "c09l02-1",
+  "lesson": "c09l02",
+  "front": "How does concrete harden, and why is fresh concrete kept damp?",
+  "back": "**Not by drying:** the cement reacts chemically with the water.",
+  "then_now": false
+ },
+ {
+  "id": "c09l02-2",
+  "lesson": "c09l02",
+  "front": "Why does a loaded plain concrete beam crack along its bottom?",
+  "back": "The bottom is **stretched**, and concrete resists pull only **about a tenth** as well as squeezing.",
+  "then_now": false
+ },
+ {
+  "id": "c09l02-3",
+  "lesson": "c09l02",
+  "front": "Where do the steel bars go in a reinforced concrete beam, and why?",
+  "back": "**Along the bottom, where the pull is.** Steel takes the stretch and concrete takes the squeeze.",
+  "then_now": false
+ },
+ {
+  "id": "c09l02-4",
+  "lesson": "c09l02",
+  "front": "What two properties let steel and concrete work together for a century?",
+  "back": "They **expand almost equally when heated**, and **concrete protects the steel from rust.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l02-5",
+  "lesson": "c09l02",
+  "front": "What share of world carbon dioxide emissions comes from making cement?",
+  "back": "**About 8%.** Concrete is now the most used man-made material on Earth.",
+  "then_now": true
+ },
+ {
+  "id": "c09l03-1",
+  "lesson": "c09l03",
+  "front": "Why are precast concrete elements cured with steam?",
+  "back": "So they **harden in hours, not weeks.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l03-2",
+  "lesson": "c09l03",
+  "front": "How is prestressed concrete made?",
+  "back": "**Steel wires are stretched hard before the concrete sets**; released, they try to shorten and squeeze the concrete.",
+  "then_now": false
+ },
+ {
+  "id": "c09l03-3",
+  "lesson": "c09l03",
+  "front": "Why does a prestressed concrete beam not crack under load?",
+  "back": "**The built-in squeeze must be used up before any concrete is pulled.** This allows longer spans with less steel.",
+  "then_now": false
+ },
+ {
+  "id": "c09l03-4",
+  "lesson": "c09l03",
+  "front": "For tall housing, what has largely replaced factory-made panels since 1965?",
+  "back": "**Concrete pumped into reusable forms on site.** Room-sized modules are having a revival.",
+  "then_now": true
+ },
+ {
+  "id": "c09l04-1",
+  "lesson": "c09l04",
+  "front": "In earthmoving, how does a scraper's work differ from a bulldozer's?",
+  "back": "A bulldozer **pushes**; a scraper **shaves off a layer and carries it.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l04-2",
+  "lesson": "c09l04",
+  "front": "What does a tower crane carry on the short arm opposite its jib?",
+  "back": "**A heavy counterweight**, balancing the load about the mast.",
+  "then_now": false
+ },
+ {
+  "id": "c09l04-3",
+  "lesson": "c09l04",
+  "front": "Why can a tower crane lift a heavy load near the mast but only a light one at the jib tip?",
+  "back": "**Load times distance from the mast** must not exceed what the counterweight and base can resist.",
+  "then_now": false
+ },
+ {
+  "id": "c09l04-4",
+  "lesson": "c09l04",
+  "front": "What replaced cables on excavators since 1965?",
+  "back": "**Hydraulic rams.**",
+  "then_now": true
+ },
+ {
+  "id": "c09l05-1",
+  "lesson": "c09l05",
+  "front": "What do building rules fix about a structure's loads?",
+  "back": "**The loads it must carry** (people, furniture, snow, wind), **plus a margin of safety** on top.",
+  "then_now": false
+ },
+ {
+  "id": "c09l05-2",
+  "lesson": "c09l05",
+  "front": "What was the main way to cut the cost of Soviet housing construction?",
+  "back": "**Repeating one standard design a thousand times.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l05-3",
+  "lesson": "c09l05",
+  "front": "In panel construction, why is nothing stored on site?",
+  "back": "**The crane lifts each panel straight off the lorry** that delivered it and sets it in place.",
+  "then_now": false
+ },
+ {
+  "id": "c09l05-4",
+  "lesson": "c09l05",
+  "front": "What is a room-sized building element?",
+  "back": "**A complete concrete box, finished inside at the factory**, then stacked like bricks.",
+  "then_now": false
+ },
+ {
+  "id": "c09l05-5",
+  "lesson": "c09l05",
+  "front": "What does industry now call taking parts straight off the delivery lorry?",
+  "back": "**Just-in-time delivery.**",
+  "then_now": true
+ },
+ {
+  "id": "c09l06-1",
+  "lesson": "c09l06",
+  "front": "Why are industrial buildings built on a regular grid of columns with long roof beams?",
+  "back": "They need **wide clear floors** and often carry **travelling cranes** under the roof.",
+  "then_now": false
+ },
+ {
+  "id": "c09l06-2",
+  "lesson": "c09l06",
+  "front": "How does an arch dam resist the push of the water?",
+  "back": "It **passes the push sideways into the valley walls** of a narrow rocky gorge.",
+  "then_now": false
+ },
+ {
+  "id": "c09l06-3",
+  "lesson": "c09l06",
+  "front": "How does a concrete gravity dam resist the push of the water?",
+  "back": "**By its own weight.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l06-4",
+  "lesson": "c09l06",
+  "front": "In a road's layered structure, what does the crushed-stone layer do?",
+  "back": "**Spreads the load and drains water.**",
+  "then_now": false
+ },
+ {
+  "id": "c09l06-5",
+  "lesson": "c09l06",
+  "front": "What is now done with old asphalt from roads?",
+  "back": "**It is ground up and reused.**",
+  "then_now": true
+ },
+ {
+  "id": "c10l01-1",
+  "lesson": "c10l01",
+  "front": "What does spinning do to cotton, flax or wool fibres?",
+  "back": "Turns short tangled fibres a few centimetres long into a **continuous thread**, which cloth needs.",
+  "then_now": false
+ },
+ {
+  "id": "c10l01-2",
+  "lesson": "c10l01",
+  "front": "In spinning, what does carding do to the cleaned fibre?",
+  "back": "**Combs it into a thin even web** with the fibres lying parallel, then gathers the web into a loose rope.",
+  "then_now": false
+ },
+ {
+  "id": "c10l01-3",
+  "lesson": "c10l01",
+  "front": "In spinning, why are several ropes of fibre fed together and drawn out again and again?",
+  "back": "So that **thick and thin places average away**, giving an even strand.",
+  "then_now": false
+ },
+ {
+  "id": "c10l01-4",
+  "lesson": "c10l01",
+  "front": "What holds spun yarn together, given that nothing glues the fibres?",
+  "back": "**Twist.** Twisting presses the fibres against each other, and friction alone holds the yarn together.",
+  "then_now": false
+ },
+ {
+  "id": "c10l01-5",
+  "lesson": "c10l01",
+  "front": "What faster spinning method spread from the late 1960s?",
+  "back": "**Twisting the fibre inside a spinning cup.** The older method survives for fine yarns; the sequence of steps is the same.",
+  "then_now": true
+ },
+ {
+  "id": "c10l02-1",
+  "lesson": "c10l02",
+  "front": "On a loom, what are the warp and the weft?",
+  "back": "**Warp:** threads running lengthwise, held tight. **Weft:** threads running across.",
+  "then_now": false
+ },
+ {
+  "id": "c10l02-2",
+  "lesson": "c10l02",
+  "front": "What three motions does a loom repeat to make cloth?",
+  "back": "**Raise some warp threads** to open a gap, **carry the weft** through the gap, **beat it** firmly against the cloth already made.",
+  "then_now": false
+ },
+ {
+  "id": "c10l02-3",
+  "lesson": "c10l02",
+  "front": "In weaving, what decides whether cloth comes out as plain weave or twill?",
+  "back": "**The order in which warp threads are raised.** Over one, under one gives plain weave; stepping sideways each row gives twill's diagonals.",
+  "then_now": false
+ },
+ {
+  "id": "c10l02-4",
+  "lesson": "c10l02",
+  "front": "Why does knitted fabric stretch, unlike woven cloth?",
+  "back": "It is made of **loops of a single thread**, not two crossed sets of threads.",
+  "then_now": false
+ },
+ {
+  "id": "c10l02-5",
+  "lesson": "c10l02",
+  "front": "On a modern loom, what carries the weft across instead of a thrown shuttle?",
+  "back": "**A jet of air or a gripper**, several times faster than the shuttle.",
+  "then_now": true
+ },
+ {
+  "id": "c10l03-1",
+  "lesson": "c10l03",
+  "front": "Why does a garment factory carefully arrange its paper patterns on the cloth before cutting?",
+  "back": "To **waste as little cloth as possible**. Dozens of layers are then cut at once.",
+  "then_now": false
+ },
+ {
+  "id": "c10l03-2",
+  "lesson": "c10l03",
+  "front": "How does a sewing machine form its two-thread stitch?",
+  "back": "The needle pushes a loop of upper thread through the cloth; **a rotating hook passes it around the bobbin** of lower thread, and the threads lock mid-cloth.",
+  "then_now": false
+ },
+ {
+  "id": "c10l03-3",
+  "lesson": "c10l03",
+  "front": "In shoemaking, what is a last?",
+  "back": "A **foot-shaped block** the shoe is built around. The upper is stretched over it, then the sole is stitched, glued or moulded on.",
+  "then_now": false
+ },
+ {
+  "id": "c10l03-4",
+  "lesson": "c10l03",
+  "front": "Why is sewing still the least automated major industry?",
+  "back": "**Limp cloth is hard for machines to handle**, so it is still done by hand at machines, mostly in low-wage countries.",
+  "then_now": true
+ },
+ {
+  "id": "c10l04-1",
+  "lesson": "c10l04",
+  "front": "What makes bread dough rise?",
+  "back": "**Yeast** feeds on the dough and gives off gas; the bubbles make the loaf rise.",
+  "then_now": false
+ },
+ {
+  "id": "c10l04-2",
+  "lesson": "c10l04",
+  "front": "How does a dairy separate cream from milk?",
+  "back": "**In a centrifuge**: cream is lighter and collects at the centre. The right amount is put back to give a standard fat content.",
+  "then_now": false
+ },
+ {
+  "id": "c10l04-3",
+  "lesson": "c10l04",
+  "front": "What is pasteurisation of milk?",
+  "back": "**Heating well below boiling**, held just long enough to kill dangerous microbes without spoiling the taste.",
+  "then_now": false
+ },
+ {
+  "id": "c10l04-4",
+  "lesson": "c10l04",
+  "front": "How is modern milk made to keep for months without a fridge?",
+  "back": "It is **heated very briefly to a much higher temperature** and packed in sealed cartons.",
+  "then_now": true
+ },
+ {
+  "id": "c10l05-1",
+  "lesson": "c10l05",
+  "front": "Why is a meat plant called a production line run backwards?",
+  "back": "An overhead conveyor carries the carcass past stations where it is **taken apart** rather than assembled, and every by-product is used.",
+  "then_now": false
+ },
+ {
+  "id": "c10l05-2",
+  "lesson": "c10l05",
+  "front": "Why is beet sugar juice boiled down under vacuum?",
+  "back": "Under vacuum it **boils at a lower temperature**, and steam from one vessel can heat the next.",
+  "then_now": false
+ },
+ {
+  "id": "c10l05-3",
+  "lesson": "c10l05",
+  "front": "In sweet-making, what decides the texture of a sweet?",
+  "back": "**How hot the sugar syrup is boiled.** Each temperature gives a different texture.",
+  "then_now": false
+ },
+ {
+  "id": "c10l05-4",
+  "lesson": "c10l05",
+  "front": "What principle does canning rest on?",
+  "back": "**Seal food airtight, then heat it under pressure above boiling point**, so that nothing alive remains inside.",
+  "then_now": false
+ },
+ {
+  "id": "c10l05-5",
+  "lesson": "c10l05",
+  "front": "What new food-preserving methods have appeared since 1965?",
+  "back": "**Packing sterile food into sterile cartons**, and **drying food while frozen**.",
+  "then_now": true
+ },
+ {
+  "id": "c10l06-1",
+  "lesson": "c10l06",
+  "front": "What physical fact does a refrigerator exploit to make cold?",
+  "back": "**A liquid absorbs heat when it evaporates.**",
+  "then_now": false
+ },
+ {
+  "id": "c10l06-2",
+  "lesson": "c10l06",
+  "front": "In a refrigerator, why does the working liquid boil at a very low temperature in the evaporator?",
+  "back": "It has passed through **a narrow valve into low pressure**. Boiling there, it takes the heat it needs from the food.",
+  "then_now": false
+ },
+ {
+  "id": "c10l06-3",
+  "lesson": "c10l06",
+  "front": "Why is the back of a refrigerator warm?",
+  "back": "Heat is not destroyed but **moved from inside to outside**; the condenser coils at the back give it to the room.",
+  "then_now": false
+ },
+ {
+  "id": "c10l06-4",
+  "lesson": "c10l06",
+  "front": "How is air turned into oxygen and nitrogen?",
+  "back": "It is **compressed, cooled and expanded repeatedly** until it liquefies at about minus 190 degrees, then separated.",
+  "then_now": false
+ },
+ {
+  "id": "c10l06-5",
+  "lesson": "c10l06",
+  "front": "What happened to the refrigerator working fluids of the 1960s?",
+  "back": "They were found to **damage the ozone layer** and were phased out under an international treaty from 1987.",
+  "then_now": true
+ },
+ {
+  "id": "c11l01-1",
+  "lesson": "c11l01",
+  "front": "What kind of transport is cheapest per tonne, and what is its drawback?",
+  "back": "**Water.** It is also the slowest.",
+  "then_now": false
+ },
+ {
+  "id": "c11l01-2",
+  "lesson": "c11l01",
+  "front": "What job does rail transport do best?",
+  "back": "**Moving heavy loads over long distances on land.** It was the backbone of the Soviet economy.",
+  "then_now": false
+ },
+ {
+  "id": "c11l01-3",
+  "lesson": "c11l01",
+  "front": "In a transport system, where do most cost and delay arise?",
+  "back": "**Where cargo changes from one kind of transport to another**, at ports, yards and depots; so that is where coordination pays.",
+  "then_now": false
+ },
+ {
+  "id": "c11l01-4",
+  "lesson": "c11l01",
+  "front": "What invention made the idea of one joined-up transport system real?",
+  "back": "**The standardised steel shipping container**: one box moves between ship, train and lorry without being opened.",
+  "then_now": true
+ },
+ {
+  "id": "c11l02-1",
+  "lesson": "c11l02",
+  "front": "What is the railway's main advantage of a steel wheel on a steel rail?",
+  "back": "**Very low rolling resistance**, several times less than a rubber tyre on a road.",
+  "then_now": false
+ },
+ {
+  "id": "c11l02-2",
+  "lesson": "c11l02",
+  "front": "Why do railways need cuttings, embankments, bridges and tunnels?",
+  "back": "Steel on steel has **poor grip**, so trains cannot climb steep hills or turn sharply; the line is kept nearly level and straight.",
+  "then_now": false
+ },
+ {
+  "id": "c11l02-3",
+  "lesson": "c11l02",
+  "front": "What does the bed of crushed stone under railway sleepers do?",
+  "back": "**Spreads the load** and **lets rain drain away**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l02-4",
+  "lesson": "c11l02",
+  "front": "What mainly keeps a train on the rails, if not the flanges?",
+  "back": "**Coned wheels fixed on one solid axle.** If the pair drifts aside, one wheel rolls on a larger circle and steers it back.",
+  "then_now": false
+ },
+ {
+  "id": "c11l02-5",
+  "lesson": "c11l02",
+  "front": "Why has the clicking of trains over rail joints disappeared?",
+  "back": "Rails are now **welded into continuous lengths**.",
+  "then_now": true
+ },
+ {
+  "id": "c11l03-1",
+  "lesson": "c11l03",
+  "front": "How does a diesel locomotive usually drive its wheels?",
+  "back": "**The engine turns a generator, and electric motors drive the wheels**: an electric locomotive carrying its own power station.",
+  "then_now": false
+ },
+ {
+  "id": "c11l03-2",
+  "lesson": "c11l03",
+  "front": "What is the main drawback of the electric locomotive?",
+  "back": "It needs **overhead wires and substations along the whole route**, though it is the most powerful kind and carries no fuel.",
+  "then_now": false
+ },
+ {
+  "id": "c11l03-3",
+  "lesson": "c11l03",
+  "front": "Why does a train's air brake stop both halves if the train breaks in two?",
+  "back": "Brakes apply on **a fall in brake-pipe pressure**; when the train parts, the pipe parts and pressure falls.",
+  "then_now": false
+ },
+ {
+  "id": "c11l03-4",
+  "lesson": "c11l03",
+  "front": "How does the railway block system keep trains apart?",
+  "back": "**Only one train per section.** The train completes a circuit through the rails that sets the signal behind it to danger.",
+  "then_now": false
+ },
+ {
+  "id": "c11l03-5",
+  "lesson": "c11l03",
+  "front": "Where and when did the first high-speed railway line open?",
+  "back": "**In Japan, in 1964.** Such trains now run at 300 km/h.",
+  "then_now": true
+ },
+ {
+  "id": "c11l04-1",
+  "lesson": "c11l04",
+  "front": "Why does a steel ship float?",
+  "back": "It **pushes aside a weight of water equal to its own weight**; the hull is mostly enclosed air.",
+  "then_now": false
+ },
+ {
+  "id": "c11l04-2",
+  "lesson": "c11l04",
+  "front": "What keeps a ship upright?",
+  "back": "**Its weight sits low and its hull is broad**, so tipping it raises a force that rights it.",
+  "then_now": false
+ },
+ {
+  "id": "c11l04-3",
+  "lesson": "c11l04",
+  "front": "How does a submarine dive and rise?",
+  "back": "It **lets water into ballast tanks** to dive and **blows it out with compressed air** to rise.",
+  "then_now": false
+ },
+ {
+  "id": "c11l04-4",
+  "lesson": "c11l04",
+  "front": "How does a hydrofoil boat escape most of the water's drag?",
+  "back": "**Underwater wings lift its hull clear of the water.**",
+  "then_now": false
+ },
+ {
+  "id": "c11l04-5",
+  "lesson": "c11l04",
+  "front": "What are the largest ships afloat today?",
+  "back": "**Container carriers** holding more than twenty thousand boxes.",
+  "then_now": true
+ },
+ {
+  "id": "c11l05-1",
+  "lesson": "c11l05",
+  "front": "How does a canal lock raise or lower a ship?",
+  "back": "The ship enters a chamber, the gates close, and **water is let in or out** until it reaches the next level.",
+  "then_now": false
+ },
+ {
+  "id": "c11l05-2",
+  "lesson": "c11l05",
+  "front": "What single aim do a port's berths, cranes, warehouses and tracks all serve?",
+  "back": "**Cutting the time a ship lies idle.**",
+  "then_now": false
+ },
+ {
+  "id": "c11l05-3",
+  "lesson": "c11l05",
+  "front": "Why does a ship use a gyrocompass rather than a magnetic compass?",
+  "back": "It **points to true north whatever the ship's own steel does to a magnet**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l05-4",
+  "lesson": "c11l05",
+  "front": "How does a ship's echo sounder measure depth?",
+  "back": "It **times a pulse of sound** to the sea bed and back.",
+  "then_now": false
+ },
+ {
+  "id": "c11l05-5",
+  "lesson": "c11l05",
+  "front": "What changed ports most since 1965?",
+  "back": "**Containers and giant gantry cranes** replaced gangs of men handling sacks and crates.",
+  "then_now": true
+ },
+ {
+  "id": "c11l06-1",
+  "lesson": "c11l06",
+  "front": "What does the clutch do in a car?",
+  "back": "**Disconnects the engine** so gears can be changed.",
+  "then_now": false
+ },
+ {
+  "id": "c11l06-2",
+  "lesson": "c11l06",
+  "front": "Why does a car gearbox offer several ratios?",
+  "back": "**Low gears for pulling away, high gears for speed.**",
+  "then_now": false
+ },
+ {
+  "id": "c11l06-3",
+  "lesson": "c11l06",
+  "front": "Why does a car need a differential?",
+  "back": "In a bend the outer wheel has farther to go; the differential **lets the two driven wheels turn at different speeds**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l06-4",
+  "lesson": "c11l06",
+  "front": "What replaced the carburettor and distributor in modern cars?",
+  "back": "**Electronic fuel injection.**",
+  "then_now": true
+ },
+ {
+  "id": "c11l07-1",
+  "lesson": "c11l07",
+  "front": "What four forces act on an aircraft in flight?",
+  "back": "**Thrust** forward against **drag**; **lift** upward against **weight**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l07-2",
+  "lesson": "c11l07",
+  "front": "How does an aircraft wing make lift?",
+  "back": "By **turning the passing air downward**. Lift grows steeply with speed.",
+  "then_now": false
+ },
+ {
+  "id": "c11l07-3",
+  "lesson": "c11l07",
+  "front": "What happens when an aircraft wing is tilted too far?",
+  "back": "**The smooth airflow breaks away and the wing stalls.**",
+  "then_now": false
+ },
+ {
+  "id": "c11l07-4",
+  "lesson": "c11l07",
+  "front": "Why does an aircraft extend flaps from its wings for landing?",
+  "back": "To give **extra lift for a slow landing**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l07-5",
+  "lesson": "c11l07",
+  "front": "What engine change has more than halved airliners' fuel use per seat?",
+  "back": "**Engines that pass most of their air around the hot core.**",
+  "then_now": true
+ },
+ {
+  "id": "c11l08-1",
+  "lesson": "c11l08",
+  "front": "Why must a pilot flying in cloud rely on instruments?",
+  "back": "In cloud a pilot **cannot tell up from down by feel**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l08-2",
+  "lesson": "c11l08",
+  "front": "How does an aircraft measure its airspeed?",
+  "back": "From the **pressure of the oncoming air in a small forward-facing tube**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l08-3",
+  "lesson": "c11l08",
+  "front": "Why can a spinning gyroscope give a pilot an artificial horizon?",
+  "back": "A spinning gyroscope **keeps its direction in space**, so it is a steady reference.",
+  "then_now": false
+ },
+ {
+  "id": "c11l08-4",
+  "lesson": "c11l08",
+  "front": "How does an autopilot hold an aircraft's attitude?",
+  "back": "**A feedback loop**: gyros sense any departure from the set attitude and motors move the controls to correct it.",
+  "then_now": false
+ },
+ {
+  "id": "c11l08-5",
+  "lesson": "c11l08",
+  "front": "What now gives an aircraft its position continuously?",
+  "back": "**Satellite positioning combined with on-board motion sensors.**",
+  "then_now": true
+ },
+ {
+  "id": "c11l09-1",
+  "lesson": "c11l09",
+  "front": "On what principle does every jet engine work?",
+  "back": "**Reaction**: throw mass backward and you are pushed forward.",
+  "then_now": false
+ },
+ {
+  "id": "c11l09-2",
+  "lesson": "c11l09",
+  "front": "In a turbojet, what is the turbine's job?",
+  "back": "To take **just enough energy from the hot gas to drive the compressor**; the rest leaves through the nozzle as a jet.",
+  "then_now": false
+ },
+ {
+  "id": "c11l09-3",
+  "lesson": "c11l09",
+  "front": "Why does a ramjet work only when already flying fast?",
+  "back": "It has no moving parts and **relies on its own speed to compress the air**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l09-4",
+  "lesson": "c11l09",
+  "front": "Why can a rocket work in empty space when a jet engine cannot?",
+  "back": "**It carries its own oxygen.**",
+  "then_now": false
+ },
+ {
+  "id": "c11l09-5",
+  "lesson": "c11l09",
+  "front": "Why does every airliner now use a turbofan rather than a turbojet?",
+  "back": "A big front fan sends most air around the core: **moving more air more gently** is quieter and far more efficient.",
+  "then_now": true
+ },
+ {
+  "id": "c11l10-1",
+  "lesson": "c11l10",
+  "front": "A rocket's final speed depends on which two things?",
+  "back": "**How fast its exhaust leaves**, and **what fraction of its starting mass is propellant**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l10-2",
+  "lesson": "c11l10",
+  "front": "Roughly what speed must a spacecraft reach to stay in orbit?",
+  "back": "**Nearly eight kilometres a second.**",
+  "then_now": false
+ },
+ {
+  "id": "c11l10-3",
+  "lesson": "c11l10",
+  "front": "Why are space rockets built in stages?",
+  "back": "No single rocket can carry enough propellant for orbit and still hold itself together, so **each empty stage is dropped**.",
+  "then_now": false
+ },
+ {
+  "id": "c11l10-4",
+  "lesson": "c11l10",
+  "front": "In what sense is an orbit a fall?",
+  "back": "It is **a fall that never reaches the ground**: the craft moves sideways so fast the Earth's surface curves away beneath it.",
+  "then_now": false
+ },
+ {
+  "id": "c11l10-5",
+  "lesson": "c11l10",
+  "front": "How have rocket boosters changed since 1965?",
+  "back": "**They now fly back and land to be used again.**",
+  "then_now": true
+ },
+ {
+  "id": "c11l11-1",
+  "lesson": "c11l11",
+  "front": "Why is a pipeline called stationary transport?",
+  "back": "**The road stands still and the cargo moves.**",
+  "then_now": false
+ },
+ {
+  "id": "c11l11-2",
+  "lesson": "c11l11",
+  "front": "What keeps oil and gas moving along a long pipeline?",
+  "back": "**Pumping stations** for oil and **compressor stations** for gas, placed along the route.",
+  "then_now": false
+ },
+ {
+  "id": "c11l11-3",
+  "lesson": "c11l11",
+  "front": "What role does the metro play among a large city's layers of transport?",
+  "back": "It **carries the heaviest flows underground**, clear of the streets.",
+  "then_now": false
+ },
+ {
+  "id": "c11l11-4",
+  "lesson": "c11l11",
+  "front": "How are pipelines inspected today?",
+  "back": "By **instrument carriers that travel inside with the flow**.",
+  "then_now": true
+ },
+ {
+  "id": "c12l01-1",
+  "lesson": "c12l01",
+  "front": "Why do electronic computers count in twos?",
+  "back": "**A circuit with two states, on or off, is easy to build and hard to confuse.**",
+  "then_now": false
+ },
+ {
+  "id": "c12l01-2",
+  "lesson": "c12l01",
+  "front": "What is the stored-program idea in computing?",
+  "back": "**The instructions sit in the same memory as the numbers**; a control unit fetches them one at a time.",
+  "then_now": false
+ },
+ {
+  "id": "c12l01-3",
+  "lesson": "c12l01",
+  "front": "What are the five units of a computer?",
+  "back": "**Memory, arithmetic unit, control unit, input and output.** This plan still describes every computer.",
+  "then_now": false
+ },
+ {
+  "id": "c12l01-4",
+  "lesson": "c12l01",
+  "front": "Roughly how fast was an electronic computer of 1965?",
+  "back": "**A few hundred thousand simple operations a second**, and it filled a hall.",
+  "then_now": false
+ },
+ {
+  "id": "c12l01-5",
+  "lesson": "c12l01",
+  "front": "How does a modern phone's speed compare with the best computer of 1965?",
+  "back": "Something like **a hundred thousand times more operations a second**. The plan of the machine is unchanged.",
+  "then_now": true
+ },
+ {
+  "id": "c12l02-1",
+  "lesson": "c12l02",
+  "front": "How did early machine translation of the 1950s and 60s work?",
+  "back": "**A stored dictionary plus grammar rules programmed by hand.**",
+  "then_now": false
+ },
+ {
+  "id": "c12l02-2",
+  "lesson": "c12l02",
+  "front": "What was the main obstacle for rule-based machine translation?",
+  "back": "**Meaning**: a word has several senses, and choosing needs knowledge of the world that no rule list contains.",
+  "then_now": false
+ },
+ {
+  "id": "c12l02-3",
+  "lesson": "c12l02",
+  "front": "How did a 1960s teaching machine work?",
+  "back": "Material was cut into **small steps**; after each came a question, and **the answer decided what it showed next**.",
+  "then_now": false
+ },
+ {
+  "id": "c12l02-4",
+  "lesson": "c12l02",
+  "front": "What approach finally made machine translation work, around 2016?",
+  "back": "**Systems that learn from millions of examples of translated text**, the opposite of hand-written rules.",
+  "then_now": true
+ },
+ {
+  "id": "c12l03-1",
+  "lesson": "c12l03",
+  "front": "What two new windows on the sky did astronomy gain in the 1950s and 60s?",
+  "back": "**Large mirrors** gathering more light, and **dish aerials** collecting radio waves from objects in the sky.",
+  "then_now": false
+ },
+ {
+  "id": "c12l03-2",
+  "lesson": "c12l03",
+  "front": "Why send astronomical instruments up on rockets and satellites?",
+  "back": "**The air blocks much of what reaches the Earth.**",
+  "then_now": false
+ },
+ {
+  "id": "c12l03-3",
+  "lesson": "c12l03",
+  "front": "Why is a bathyscaphe's float filled with petrol?",
+  "back": "Petrol is **lighter than water and barely compresses**.",
+  "then_now": false
+ },
+ {
+  "id": "c12l03-4",
+  "lesson": "c12l03",
+  "front": "How does a bathyscaphe sink and return to the surface?",
+  "back": "It **sinks under iron ballast** and **drops the ballast** to rise.",
+  "then_now": false
+ },
+ {
+  "id": "c12l03-5",
+  "lesson": "c12l03",
+  "front": "How far ahead are today's computer weather forecasts useful?",
+  "back": "**About a week.** They are computed on some of the largest computers in the world.",
+  "then_now": true
+ },
+ {
+  "id": "c12l04-1",
+  "lesson": "c12l04",
+  "front": "What was the great medical diagnostic tool of the mid-1960s?",
+  "back": "**Recording the body's electrical signals**: electrodes on the chest trace the heart, on the scalp the brain.",
+  "then_now": false
+ },
+ {
+  "id": "c12l04-2",
+  "lesson": "c12l04",
+  "front": "What does a heart-lung machine make possible in surgery?",
+  "back": "It **takes over pumping and oxygenating the blood**, so the heart can be stopped, opened and repaired.",
+  "then_now": false
+ },
+ {
+  "id": "c12l04-3",
+  "lesson": "c12l04",
+  "front": "How does a radiation unit treat a tumour while sparing surrounding tissue?",
+  "back": "**A narrow beam from several directions**: the dose adds up at the tumour and stays lower elsewhere.",
+  "then_now": false
+ },
+ {
+  "id": "c12l04-4",
+  "lesson": "c12l04",
+  "front": "What replaced radioactive sources in radiation treatment?",
+  "back": "**Compact accelerators.**",
+  "then_now": true
+ },
+ {
+  "id": "c12l05-1",
+  "lesson": "c12l05",
+  "front": "Why is the image in a camera upside down?",
+  "back": "**Rays through the centre of the lens cross over**, so the image is inverted.",
+  "then_now": false
+ },
+ {
+  "id": "c12l05-2",
+  "lesson": "c12l05",
+  "front": "What two controls set a camera's exposure?",
+  "back": "**The opening of the lens** and **the time the shutter stays open**.",
+  "then_now": false
+ },
+ {
+  "id": "c12l05-3",
+  "lesson": "c12l05",
+  "front": "How does photographic film record an image?",
+  "back": "**Light changes grains of a silver compound**; chemical development turns the hidden image into a visible negative.",
+  "then_now": false
+ },
+ {
+  "id": "c12l05-4",
+  "lesson": "c12l05",
+  "front": "How does a cine camera capture motion?",
+  "back": "**24 still frames a second**, each held motionless while exposed; projected at the same rate, the stills merge into motion.",
+  "then_now": false
+ },
+ {
+  "id": "c12l05-5",
+  "lesson": "c12l05",
+  "front": "What took the place of film in cameras?",
+  "back": "**An electronic sensor.** A phone now combines many exposures by computation; lens, opening and shutter work as before.",
+  "then_now": true
+ },
+ {
+  "id": "c12l06-1",
+  "lesson": "c12l06",
+  "front": "In papermaking, how are logs turned into fibres?",
+  "back": "After the bark is stripped, by **grinding** or by **cooking with chemicals**.",
+  "then_now": false
+ },
+ {
+  "id": "c12l06-2",
+  "lesson": "c12l06",
+  "front": "How much water is mixed with wood fibres before they go onto a paper machine?",
+  "back": "**About a hundred times their weight.** The mix is poured onto a fast-moving wire mesh and the water drains away.",
+  "then_now": false
+ },
+ {
+  "id": "c12l06-3",
+  "lesson": "c12l06",
+  "front": "How can a printing press show a grey photograph with only ink or no ink?",
+  "back": "**It breaks the picture into tiny dots**, large where it is dark and small where it is light.",
+  "then_now": false
+ },
+ {
+  "id": "c12l06-4",
+  "lesson": "c12l06",
+  "front": "What four inks print a colour picture?",
+  "back": "**Yellow, red, blue and black**, printed one on top of another.",
+  "then_now": false
+ },
+ {
+  "id": "c12l06-5",
+  "lesson": "c12l06",
+  "front": "What replaced hot-metal typesetting in the 1970s and 80s?",
+  "back": "**Composing pages on computers** and printing from thin plates made directly from the file.",
+  "then_now": true
+ },
+ {
+  "id": "c12l07-1",
+  "lesson": "c12l07",
+  "front": "What is each 1960s household appliance, at heart?",
+  "back": "**A small electric motor or a heater with a simple control.**",
+  "then_now": false
+ },
+ {
+  "id": "c12l07-2",
+  "lesson": "c12l07",
+  "front": "How does a finish-line camera decide the order of finish?",
+  "back": "**Aimed along the finish line, it records continuously**, so the order can be read to a hundredth of a second.",
+  "then_now": false
+ },
+ {
+  "id": "c12l07-3",
+  "lesson": "c12l07",
+  "front": "What material change let pole vaulters go far higher?",
+  "back": "**A springy glass-fibre pole** in place of bamboo or metal.",
+  "then_now": false
+ },
+ {
+  "id": "c12l07-4",
+  "lesson": "c12l07",
+  "front": "What does every home appliance now contain that 1960s ones did not?",
+  "back": "**A small computer.**",
+  "then_now": true
+ },
+ {
+  "id": "c13l01-1",
+  "lesson": "c13l01",
+  "front": "What did the revolutionary Kibalchich contribute to the idea of spaceflight?",
+  "back": "He **sketched a rocket craft in a prison cell**.",
+  "then_now": false
+ },
+ {
+  "id": "c13l01-2",
+  "lesson": "c13l01",
+  "front": "What was Tsiolkovsky's contribution to spaceflight?",
+  "back": "He **worked out the mathematics** of spaceflight.",
+  "then_now": false
+ },
+ {
+  "id": "c13l01-3",
+  "lesson": "c13l01",
+  "front": "Who built the first Russian steam locomotive?",
+  "back": "**The Cherepanovs.**",
+  "then_now": false
+ },
+ {
+  "id": "c13l01-4",
+  "lesson": "c13l01",
+  "front": "What bias shapes the Soviet selection of great inventors' lives?",
+  "back": "**Stressing Russian firsts.** Many inventions had independent inventors elsewhere, e.g. radio, the light bulb, the locomotive.",
+  "then_now": true
+ },
+ {
+  "id": "c13l02-1",
+  "lesson": "c13l02",
+  "front": "When building a model, why build it in separate units?",
+  "back": "So **each unit can be tested one by one** before the finished model is tested.",
+  "then_now": false
+ },
+ {
+  "id": "c13l02-2",
+  "lesson": "c13l02",
+  "front": "Why treat 1965 do-it-yourself projects as history before building them?",
+  "back": "**Safety standards were looser**, especially around mains electricity, solvents and anything that burns.",
+  "then_now": false
+ },
+ {
+  "id": "c13l02-3",
+  "lesson": "c13l02",
+  "front": "Why is a hothouse with automatic heating a good first project today?",
+  "back": "It is **a feedback loop built with your own hands**, the same idea as in automation.",
+  "then_now": true
+ },
+ {
+  "id": "c13l03-1",
+  "lesson": "c13l03",
+  "front": "When was the first artificial satellite launched?",
+  "back": "**October 1957.**",
+  "then_now": false
+ },
+ {
+  "id": "c13l03-2",
+  "lesson": "c13l03",
+  "front": "When did the first person orbit the Earth?",
+  "back": "**April 1961.**",
+  "then_now": false
+ },
+ {
+  "id": "c13l03-3",
+  "lesson": "c13l03",
+  "front": "How long after the 1965 space tables did people first land on the Moon?",
+  "back": "**About four years.**",
+  "then_now": true
+ }
+]

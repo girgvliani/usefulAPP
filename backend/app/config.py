@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     gemini_api_key: str | None = None  # meal photos; without it, photo logging is switched off
     gemini_model: str = "gemini-3.8-flash"
     gemini_fallback_model: str = "gemini-3.5-flash-lite"  # used when the main model hits its free daily limit
+    study_audio_base: str | None = None  # where study books' audio is served: <base>/<book key>/chNN.mp3
 
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=False)
 
