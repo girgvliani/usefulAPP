@@ -58,6 +58,23 @@ def _priority(db: Session, user: User) -> dict:
 
 
 def morning(db: Session, user: User, sheet: dict) -> dict:
+    """Cards to practise first, when a study book has any today; then the biggest gain available today,
+    leaning toward the categories you said matter most"""
+    gain = _gain(db, user, sheet)
+    from app.services import study
+    books = study.due_today(db, user)
+    if not books:
+        return gain
+    cards = sum(b["cards"] for b in books)
+    minutes = max(1, round(cards * study.SECONDS_PER_CARD / 60))
+    where = "; ".join(f"{b['name']}: {b['due']} due, {b['new']} new" for b in books)
+    then = gain["title"].removeprefix("💡 ")
+    return {"title": f"🧠 {cards} card{'s' if cards != 1 else ''} to practise first, about {minutes} min",
+            "detail": f"{where}. Then: {then}", "stat": "INT", "points": 0,
+            "study": [{k: b[k] for k in ("key", "due", "new", "cards")} for b in books], "then": gain}
+
+
+def _gain(db: Session, user: User, sheet: dict) -> dict:
     """The biggest gain available today, leaning toward the categories you said matter most"""
     weight = _priority(db, user)
     # A person's own sub-classes and classes when the sheet carries them (stats router), the standard ones otherwise

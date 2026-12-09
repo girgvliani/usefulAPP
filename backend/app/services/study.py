@@ -9,6 +9,9 @@ audio/ folder (GET /study/<key>/audio/<file>).
   a chapter's lessons marks the chapter read (book XP, and leaves on the tree).
 - Finishing a lesson adds its cards to the reviews, up to new_per_day new cards a day.
 - Cards are scheduled the way Anki does it (SM-2): Again / Hard / Good / Easy and an ease per card.
+- You can write your own cards for a book (study_own_cards), on one of its chapters or on the book as a
+  whole. They are card "me<id>", join your reviews straight away (outside the new-cards-a-day allowance,
+  since you chose to write them) and count in the chapter's cards and tests.
 - Time listening, reading and reviewing is practice for the book's skill (Science for the 1965 book): it
   grows that branch of the tree, and as a mind skill it counts as learning, so it grows leaves too.
 """
@@ -22,7 +25,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.models import StudyCard, StudyDay, StudyLesson, User, UserBook
+from app.models import StudyCard, StudyDay, StudyLesson, StudyOwnCard, User, UserBook
 
 CONTENT = Path(__file__).parent.parent / "content" / "study"
 NEW_PER_DAY = 15
@@ -37,6 +40,10 @@ MAX_DAY_SECONDS = 6 * 3600
 MAX_CARD_SECONDS = 120  # longer on one card: you looked away
 MIN_PRACTICE_MINUTES = 1  # less on a day doesn't count as practising the skill
 GRADES = {1: "again", 2: "hard", 3: "good", 4: "easy"}
+OWN = "me"  # your own cards' ids: me<row id>
+MAX_OWN_CARDS = 2000  # per book
+MAX_CARD_TEXT = 1000  # characters on a side
+SECONDS_PER_CARD = 20  # for "about N minutes" in the morning tip
 
 
 @dataclass(frozen=True)
@@ -141,6 +148,29 @@ def _states(db: Session, user: User, key: str) -> dict[str, StudyCard]:
     return {r.card_id: r for r in db.scalars(select(StudyCard).where(StudyCard.user_id == user.id, StudyCard.book_key == key))}
 
 
+def _own_rows(db: Session, user: User, key: str) -> list[StudyOwnCard]:
+    return list(db.scalars(select(StudyOwnCard).where(StudyOwnCard.user_id == user.id, StudyOwnCard.book_key == key)
+                           .order_by(StudyOwnCard.id)))
+
+
+def _own_card(row: StudyOwnCard) -> dict:
+    """An own card in the same shape as the book's: no lesson, the chapter it's on (None: the whole book)"""
+    return {"id": f"{OWN}{row.id}", "lesson": None, "chapter": row.chapter, "front": row.front, "back": row.back,
+            "then_now": False, "own": True}
+
+
+def _chapter_of(book: StudyBook, c: dict) -> int | None:
+    return book.lessons[c["lesson"]] if c["lesson"] else c.get("chapter")
+
+
+def _find_card(db: Session, user: User, book: StudyBook, card_id: str) -> dict | None:
+    if card_id.startswith(OWN) and card_id[len(OWN):].isdigit():
+        row = db.scalar(select(StudyOwnCard).where(StudyOwnCard.id == int(card_id[len(OWN):]),
+                                                   StudyOwnCard.user_id == user.id, StudyOwnCard.book_key == book.key))
+        return _own_card(row) if row else None
+    return next((c for c in book.cards if c["id"] == card_id), None)
+
+
 def _days(db: Session, user: User, key: str | None = None) -> list[StudyDay]:
     query = select(StudyDay).where(StudyDay.user_id == user.id)
     if key:
@@ -212,32 +242,38 @@ def queue(db: Session, user: User, key: str) -> dict:
     today = _today(db, user)
     states = _states(db, user, key)
     done = _done(db, user, key)
-    order = {c["id"]: i for i, c in enumerate(book.cards)}
-    due = sorted((c for c in book.cards if c["id"] in states and states[c["id"]].due <= today),
+    own = [_own_card(r) for r in _own_rows(db, user, key)]
+    cards = book.cards + own
+    order = {c["id"]: i for i, c in enumerate(cards)}
+    due = sorted((c for c in cards if c["id"] in states and states[c["id"]].due <= today),
                  key=lambda c: (states[c["id"]].interval > 0, states[c["id"]].due, order[c["id"]]))
-    new_today = sum(1 for s in states.values() if s.first_day == today)
+    own_book = {c["id"] for c in own}
+    new_today = sum(1 for card_id, s in states.items() if s.first_day == today and card_id not in own_book)
     allowance = max(0, new_per_day(row) - new_today)
     waiting = [c for c in book.cards if c["lesson"] in done and c["id"] not in states]
+    own_new = [c for c in own if c["id"] not in states]
     titles = {lesson["id"]: lesson["title"] for ch in book.chapters for lesson in ch["lessons"]}
 
     def card(c: dict) -> dict:
         state = states.get(c["id"])
-        return {**_card_text(c), "chapter": book.lessons[c["lesson"]], "lesson_title": titles[c["lesson"]],
+        return {**_card_text(c), "chapter": _chapter_of(book, c), "lesson_title": titles.get(c["lesson"]),
                 "new": state is None, "next": _preview(state)}
 
-    return {"cards": [card(c) for c in due + waiting[:allowance]], "due": len(due), "new": min(allowance, len(waiting)),
-            "new_waiting": len(waiting), "new_per_day": new_per_day(row), "today": today.isoformat()}
+    return {"cards": [card(c) for c in due + own_new + waiting[:allowance]], "due": len(due),
+            "new": min(allowance, len(waiting)) + len(own_new), "own_new": len(own_new),
+            "new_waiting": len(waiting) + len(own_new), "new_per_day": new_per_day(row), "today": today.isoformat()}
 
 
 def _card_text(c: dict) -> dict:
-    return {"id": c["id"], "lesson": c["lesson"], "front": c["front"], "back": c["back"], "then_now": c.get("then_now", False)}
+    return {"id": c["id"], "lesson": c["lesson"], "front": c["front"], "back": c["back"], "then_now": c.get("then_now", False),
+            "own": c.get("own", False)}
 
 
 def review(db: Session, user: User, key: str, card_id: str, grade: int, seconds: float) -> dict:
     """Grade a card 1-4 (Again, Hard, Good, Easy). Returns its new schedule and what the buttons would do
     next (a card missed today comes back today)."""
     book = get(key)
-    card = next((c for c in book.cards if c["id"] == card_id), None)
+    card = _find_card(db, user, book, card_id)
     if card is None:
         raise LookupError("No such card")
     if grade not in GRADES:
@@ -245,7 +281,7 @@ def review(db: Session, user: User, key: str, card_id: str, grade: int, seconds:
     _book_row(db, user, book)
     today = _today(db, user)
     state = db.scalar(select(StudyCard).where(StudyCard.user_id == user.id, StudyCard.book_key == key, StudyCard.card_id == card_id))
-    if state is None and card["lesson"] not in _done(db, user, key):
+    if state is None and card["lesson"] is not None and card["lesson"] not in _done(db, user, key):
         raise ValueError("Finish the lesson first: its cards join your reviews then")
     is_new = state is None
     if is_new:
@@ -297,6 +333,7 @@ def test_cards(db: Session, user: User, key: str, chapter: int | None) -> dict:
         raise LookupError("No such chapter")
     done = _done(db, user, key)
     cards = [c for c in book.cards if (book.lessons[c["lesson"]] == chapter if chapter is not None else c["lesson"] in done)]
+    cards += [c for c in map(_own_card, _own_rows(db, user, key)) if chapter is None or c["chapter"] == chapter]
     title = book.chapters[chapter]["title"] if chapter is not None else book.name
     return {"key": book.key, "chapter": chapter, "title": title, "cards": [_card_text(c) for c in cards]}
 
@@ -307,7 +344,7 @@ def record_test(db: Session, user: User, key: str, chapter: int | None, total: i
     book = get(key)
     if chapter is not None and not 0 <= chapter < len(book.chapters):
         raise LookupError("No such chapter")
-    if not 0 < total <= len(book.cards) or not 0 <= right <= total:
+    if not 0 < total <= len(book.cards) + len(_own_rows(db, user, key)) or not 0 <= right <= total:
         raise ValueError("A test has 1 or more cards and can't have more right than it asked")
     row = _book_row(db, user, book)
     today = _today(db, user)
@@ -330,6 +367,103 @@ def set_options(db: Session, user: User, key: str, per_day: int) -> None:
     row = _book_row(db, user, get(key))
     row.study = {**(row.study or {}), "new_per_day": per_day}
     db.commit()
+
+
+# ---- Your own cards -------------------------------------------------------------------------------
+
+def _clean_side(text: str | None, side: str) -> str:
+    text = (text or "").strip()
+    if not text:
+        raise ValueError(f"A card needs a {side}")
+    if len(text) > MAX_CARD_TEXT:
+        raise ValueError(f"The {side} is up to {MAX_CARD_TEXT} characters")
+    return text
+
+
+def _clean_chapter(book: StudyBook, chapter: int | None) -> int | None:
+    if chapter is not None and not 0 <= chapter < len(book.chapters):
+        raise ValueError(f"The chapter is 0 to {len(book.chapters) - 1}, or none for the whole book")
+    return chapter
+
+
+def _own_out(book: StudyBook, row: StudyOwnCard, state: StudyCard | None) -> dict:
+    return {**_card_text(_own_card(row)), "chapter": row.chapter,
+            "chapter_title": book.chapters[row.chapter]["title"] if row.chapter is not None else None,
+            "created_at": row.created_at.isoformat() if row.created_at else None,
+            "due": state.due.isoformat() if state else None, "reps": state.reps if state else 0,
+            "known": bool(state and state.interval >= MATURE_DAYS)}
+
+
+def _own_row(db: Session, user: User, key: str, card_id: int) -> StudyOwnCard:
+    row = db.scalar(select(StudyOwnCard).where(StudyOwnCard.id == card_id, StudyOwnCard.user_id == user.id,
+                                               StudyOwnCard.book_key == key))
+    if row is None:
+        raise LookupError("No such card")
+    return row
+
+
+def own_cards(db: Session, user: User, key: str, chapter: int | None = None) -> dict:
+    """The cards you wrote for a book, newest first (only one chapter's when it's given)"""
+    book = get(key)
+    _book_row(db, user, book)
+    states = _states(db, user, key)
+    rows = [r for r in reversed(_own_rows(db, user, key)) if chapter is None or r.chapter == chapter]
+    return {"key": book.key, "cards": [_own_out(book, r, states.get(f"{OWN}{r.id}")) for r in rows]}
+
+
+def add_own(db: Session, user: User, key: str, front: str, back: str, chapter: int | None) -> dict:
+    """Write a card: it's in today's reviews straight away"""
+    book = get(key)
+    front, back, chapter = _clean_side(front, "front"), _clean_side(back, "back"), _clean_chapter(book, chapter)
+    _book_row(db, user, book)
+    if len(_own_rows(db, user, key)) >= MAX_OWN_CARDS:
+        raise ValueError(f"Up to {MAX_OWN_CARDS} of your own cards a book")
+    row = StudyOwnCard(user_id=user.id, book_key=key, chapter=chapter, front=front, back=back)
+    db.add(row)
+    db.commit()
+    db.refresh(row)
+    return _own_out(book, row, None)
+
+
+def edit_own(db: Session, user: User, key: str, card_id: int, changes: dict) -> dict:
+    """Change a card's front, back or chapter (only the ones given); where it stands in the reviews stays"""
+    book = get(key)
+    row = _own_row(db, user, key, card_id)
+    if "front" in changes:
+        row.front = _clean_side(changes["front"], "front")
+    if "back" in changes:
+        row.back = _clean_side(changes["back"], "back")
+    if "chapter" in changes:
+        row.chapter = _clean_chapter(book, changes["chapter"])
+    db.commit()
+    return _own_out(book, row, _states(db, user, key).get(f"{OWN}{row.id}"))
+
+
+def delete_own(db: Session, user: User, key: str, card_id: int) -> None:
+    """Delete a card and where it stood in the reviews"""
+    get(key)
+    row = _own_row(db, user, key, card_id)
+    state = db.scalar(select(StudyCard).where(StudyCard.user_id == user.id, StudyCard.book_key == key,
+                                              StudyCard.card_id == f"{OWN}{row.id}"))
+    if state is not None:
+        db.delete(state)
+    db.delete(row)
+    db.commit()
+
+
+def due_today(db: Session, user: User) -> list[dict]:
+    """For the morning tip: every study book you've started with cards to practise today (due ones,
+    then new ones up to the day's allowance, and your own new ones)"""
+    from app.services import books
+    owned = books.owned(db, user)
+    out = []
+    for key, book in STUDY.items():
+        if key not in owned:
+            continue
+        q = queue(db, user, key)
+        if q["cards"]:
+            out.append({"key": key, "name": book.name, "due": q["due"], "new": q["new"], "cards": len(q["cards"])})
+    return out
 
 
 # ---- Views ---------------------------------------------------------------------------------------
@@ -367,6 +501,8 @@ def overview(db: Session, user: User, key: str, here: str | None = None) -> dict
     done = _done(db, user, key)
     states = _states(db, user, key)
     days = _days(db, user, key)
+    own = [_own_card(r) for r in _own_rows(db, user, key)]
+    own_ids = {c["id"] for c in own}
     cards_of: dict[str, list[dict]] = {}
     for c in book.cards:
         cards_of.setdefault(c["lesson"], []).append(c)
@@ -377,18 +513,20 @@ def overview(db: Session, user: User, key: str, here: str | None = None) -> dict
     for ch in book.chapters:
         lessons = [{"id": l["id"], "title": l["title"], "start": l["start"], "end": l["end"], "done": l["id"] in done,
                     "cards": len(cards_of.get(l["id"], []))} for l in ch["lessons"]]
-        ids = [c["id"] for l in ch["lessons"] for c in cards_of.get(l["id"], [])]
+        mine = [c["id"] for c in own if c["chapter"] == ch["index"]]
+        ids = [c["id"] for l in ch["lessons"] for c in cards_of.get(l["id"], [])] + mine
         chapters.append({
             "index": ch["index"], "title": ch["title"], "tag": ch["tag"], "blurb": ch["blurb"],
             "audio": {"url": audio_url(book, ch["audio"]["file"], here), "file": ch["audio"]["file"], "seconds": ch["audio"]["seconds"]} if ch["audio"] else None,
             "lessons": lessons, "read": str(ch["index"]) in read, "test": tests.get(str(ch["index"])),
-            "cards": {"total": len(ids), "seen": sum(1 for i in ids if i in states),
+            "cards": {"total": len(ids), "own": len(mine), "seen": sum(1 for i in ids if i in states),
                       "known": sum(1 for i in ids if i in states and states[i].interval >= MATURE_DAYS)},
         })
 
     due = sum(1 for s in states.values() if s.due <= today)
-    new_today = sum(1 for s in states.values() if s.first_day == today)
+    new_today = sum(1 for card_id, s in states.items() if s.first_day == today and card_id not in own_ids)
     waiting = sum(1 for c in book.cards if c["lesson"] in done and c["id"] not in states)
+    own_new = sum(1 for c in own if c["id"] not in states)
     by_day = {d.day: d for d in days}
     streak, cursor = 0, today if today in by_day else today - timedelta(days=1)
     while cursor in by_day:
@@ -410,10 +548,11 @@ def overview(db: Session, user: User, key: str, here: str | None = None) -> dict
         "chapters": chapters,
         "progress": {
             "lessons": len(book.lessons), "lessons_done": len(done), "chapters": len(book.chapters), "chapters_read": len(read),
-            "cards": len(book.cards), "cards_seen": len(states), "cards_known": sum(1 for s in states.values() if s.interval >= MATURE_DAYS),
+            "cards": len(book.cards), "own_cards": len(own), "cards_seen": len(states), "cards_known": sum(1 for s in states.values() if s.interval >= MATURE_DAYS),
         },
         "today": {
-            "day": today.isoformat(), "due": due, "new": min(waiting, max(0, new_per_day(row) - new_today)), "new_waiting": waiting,
+            "day": today.isoformat(), "due": due, "new": min(waiting, max(0, new_per_day(row) - new_today)) + own_new,
+            "own_new": own_new, "new_waiting": waiting + own_new,
             "new_per_day": new_per_day(row),
             "reviews": by_day[today].reviews if today in by_day else 0,
             "minutes": round(sum(getattr(by_day[today], f) for f in ("listen_s", "read_s", "review_s")) / 60) if today in by_day else 0,
@@ -445,6 +584,7 @@ def chapter(db: Session, user: User, key: str, index: int, here: str | None = No
         "key": book.key, "name": book.name, "index": ch["index"], "title": ch["title"], "tag": ch["tag"], "blurb": ch["blurb"],
         "audio": {"url": audio_url(book, ch["audio"]["file"], here), "file": ch["audio"]["file"], "seconds": ch["audio"]["seconds"]} if ch["audio"] else None,
         "lessons": [{**l, "done": l["id"] in done} for l in ch["lessons"]],
-        "cards": [_card_text(c) for c in book.cards if c["lesson"] in ids],
+        "cards": [_card_text(c) for c in book.cards if c["lesson"] in ids]
+                 + [_card_text(c) for c in map(_own_card, _own_rows(db, user, key)) if c["chapter"] == index],
         "chapters": len(book.chapters),
     }

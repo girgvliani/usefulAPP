@@ -40,6 +40,18 @@ class OptionsIn(BaseModel):
     new_per_day: int
 
 
+class OwnCardIn(BaseModel):
+    front: str
+    back: str
+    chapter: int | None = None  # None: on the book as a whole
+
+
+class OwnCardEdit(BaseModel):
+    front: str | None = None
+    back: str | None = None
+    chapter: int | None = None  # send null to move it to the whole book
+
+
 def _here(request: Request) -> str:
     """This server's own address as the phone sees it (behind Railway's proxy: https and the public host)"""
     proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
@@ -102,6 +114,29 @@ def get_test(key: str, chapter: int | None = None, current_user: User = Depends(
 def record_test(key: str, payload: TestIn, request: Request, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     _run(lambda: study.record_test(db, current_user, key, payload.chapter, payload.total, payload.right, payload.seconds))
     return study.overview(db, current_user, key, _here(request))
+
+
+@router.get("/{key}/my-cards")
+def list_own_cards(key: str, chapter: int | None = None, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """The cards you wrote for this book, newest first (one chapter's with ?chapter=)"""
+    return _run(lambda: study.own_cards(db, current_user, key, chapter))
+
+
+@router.post("/{key}/my-cards", status_code=201)
+def add_own_card(key: str, payload: OwnCardIn, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Write your own card: it joins today's reviews straight away"""
+    return _run(lambda: study.add_own(db, current_user, key, payload.front, payload.back, payload.chapter))
+
+
+@router.patch("/{key}/my-cards/{card_id}")
+def edit_own_card(key: str, card_id: int, payload: OwnCardEdit, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Change a card's front, back or chapter (only the fields sent)"""
+    return _run(lambda: study.edit_own(db, current_user, key, card_id, payload.model_dump(exclude_unset=True)))
+
+
+@router.delete("/{key}/my-cards/{card_id}", status_code=204)
+def delete_own_card(key: str, card_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    _run(lambda: study.delete_own(db, current_user, key, card_id))
 
 
 @router.patch("/{key}")

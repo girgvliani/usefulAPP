@@ -99,6 +99,9 @@ The website is behind the app (compared 2026-10-01):
 - [x] Phone (usefulAPP-expo 1.2.0): plan, chapter reader with "Play this part", background audio with lock-screen controls, save chapters offline, reviews, tests.
 - [ ] Put the MP3s on homeserver (`tailscale serve`), set `STUDY_AUDIO_BASE` on Railway.
 - [ ] Deploy backend (0024); build and install APK 1.2.0 (expo-audio is native).
+- [x] Server: your own study cards (`/study/{key}/my-cards`, migration 0025) and today's cards first in the morning tip (tests/study_own_cards_test.py).
+- [ ] Phone (usefulAPP-expo): "Add card" form (front, back, chapter) on the plan / chapter / review screens, and a My cards list with edit and delete.
+- [ ] Deploy backend (0025).
 - [ ] Next books: `scripts/import_study_book.py <site> <key> ...`, then write cards.json.
 
 ## Waiting on a decision

@@ -488,3 +488,17 @@ class StudyDay(Base):
     reviews: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     correct: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     new_cards: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
+class StudyOwnCard(Base):
+    """A card someone wrote themselves for a study book (services/study.py), optionally on one of its
+    chapters. It joins their reviews straight away as card "me<id>" and is scheduled like the book's own."""
+    __tablename__ = "study_own_cards"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    book_key: Mapped[str] = mapped_column(String(30), nullable=False)
+    chapter: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    front: Mapped[str] = mapped_column(Text, nullable=False)
+    back: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
